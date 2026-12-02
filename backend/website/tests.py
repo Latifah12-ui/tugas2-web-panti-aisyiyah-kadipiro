@@ -1,0 +1,134 @@
+from datetime import timedelta
+
+from django.contrib.auth import get_user_model
+from django.core.cache import cache
+from django.test import SimpleTestCase
+from django.utils import timezone
+from rest_framework.test import APITestCase
+from rest_framework_simplejwt.tokens import RefreshToken
+
+from .models import Agenda, Berita, CaraDonasi, KebutuhanDonasi, Profil
+
+User = get_user_model()
+
+
+class AdminPresentationTests(SimpleTestCase):
+    def test_admin_login_uses_site_branding_and_custom_styles(self):
+        response = self.client.get("/admin/login/")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Panti Asuhan Yatim Putri Aisyiyah II")
+        self.assertContains(response, "Admin Panti Aisyiyah")
+        self.assertContains(response, "website/admin.css")
+
+
+def make_profil():
+    return Profil.objects.create(
+        nama="Panti Asuhan Aisyiyah (uji)", nama_singkat="Panti Uji", organisasi_induk="PDA Uji",
+        tentang="t", sejarah="s", visi="v", misi="satu\ndua", alamat="a",
+        angka1_label="A", angka1_nilai="1", angka2_label="B", angka2_nilai="2",
+        angka3_label="C", angka3_nilai="3")
+
+
+def auth(client, user):
+    token = RefreshToken.for_user(user).access_token
+    client.credentials(HTTP_AUTHORIZATION=f"Bearer {token}")
+
+
+class PublicApiTests(APITestCase):
+    def setUp(self):
+        cache.clear()
+        make_profil()
+
+    def test_root_redirects_to_api_docs(self):
+        response = self.client.get("/")
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(response["Location"], "/api/docs/")
+
+    def test_endpoint_publik_200(self):
+        for name in ["profil", "pengurus-list", "layanan-list", "berita-list", "agenda-list",
+                     "tautan-list", "kebutuhan-donasi-list", "cara-donasi-list"]:
+            r = self.client.get(f"/api/{name.replace('-list', '')}/")
+            self.assertEqual(r.status_code, 200, name)
+
+    def test_kebutuhan_donasi_hanya_tampil_setelah_dipublikasikan(self):
+        KebutuhanDonasi.objects.create(
+            nama="Kebutuhan terverifikasi", jumlah_dibutuhkan="10", jumlah_terpenuhi="3",
+            satuan="paket", ditampilkan=True,
+        )
+        KebutuhanDonasi.objects.create(
+            nama="Kebutuhan tersembunyi", jumlah_dibutuhkan="5", satuan="unit",
+        )
+
+        response = self.client.get("/api/kebutuhan-donasi/")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(len(response.data), 1)
+        self.assertEqual(response.data[0]["nama"], "Kebutuhan terverifikasi")
+        self.assertEqual(response.data[0]["persentase"], 30)
+
+    def test_cara_donasi_hanya_tampil_setelah_diaktifkan(self):
+        CaraDonasi.objects.create(nama="Kanal resmi", instruksi="Instruksi resmi", aktif=True)
+        CaraDonasi.objects.create(nama="Kanal belum diverifikasi", instruksi="Jangan tampil")
+
+        response = self.client.get("/api/cara-donasi/")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual([item["nama"] for item in response.data], ["Kanal resmi"])
+
+    def test_berita_draf_dan_masa_depan_tidak_muncul(self):
+        Berita.objects.create(judul="Terbit", ringkasan="r", isi="i", status="terbit",
+                              tanggal_terbit=timezone.now() - timedelta(days=1))
+        Berita.objects.create(judul="Draf", ringkasan="r", isi="i", status="draf")
+        Berita.objects.create(judul="Masa Depan", ringkasan="r", isi="i", status="terbit",
+                              tanggal_terbit=timezone.now() + timedelta(days=3))
+        r = self.client.get("/api/berita/")
+        self.assertEqual([b["judul"] for b in r.data["results"]], ["Terbit"])
+        self.assertEqual(self.client.get("/api/berita/draf/").status_code, 404)
+        self.assertEqual(self.client.get("/api/berita/masa-depan/").status_code, 404)
+
+    def test_slug_unik_untuk_judul_sama(self):
+        a = Berita.objects.create(judul="Sama", ringkasan="r", isi="i")
+        b = Berita.objects.create(judul="Sama", ringkasan="r", isi="i")
+        self.assertNotEqual(a.slug, b.slug)
+
+    def test_filter_agenda(self):
+        Agenda.objects.create(nama="Nanti", waktu_mulai=timezone.now() + timedelta(days=2), tempat="x")
+        Agenda.objects.create(nama="Lalu", waktu_mulai=timezone.now() - timedelta(days=2), tempat="x")
+        self.assertEqual(self.client.get("/api/agenda/?waktu=akan-datang").data[0]["nama"], "Nanti")
+        self.assertEqual(self.client.get("/api/agenda/?waktu=selesai").data[0]["nama"], "Lalu")
+
+    def test_pesan_valid_201(self):
+        r = self.client.post("/api/pesan/", {"nama": "Budi", "email": "b@x.id", "subjek": "Halo",
+                                              "pesan": "Pesan ini cukup panjang untuk lolos."})
+        self.assertEqual(r.status_code, 201)
+
+    def test_pesan_throttled_after_five_requests(self):
+        payload = {"nama": "Budi", "email": "b@x.id", "subjek": "Halo",
+                   "pesan": "Pesan ini cukup panjang untuk lolos."}
+        for _ in range(5):
+            self.assertEqual(self.client.post("/api/pesan/", payload).status_code, 201)
+        self.assertEqual(self.client.post("/api/pesan/", payload).status_code, 429)
+
+    def test_pesan_tidak_valid_400(self):
+        r = self.client.post("/api/pesan/", {"nama": "Budi", "email": "salah", "subjek": "Halo", "pesan": "pendek"})
+        self.assertEqual(r.status_code, 400)
+        self.assertIn("pesan", r.data)
+        self.assertIn("email", r.data)
+
+
+class KelolaTests(APITestCase):
+    payload = {"judul": "Berita Baru", "ringkasan": "r", "isi": "i", "status": "terbit"}
+
+    def test_tanpa_token_401(self):
+        self.assertEqual(self.client.get("/api/kelola/berita/").status_code, 401)
+
+    def test_non_staf_403(self):
+        auth(self.client, User.objects.create_user("biasa", password="x"))
+        self.assertEqual(self.client.post("/api/kelola/berita/", self.payload).status_code, 403)
+
+    def test_staf_buat_berita_201(self):
+        auth(self.client, User.objects.create_user("staf", password="x", is_staff=True))
+        r = self.client.post("/api/kelola/berita/", self.payload)
+        self.assertEqual(r.status_code, 201)
+        self.assertEqual(r.data["slug"], "berita-baru")

@@ -1,0 +1,58 @@
+{
+  "_petunjuk": "Terverifikasi dari sumber (lihat README): nama, alamat, tahun 1996, induk PDA Surakarta. Sisanya WAJIB dikonfirmasi ke pengurus. Jangan isi nama/foto anak asuh.",
+  "profil": {
+    "nama": "Panti Asuhan Yatim Putri Aisyiyah II Kadipiro",
+    "nama_singkat": "PAYPA II Kadipiro",
+    "jenis": "aum_sosial",
+    "organisasi_induk": "Pimpinan Daerah 'Aisyiyah (PDA) Kota Surakarta",
+    "tagline": "belum tersedia",
+    "tentang": "belum tersedia",
+    "sejarah": "Mulai beroperasi pada 25 Desember 1996. (Lengkapi dengan sejarah dari pengurus.)",
+    "visi": "belum tersedia",
+    "misi": "belum tersedia",
+    "alamat": "Jalan Tulang Bawang Utara No. 41, Kadipiro, Banjarsari, Surakarta",
+    "telepon": "",
+    "email": "",
+    "jam_layanan": "",
+    "angka_penting": [
+      {
+        "label": "Mulai beroperasi",
+        "nilai": "1996"
+      },
+      {
+        "label": "Anak asuh",
+        "nilai": "belum tersedia"
+      },
+      {
+        "label": "Program",
+        "nilai": "belum tersedia"
+      }
+    ]
+  },
+  "pengurus": [
+    {
+      "nama": "belum tersedia",
+      "jabatan": "Ketua",
+      "periode": "belum tersedia"
+    }
+  ],
+  "layanan": [
+    {
+      "nama": "Pengasuhan dan pendidikan (sesuaikan dengan program riil)",
+      "ringkasan": "belum tersedia",
+      "deskripsi": "belum tersedia"
+    }
+  ],
+  "berita": [],
+  "agenda": [],
+  "tautan": [
+    {
+      "nama": "Persyarikatan Muhammadiyah",
+      "url": "https://muhammadiyah.or.id/"
+    },
+    {
+      "nama": "Aisyiyah",
+      "url": "https://aisyiyah.or.id/"
+    }
+  ]
+}
