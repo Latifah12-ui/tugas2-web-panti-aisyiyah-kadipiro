@@ -1,10 +1,21 @@
 from django.contrib import admin
+from django.contrib.auth import get_user_model
+from django.contrib.auth.admin import UserAdmin as DjangoUserAdmin
 
 from .models import Agenda, Berita, CaraDonasi, KebutuhanDonasi, Layanan, Pengurus, Pesan, Profil, Tautan
 
 admin.site.site_header = "Panti Asuhan Yatim Putri Aisyiyah II"
 admin.site.site_title = "Admin Panti Aisyiyah"
 admin.site.index_title = "Kelola konten website"
+
+User = get_user_model()
+admin.site.unregister(User)
+
+
+@admin.register(User)
+class ProtectedUserAdmin(DjangoUserAdmin):
+    def has_delete_permission(self, request, obj=None):
+        return False
 
 
 @admin.register(Profil)

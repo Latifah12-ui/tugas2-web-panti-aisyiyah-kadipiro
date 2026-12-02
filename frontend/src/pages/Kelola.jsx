@@ -51,6 +51,11 @@ export default function Kelola() {
     try { await api(`/kelola/berita/${id}/`, { method: "DELETE", auth: true }); await muat(); }
     catch (e) { if (e.status === 401 || e.status === 403) keluar(); else setErr("Gagal menghapus."); }
   };
+  const hapusPesan = async (id) => {
+    if (!confirm("Hapus pesan ini? Tindakan ini tidak dapat dibatalkan.")) return;
+    try { await api(`/kelola/pesan/${id}/`, { method: "DELETE", auth: true }); await muat(); }
+    catch (e) { if (e.status === 401 || e.status === 403) keluar(); else setErr("Gagal menghapus pesan."); }
+  };
   const ubah = (b) => { setEditId(b.id); setForm({ judul: b.judul, ringkasan: b.ringkasan, isi: b.isi, status: b.status }); window.scrollTo(0, 0); };
   const baca = async (id) => {
     try { await api(`/kelola/pesan/${id}/baca/`, { method: "POST", auth: true }); await muat(); }
@@ -82,6 +87,7 @@ export default function Kelola() {
         <strong>{!p.sudah_dibaca && "● "}{p.subjek}</strong> — {p.nama} ({p.email})<br />
         <small>{fmtWaktu(p.waktu_kirim)}</small><p className="pre">{p.pesan}</p>
         {!p.sudah_dibaca && <button onClick={() => baca(p.id)}>Tandai sudah dibaca</button>}
+        <button onClick={() => hapusPesan(p.id)}>Hapus pesan</button>
       </li>))}</ul>
   </>);
 }

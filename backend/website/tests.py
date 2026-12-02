@@ -1,13 +1,14 @@
 from datetime import timedelta
 
+from django.contrib import admin
 from django.contrib.auth import get_user_model
 from django.core.cache import cache
-from django.test import SimpleTestCase
+from django.test import RequestFactory, SimpleTestCase
 from django.utils import timezone
 from rest_framework.test import APITestCase
 from rest_framework_simplejwt.tokens import RefreshToken
 
-from .models import Agenda, Berita, CaraDonasi, KebutuhanDonasi, Profil
+from .models import Agenda, Berita, CaraDonasi, KebutuhanDonasi, Layanan, Pengurus, Pesan, Profil, Tautan
 
 User = get_user_model()
 
@@ -20,6 +21,21 @@ class AdminPresentationTests(SimpleTestCase):
         self.assertContains(response, "Panti Asuhan Yatim Putri Aisyiyah II")
         self.assertContains(response, "Admin Panti Aisyiyah")
         self.assertContains(response, "website/admin.css")
+
+
+class AdminDeletionPermissionTests(SimpleTestCase):
+    def setUp(self):
+        self.request = RequestFactory().get("/")
+        self.request.user = User(is_active=True, is_staff=True, is_superuser=True)
+
+    def test_profile_and_user_accounts_cannot_be_deleted(self):
+        self.assertFalse(admin.site.get_model_admin(Profil).has_delete_permission(self.request))
+        self.assertFalse(admin.site.get_model_admin(User).has_delete_permission(self.request))
+
+    def test_selected_content_can_be_deleted(self):
+        for model in (Berita, Agenda, Layanan, Pengurus, Tautan, KebutuhanDonasi, CaraDonasi, Pesan):
+            with self.subTest(model=model.__name__):
+                self.assertTrue(admin.site.get_model_admin(model).has_delete_permission(self.request))
 
 
 def make_profil():
@@ -132,3 +148,23 @@ class KelolaTests(APITestCase):
         r = self.client.post("/api/kelola/berita/", self.payload)
         self.assertEqual(r.status_code, 201)
         self.assertEqual(r.data["slug"], "berita-baru")
+
+    def test_staf_dapat_menghapus_pesan(self):
+        user = User.objects.create_user("staf", password="x", is_staff=True)
+        pesan = Pesan.objects.create(nama="Budi", email="budi@example.com", subjek="Halo", pesan="Pesan masuk")
+        auth(self.client, user)
+
+        response = self.client.delete(f"/api/kelola/pesan/{pesan.pk}/")
+
+        self.assertEqual(response.status_code, 204)
+        self.assertFalse(Pesan.objects.filter(pk=pesan.pk).exists())
+
+    def test_non_staf_tidak_dapat_menghapus_pesan(self):
+        user = User.objects.create_user("biasa", password="x")
+        pesan = Pesan.objects.create(nama="Budi", email="budi@example.com", subjek="Halo", pesan="Pesan masuk")
+        auth(self.client, user)
+
+        response = self.client.delete(f"/api/kelola/pesan/{pesan.pk}/")
+
+        self.assertEqual(response.status_code, 403)
+        self.assertTrue(Pesan.objects.filter(pk=pesan.pk).exists())
