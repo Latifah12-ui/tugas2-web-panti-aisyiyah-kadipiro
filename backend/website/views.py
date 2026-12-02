@@ -99,7 +99,12 @@ class BeritaKelolaViewSet(viewsets.ModelViewSet):
     parser_classes = [MultiPartParser, FormParser, JSONParser]
 
 
-class PesanKelolaViewSet(mixins.ListModelMixin, mixins.RetrieveModelMixin, viewsets.GenericViewSet):
+class PesanKelolaViewSet(
+    mixins.DestroyModelMixin,
+    mixins.ListModelMixin,
+    mixins.RetrieveModelMixin,
+    viewsets.GenericViewSet,
+):
     queryset = Pesan.objects.all()
     serializer_class = PesanKelolaSerializer
     permission_classes = [IsStaffUser]
