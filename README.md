@@ -56,6 +56,7 @@ docker compose exec api uv run python manage.py createsuperuser
 ```
 `API_PORT` mengatur port API pada host (default `8000`); ubah jika port tersebut sedang dipakai.
 Untuk memakai Neon, isi `DATABASE_URL` pada `.env` di root proyek dengan connection string dari Neon (gunakan URL pooled dan `sslmode=require`). Jangan commit `.env`. Mengganti URL database tidak memindahkan data PostgreSQL lokal secara otomatis.
+Untuk akses sementara dari perangkat lain di Wi-Fi yang sama, ubah `LAN_HOST` di `.env` menjadi IPv4 komputer ini (lihat `ipconfig`), lalu jalankan ulang `docker compose up --build -d`. Perangkat lain membuka `http://<LAN_HOST>:3000`. Frontend mem-proxy API melalui Docker; port API hanya terikat ke komputer ini. Izinkan akses port 3000 hanya pada jaringan **Private** di Windows Firewall, jangan membuka akses publik.
 Panel admin dapat dibuka tanpa tautan publik di `http://localhost:3000/admin/` (Docker) atau `http://localhost:5173/admin/` (Vite).
 Halaman publik `/donasi` menampilkan kebutuhan dan cara donasi yang sudah dipublikasikan. Pengurus mengelolanya dari menu **Kebutuhan donasi** dan **Cara donasi** di Admin; data baru disembunyikan sampai diverifikasi dan diaktifkan. Tidak ada kebutuhan atau kanal pembayaran contoh yang dibuat otomatis.
 Prasyarat: `backend/uv.lock`, `backend/website/migrations/`, dan `frontend/package-lock.json` sudah di-commit.
