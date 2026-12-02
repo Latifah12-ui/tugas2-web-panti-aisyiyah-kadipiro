@@ -21,8 +21,8 @@ services:
     environment:
       DEBUG: "False"
       SECRET_KEY: ${SECRET_KEY:-compose-dev-secret-ganti-di-produksi}
-      ALLOWED_HOSTS: localhost,127.0.0.1,api
-      CSRF_TRUSTED_ORIGINS: http://localhost:${API_PORT:-8000}
+      ALLOWED_HOSTS: localhost,127.0.0.1,api,10.144.35.185
+      CSRF_TRUSTED_ORIGINS: http://localhost:${API_PORT:-8000},http://10.144.35.185:3000
       CORS_ALLOWED_ORIGINS: http://localhost:3000
       DATABASE_URL: ${DATABASE_URL:-postgres://${POSTGRES_USER:-panti}:${POSTGRES_PASSWORD:-panti-dev-only}@db:5432/${POSTGRES_DB:-panti}}
     depends_on:
