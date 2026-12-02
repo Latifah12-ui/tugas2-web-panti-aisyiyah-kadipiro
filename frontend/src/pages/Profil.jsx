@@ -8,7 +8,7 @@ export default function Profil() {
   return (
     <>
       <h1>Profil</h1>
-      <Status state={profil}>{(p) => (<>
+      <Status state={profil} notFound={<p className="state">Informasi profil belum tersedia.</p>}>{(p) => (<>
         <h2>Tentang</h2><p className="pre">{p.tentang}</p>
         <h2>Sejarah</h2><p className="pre">{p.sejarah}</p>
         <h2>Visi</h2><p className="pre">{p.visi}</p>

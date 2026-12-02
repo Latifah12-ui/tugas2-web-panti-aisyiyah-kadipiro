@@ -21,7 +21,7 @@ export default function Beranda() {
   useTitle("Beranda", profil.data?.tagline || profil.data?.tentang);
   return (
     <>
-      <Status state={profil}>{(p) => (
+      <Status state={profil} notFound={<p className="state">Informasi profil belum tersedia.</p>}>{(p) => (
         <section className="hero" style={p.gambar_utama ? { backgroundImage: `linear-gradient(#0008,#0008), url(${p.gambar_utama})` } : undefined}>
           <h1>{p.nama}</h1><p>{p.tagline}</p>
           <div className="stats">{p.angka_penting.map((a) => (
