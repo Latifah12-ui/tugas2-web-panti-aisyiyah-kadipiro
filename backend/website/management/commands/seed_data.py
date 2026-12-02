@@ -37,7 +37,11 @@ class Command(BaseCommand):
         data = json.loads(src.read_text(encoding="utf-8"))
 
         if Profil.objects.exists():
-            self.stdout.write("Profil sudah ada; seed dilewati (database tidak kosong).")
+            for i, row in enumerate(data.get("tautan", [])):
+                Tautan.objects.update_or_create(
+                    url=row["url"], defaults={"nama": row["nama"], "urutan": i}
+                )
+            self.stdout.write("Profil sudah ada; tautan resmi disinkronkan, data lainnya dilewati.")
             return
 
         p = data["profil"]
