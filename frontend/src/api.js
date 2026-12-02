@@ -1,4 +1,4 @@
-const BASE = import.meta.env.VITE_API_URL;
+const BASE = (import.meta.env.VITE_API_URL || "http://localhost:8000/api").replace(/\/$/, "");
 
 export class ApiError extends Error {
   constructor(status, data) { super(`HTTP ${status}`); this.status = status; this.data = data; }
