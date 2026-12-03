@@ -663,3 +663,7 @@ input:focus, textarea:focus, select:focus { border-color: #198166; outline-color
 .priority-sedang, .need-status { background: #e5f0ef; color: #103b53; }
 .priority-rutin, .need-status.complete { background: #eaf2f2; color: #12606a; }
 .need-progress span { background: linear-gradient(90deg,#198166,#52ab98); }
+.home-page > .home-hero { padding-left: clamp(3rem, 8vw, 9rem); padding-right: clamp(3rem, 8vw, 9rem); }
+.home-hero-copy { max-width: 760px; }
+@media (max-width: 760px) { .home-page > .home-hero { padding-left: 1.25rem; padding-right: 1.25rem; } }
+
