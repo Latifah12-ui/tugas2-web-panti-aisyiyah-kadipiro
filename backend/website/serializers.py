@@ -1,6 +1,8 @@
 from rest_framework import serializers
+from PIL import Image, UnidentifiedImageError
 
-from .models import Agenda, Berita, CaraDonasi, KebutuhanDonasi, Layanan, Pengurus, Pesan, Profil, Tautan
+from .models import (Agenda, Berita, CaraDonasi, KonfirmasiDonasi, KebutuhanDonasi,
+                     Layanan, Pengurus, Pesan, Profil, Tautan)
 
 
 class ProfilSerializer(serializers.ModelSerializer):
@@ -86,7 +88,55 @@ class KebutuhanDonasiSerializer(serializers.ModelSerializer):
 class CaraDonasiSerializer(serializers.ModelSerializer):
     class Meta:
         model = CaraDonasi
-        fields = ["id", "nama", "instruksi", "gambar_qr", "diperbarui"]
+        fields = ["id", "nama", "instruksi", "nama_bank", "nomor_rekening", "atas_nama",
+                  "logo_bank", "gambar_qr", "diperbarui"]
+
+
+class KonfirmasiDonasiSerializer(serializers.ModelSerializer):
+    cara_donasi = serializers.PrimaryKeyRelatedField(
+        queryset=CaraDonasi.objects.filter(aktif=True), required=False, allow_null=True
+    )
+
+    class Meta:
+        model = KonfirmasiDonasi
+        fields = ["id", "nama", "email", "no_hp", "nominal", "metode", "cara_donasi",
+                  "bukti", "pesan", "dibuat", "status"]
+        read_only_fields = ["id", "dibuat", "status"]
+
+    def validate_nominal(self, value):
+        if value < 10000:
+            raise serializers.ValidationError("Nominal minimum donasi adalah Rp 10.000.")
+        return value
+
+    def validate_bukti(self, value):
+        if value.size > 5 * 1024 * 1024:
+            raise serializers.ValidationError("Ukuran bukti maksimal 5 MB.")
+
+        image_format = None
+        try:
+            value.seek(0)
+            with Image.open(value) as image:
+                image_format = image.format
+                image.verify()
+        except (UnidentifiedImageError, OSError, Image.DecompressionBombError):
+            raise serializers.ValidationError("Unggah bukti transfer JPG atau PNG yang valid.")
+        finally:
+            value.seek(0)
+
+        if image_format not in {"JPEG", "PNG"}:
+            raise serializers.ValidationError("Unggah bukti transfer dalam format JPG atau PNG.")
+        return value
+
+    def validate(self, attrs):
+        payment_method = attrs["metode"]
+        payment_channel = attrs.get("cara_donasi")
+        if payment_channel and payment_method == KonfirmasiDonasi.Metode.TRANSFER_BANK:
+            if not payment_channel.nomor_rekening:
+                raise serializers.ValidationError({"cara_donasi": "Pilih rekening transfer yang tersedia."})
+        if payment_channel and payment_method == KonfirmasiDonasi.Metode.QRIS:
+            if not payment_channel.gambar_qr:
+                raise serializers.ValidationError({"cara_donasi": "Pilih metode QRIS yang tersedia."})
+        return attrs
 
 
 class PesanCreateSerializer(serializers.ModelSerializer):

@@ -17,5 +17,6 @@ router.register("kelola/pesan", views.PesanKelolaViewSet, basename="kelola-pesan
 urlpatterns = [
     path("profil/", views.ProfilView.as_view(), name="profil"),
     path("pesan/", views.PesanCreateView.as_view(), name="pesan"),
+    path("konfirmasi-donasi/", views.KonfirmasiDonasiCreateView.as_view(), name="konfirmasi-donasi"),
     path("", include(router.urls)),
 ]

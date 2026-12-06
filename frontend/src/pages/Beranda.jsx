@@ -5,20 +5,25 @@ import { AgendaItem, BeritaCard } from "./Cards.jsx";
 const SALAM = "Generasi Qur'ani, Mandiri & Berakhlak Mulia";
 const PENGANTAR = "Melalui kasih sayang, pendidikan, dan pembinaan yang berkelanjutan, kami berkomitmen untuk tumbuh kembang anak-anak yatim dan dhuafa.";
 
-function BerandaSection({ path, judul, label, tautan, className = "", children }) {
+function BerandaSection({ path, judul, eyebrow, itemName, tautan, className = "", children }) {
   const state = useFetch(path);
   return (
-    <section className={`home-section ${className}`}>
-      <div className="home-section-heading">
-        <div><span className="home-eyebrow">{label}</span><h2>{judul}</h2></div>
-        <Link className="home-more" to={tautan}>Semua {label.toLowerCase()} <span aria-hidden="true">→</span></Link>
-      </div>
-      {state.loading ? <p className="state">Memuat {label.toLowerCase()}…</p>
-        : state.error ? <p className="state error">Data {label.toLowerCase()} belum dapat dimuat.</p>
+    <section className={`section ${className}`}>
+      <div className="container">
+        <div className="section-head">
+          <div>
+            <span className="section-eyebrow">{eyebrow}</span>
+            <h2>{judul}</h2>
+          </div>
+          <Link className="section-link" to={tautan}>Semua {itemName} <span aria-hidden="true">→</span></Link>
+        </div>
+        {state.loading ? <p className="state">Memuat {itemName}…</p>
+          : state.error ? <p className="state error">Data {itemName} belum dapat dimuat.</p>
         : (() => {
           const items = (state.data.results ?? state.data).slice(0, 3);
-          return items.length ? children(items) : <p className="state">Belum ada {label.toLowerCase()}.</p>;
+          return items.length ? children(items) : <p className="empty-state">Belum ada {itemName}.</p>;
         })()}
+      </div>
     </section>
   );
 }
@@ -27,8 +32,7 @@ function HomeHero({ profile }) {
   return (
     <section className="home-hero" style={profile?.gambar_utama ? { "--home-photo": `url("${profile.gambar_utama}")` } : undefined}>
       <div className="home-hero-copy">
-        <span className="home-welcome-badge">Selamat datang di {profile?.nama_singkat || "Panti Aisyiyah"}</span>
-        <h1>Generasi Qur'ani,<br /><span>Mandiri &amp; Berakhlak Mulia</span></h1>
+        <span className="home-welcome-badge">Selamat datang di Panti Asuhan 'Aisyiyah II Kadipiro</span>        <h1>Generasi Qur'ani,<br /><span>Mandiri &amp; Berakhlak Mulia</span></h1>
         <p className="home-tagline">{profile?.tagline && profile.tagline.toLowerCase() !== "belum tersedia" ? profile.tagline : PENGANTAR}</p>
         <div className="home-actions">
           <Link className="home-button home-button-donate" to="/donasi"><span aria-hidden="true">♡</span> Bantu mereka sekarang</Link>
@@ -73,10 +77,10 @@ export default function Beranda() {
     <div className="home-page">
       <HomeHero profile={profil.data} />
       <HighlightStats />
-      <BerandaSection path="/berita/?page=1" judul="Berita Terbaru" label="Kabar panti" tautan="/berita" className="home-news">
+      <BerandaSection path="/berita/?page=1" judul="Berita terbaru" eyebrow="Kabar panti" itemName="berita" tautan="/berita" className="home-news">
         {(items) => <div className="grid">{items.map((b) => <BeritaCard key={b.id} b={b} />)}</div>}
       </BerandaSection>
-      <BerandaSection path="/agenda/?waktu=akan-datang" judul="Agenda Mendatang" label="Jangan lewatkan" tautan="/agenda" className="home-agenda">
+      <BerandaSection path="/agenda/?waktu=akan-datang" judul="Agenda mendatang" eyebrow="Jangan lewatkan" itemName="agenda" tautan="/agenda" className="home-agenda">
         {(items) => <ul className="plain">{items.map((a) => <AgendaItem key={a.id} a={a} />)}</ul>}
       </BerandaSection>
     </div>

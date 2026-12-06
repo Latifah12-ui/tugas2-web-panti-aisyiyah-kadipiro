@@ -8,13 +8,15 @@ from rest_framework.parsers import FormParser, JSONParser, MultiPartParser
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from .models import Agenda, Berita, CaraDonasi, KebutuhanDonasi, Layanan, Pengurus, Pesan, Profil, Tautan
+from .models import (Agenda, Berita, CaraDonasi, KonfirmasiDonasi, KebutuhanDonasi,
+                     Layanan, Pengurus, Pesan, Profil, Tautan)
 from .permissions import IsStaffUser
 from .serializers import (AgendaSerializer, BeritaKelolaSerializer, BeritaListSerializer,
-                          BeritaSerializer, LayananSerializer, PengurusSerializer,
-                          CaraDonasiSerializer, KebutuhanDonasiSerializer, PesanCreateSerializer,
-                          PesanKelolaSerializer, ProfilSerializer, TautanSerializer)
-from .throttles import PesanThrottle
+                          BeritaSerializer, CaraDonasiSerializer, KonfirmasiDonasiSerializer,
+                          KebutuhanDonasiSerializer, LayananSerializer, PengurusSerializer,
+                          PesanCreateSerializer, PesanKelolaSerializer, ProfilSerializer,
+                          TautanSerializer)
+from .throttles import DonasiThrottle, PesanThrottle
 
 
 class ProfilView(APIView):
@@ -89,6 +91,20 @@ class PesanCreateView(CreateAPIView):
     serializer_class = PesanCreateSerializer
     throttle_classes = [PesanThrottle]
     throttle_scope = "pesan"
+
+
+class KonfirmasiDonasiCreateView(CreateAPIView):
+    queryset = KonfirmasiDonasi.objects.none()
+    serializer_class = KonfirmasiDonasiSerializer
+    throttle_classes = [DonasiThrottle]
+    throttle_scope = "donasi"
+    parser_classes = [MultiPartParser, FormParser]
+
+    def create(self, request, *args, **kwargs):
+        serializer = self.get_serializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        self.perform_create(serializer)
+        return Response({"detail": "Konfirmasi donasi diterima."}, status=201)
 
 
 # ---- kelola (staf) ----
