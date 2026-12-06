@@ -2,7 +2,8 @@ from django.contrib import admin
 from django.contrib.auth import get_user_model
 from django.contrib.auth.admin import UserAdmin as DjangoUserAdmin
 
-from .models import Agenda, Berita, CaraDonasi, KebutuhanDonasi, Layanan, Pengurus, Pesan, Profil, Tautan
+from .models import (Agenda, Berita, CaraDonasi, KonfirmasiDonasi, KebutuhanDonasi,
+                     Layanan, Pengurus, Pesan, Profil, Tautan)
 
 admin.site.site_header = "Panti Asuhan Yatim Putri Aisyiyah II"
 admin.site.site_title = "Admin Panti Aisyiyah"
@@ -92,8 +93,22 @@ class KebutuhanDonasiAdmin(admin.ModelAdmin):
 
 @admin.register(CaraDonasi)
 class CaraDonasiAdmin(admin.ModelAdmin):
-    list_display = ("nama", "aktif", "urutan", "diperbarui")
+    list_display = ("nama", "nama_bank", "aktif", "urutan", "diperbarui")
     list_filter = ("aktif",)
-    search_fields = ("nama", "instruksi")
+    search_fields = ("nama", "nama_bank", "nomor_rekening", "atas_nama", "instruksi")
     readonly_fields = ("diperbarui",)
-    fields = ("nama", "instruksi", "gambar_qr", "urutan", "aktif", "diperbarui")
+    fields = ("nama", "instruksi", "nama_bank", "nomor_rekening", "atas_nama",
+              "logo_bank", "gambar_qr", "urutan", "aktif", "diperbarui")
+
+
+@admin.register(KonfirmasiDonasi)
+class KonfirmasiDonasiAdmin(admin.ModelAdmin):
+    list_display = ("nama", "email", "nominal", "metode", "status", "dibuat")
+    list_filter = ("status", "metode", "dibuat")
+    search_fields = ("nama", "email")
+    readonly_fields = ("nama", "email", "no_hp", "nominal", "metode",
+                       "cara_donasi", "bukti", "pesan", "dibuat")
+    fields = (*readonly_fields, "status")
+
+    def has_add_permission(self, request):
+        return False

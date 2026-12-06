@@ -1,14 +1,20 @@
 from datetime import timedelta
+from io import BytesIO
+import os
+import tempfile
 
 from django.contrib import admin
 from django.contrib.auth import get_user_model
 from django.core.cache import cache
-from django.test import RequestFactory, SimpleTestCase
+from django.core.files.uploadedfile import SimpleUploadedFile
+from django.test import RequestFactory, SimpleTestCase, override_settings
 from django.utils import timezone
+from PIL import Image
 from rest_framework.test import APITestCase
 from rest_framework_simplejwt.tokens import RefreshToken
 
-from .models import Agenda, Berita, CaraDonasi, KebutuhanDonasi, Layanan, Pengurus, Pesan, Profil, Tautan
+from .models import (Agenda, Berita, CaraDonasi, KonfirmasiDonasi, KebutuhanDonasi,
+                     Layanan, Pengurus, Pesan, Profil, Tautan)
 
 User = get_user_model()
 
@@ -44,6 +50,13 @@ def make_profil():
         tentang="t", sejarah="s", visi="v", misi="satu\ndua", alamat="a",
         angka1_label="A", angka1_nilai="1", angka2_label="B", angka2_nilai="2",
         angka3_label="C", angka3_nilai="3")
+
+
+def make_image_upload(width=2, height=2):
+    buffer = BytesIO()
+    pixels = os.urandom(width * height * 3)
+    Image.frombytes("RGB", (width, height), pixels).save(buffer, format="PNG", compress_level=0)
+    return SimpleUploadedFile("bukti.png", buffer.getvalue(), content_type="image/png")
 
 
 def auth(client, user):
@@ -91,6 +104,8 @@ class PublicApiTests(APITestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertEqual([item["nama"] for item in response.data], ["Kanal resmi"])
+        self.assertIn("nomor_rekening", response.data[0])
+        self.assertIn("logo_bank", response.data[0])
 
     def test_berita_draf_dan_masa_depan_tidak_muncul(self):
         Berita.objects.create(judul="Terbit", ringkasan="r", isi="i", status="terbit",
@@ -168,3 +183,75 @@ class KelolaTests(APITestCase):
 
         self.assertEqual(response.status_code, 403)
         self.assertTrue(Pesan.objects.filter(pk=pesan.pk).exists())
+
+
+class KonfirmasiDonasiApiTests(APITestCase):
+    def setUp(self):
+        cache.clear()
+        self.media_dir = tempfile.TemporaryDirectory()
+        self.addCleanup(self.media_dir.cleanup)
+        media_settings = override_settings(MEDIA_ROOT=self.media_dir.name)
+        media_settings.enable()
+        self.addCleanup(media_settings.disable)
+
+    def payload(self):
+        return {
+            "nama": "Donatur Uji",
+            "email": "donatur@example.com",
+            "no_hp": "",
+            "nominal": "50000",
+            "metode": "qris",
+            "bukti": make_image_upload(),
+            "pesan": "Semoga bermanfaat.",
+        }
+
+    def test_konfirmasi_multipart_disimpan_tanpa_mengembalikan_data_pribadi(self):
+        response = self.client.post("/api/konfirmasi-donasi/", self.payload(), format="multipart")
+
+        self.assertEqual(response.status_code, 201)
+        self.assertEqual(response.data, {"detail": "Konfirmasi donasi diterima."})
+        konfirmasi = KonfirmasiDonasi.objects.get()
+        self.assertEqual(konfirmasi.nominal, 50000)
+        self.assertEqual(konfirmasi.status, "menunggu")
+        self.assertTrue(konfirmasi.bukti.name.endswith(".png"))
+
+    def test_konfirmasi_menolak_email_dan_nominal_tidak_valid(self):
+        payload = self.payload()
+        payload["email"] = "alamat-salah"
+        payload["nominal"] = "9999"
+
+        response = self.client.post("/api/konfirmasi-donasi/", payload, format="multipart")
+
+        self.assertEqual(response.status_code, 400)
+        self.assertIn("email", response.data)
+        self.assertIn("nominal", response.data)
+
+    def test_konfirmasi_menolak_file_bukan_jpg_atau_png(self):
+        payload = self.payload()
+        payload["bukti"] = SimpleUploadedFile("bukti.gif", b"not an image", content_type="image/gif")
+
+        response = self.client.post("/api/konfirmasi-donasi/", payload, format="multipart")
+
+        self.assertEqual(response.status_code, 400)
+        self.assertIn("bukti", response.data)
+
+    def test_konfirmasi_menolak_file_di_atas_lima_mb(self):
+        payload = self.payload()
+        payload["bukti"] = make_image_upload(width=1360, height=1360)
+
+        self.assertGreater(payload["bukti"].size, 5 * 1024 * 1024)
+        response = self.client.post("/api/konfirmasi-donasi/", payload, format="multipart")
+
+        self.assertEqual(response.status_code, 400)
+        self.assertIn("bukti", response.data)
+
+    def test_konfirmasi_dibatasi_sepuluh_kali_per_jam(self):
+        for _ in range(10):
+            self.assertEqual(
+                self.client.post("/api/konfirmasi-donasi/", self.payload(), format="multipart").status_code,
+                201,
+            )
+
+        response = self.client.post("/api/konfirmasi-donasi/", self.payload(), format="multipart")
+
+        self.assertEqual(response.status_code, 429)

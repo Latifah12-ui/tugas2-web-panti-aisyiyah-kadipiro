@@ -214,6 +214,10 @@ class CaraDonasi(models.Model):
     instruksi = models.TextField(
         help_text="Cantumkan hanya kanal resmi yang telah diverifikasi; hindari rekening pribadi."
     )
+    nama_bank = models.CharField(max_length=100, blank=True)
+    nomor_rekening = models.CharField(max_length=100, blank=True)
+    atas_nama = models.CharField(max_length=150, blank=True)
+    logo_bank = models.ImageField(upload_to="donasi/logo/", blank=True)
     gambar_qr = models.ImageField(upload_to="donasi/", blank=True)
     urutan = models.PositiveIntegerField(default=0)
     aktif = models.BooleanField(
@@ -228,3 +232,32 @@ class CaraDonasi(models.Model):
 
     def __str__(self):
         return self.nama
+
+
+class KonfirmasiDonasi(models.Model):
+    class Metode(models.TextChoices):
+        TRANSFER_BANK = "transfer_bank", "Transfer Bank"
+        QRIS = "qris", "QRIS"
+
+    nama = models.CharField(max_length=150)
+    email = models.EmailField()
+    no_hp = models.CharField(max_length=30, blank=True)
+    nominal = models.DecimalField(
+        max_digits=12, decimal_places=0, validators=[MinValueValidator(Decimal("10000"))]
+    )
+    metode = models.CharField(max_length=20, choices=Metode.choices)
+    cara_donasi = models.ForeignKey(
+        CaraDonasi, on_delete=models.SET_NULL, blank=True, null=True, related_name="konfirmasi_donasi"
+    )
+    bukti = models.ImageField(upload_to="donasi/bukti/")
+    pesan = models.TextField(blank=True)
+    dibuat = models.DateTimeField(auto_now_add=True)
+    status = models.CharField(max_length=20, default="menunggu")
+
+    class Meta:
+        ordering = ["-dibuat"]
+        verbose_name = "konfirmasi donasi"
+        verbose_name_plural = "konfirmasi donasi"
+
+    def __str__(self):
+        return f"Konfirmasi {self.nama} — {self.dibuat:%Y-%m-%d}"
