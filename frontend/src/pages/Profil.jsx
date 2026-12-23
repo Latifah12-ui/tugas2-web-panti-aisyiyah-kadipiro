@@ -14,9 +14,73 @@ function InfoCard({ icon, title, children }) {
   </article>;
 }
 
+function StrukturNode({ jabatan, nama }) {
+  return (
+    <article className="structure-node">
+      <h3>{jabatan}</h3>
+      <p>{nama}</p>
+    </article>
+  );
+}
+
+function StrukturKepengurusan() {
+  const divisions = [
+    { jabatan: "Layanan Pendidikan", nama: "Andjar Miharsih, S.Pd., M.Pd." },
+    { jabatan: "Layanan Humas", nama: "Dwi Purnomo, S.Sos." },
+    {
+      jabatan: "Layanan Kesehatan & Konseling",
+      nama: "Mulyaningsih, S.Kep., Ns., M.Kep.; Dr. Murfiah Dewi Wulandari, M.Psi.",
+    },
+    {
+      jabatan: "Kerumahtanggaan",
+      nama: "Mahmudi, S.Ag.; Hj. Sri Sukati, S.Pd.; Hj. Hindun Zulaikha",
+    },
+    {
+      jabatan: "Usaha Ekonomi Produktif (UEP)",
+      nama: "H. Sukardi Sugeng Rahmat, S.Kep., MPH.",
+    },
+  ];
+
+  return (
+    <section className="structure-section" aria-labelledby="struktur-kepengurusan">
+      <div className="structure-heading">
+        <span className="profile-eyebrow">Organisasi Panti</span>
+        <h2 id="struktur-kepengurusan">Struktur Kepengurusan</h2>
+      </div>
+
+      <div className="structure-chart" role="group" aria-label="Diagram struktur kepengurusan panti">
+        <div className="structure-top">
+          <StrukturNode jabatan="Ketua Panti" nama="Dra. Elly Elliyun" />
+          <div className="structure-connector structure-connector-single" aria-hidden="true" />
+          <StrukturNode jabatan="Wakil Ketua Panti" nama="Sutan Muda Faisal, S.Ag., M.Ag." />
+        </div>
+
+        <div className="structure-branch-link" aria-hidden="true" />
+        <div className="structure-branches">
+          <div className="structure-side structure-side-left">
+            <StrukturNode jabatan="Bendahara I" nama="Sukardi Sugeng Rahmat, S.Kep., M.Kes." />
+            <StrukturNode jabatan="Bendahara II" nama="Dra. Sri Lestari" />
+          </div>
+          <div className="structure-side structure-side-right">
+            <StrukturNode jabatan="Sekretaris" nama="Afifaturrauf, S.Pd." />
+          </div>
+        </div>
+
+        <div className="structure-divisions-link" aria-hidden="true" />
+        <div className="structure-divisions">
+          {divisions.map((division) => (
+            <div className="structure-division" key={division.jabatan}>
+              <StrukturNode jabatan={division.jabatan} nama={division.nama} />
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function Profil() {
   const profil = useFetch("/profil/");
-  const pengurus = useFetch("/pengurus/");
   useTitle("Profil", profil.data?.tentang);
 
   return <div className="profile-page">
@@ -76,22 +140,7 @@ export default function Profil() {
           <span className="profile-eyebrow">Moto Kami</span>
           <h2>“{p.tagline}”</h2>
         </section>}
-
-        <section className="profile-details" aria-label="Pengurus panti">
-          <article className="profile-detail-card">
-            <span className="profile-detail-index" aria-hidden="true">04</span>
-            <h2>Pengurus Panti</h2>
-            {pengurus.loading
-              ? <p>Memuat data pengurus…</p>
-              : pengurus.error
-                ? <p>Data pengurus belum dapat dimuat.</p>
-                : <ol>
-                    {(pengurus.data.results ?? pengurus.data).map((orang) => (
-                      <li key={orang.id}><strong>{orang.nama}</strong> — {orang.jabatan}</li>
-                    ))}
-                  </ol>}
-          </article>
-        </section>
+        <StrukturKepengurusan />
       </>;
     }}</Status>
   </div>;
