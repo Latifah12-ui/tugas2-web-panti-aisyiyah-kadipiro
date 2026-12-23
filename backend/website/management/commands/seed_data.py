@@ -37,11 +37,34 @@ class Command(BaseCommand):
         data = json.loads(src.read_text(encoding="utf-8"))
 
         if Profil.objects.exists():
+            profil = Profil.objects.first()
+            p = dict(data["profil"])
+            angka = p.pop("angka_penting", [])
+            for i, a in enumerate(angka, start=1):
+                p[f"angka{i}_label"], p[f"angka{i}_nilai"] = a["label"], a["nilai"]
+            p.pop("gambar_utama", None)
+            for field, value in p.items():
+                setattr(profil, field, value)
+            profil.save()
+            for i, row in enumerate(data.get("pengurus", [])):
+                obj, _ = Pengurus.objects.update_or_create(
+                    nama=row["nama"], jabatan=row["jabatan"],
+                    defaults={"periode": row["periode"], "urutan": i},
+                )
+            for i, row in enumerate(data.get("layanan", [])):
+                obj, _ = Layanan.objects.update_or_create(
+                    nama=row["nama"],
+                    defaults={
+                        "ringkasan": row["ringkasan"],
+                        "deskripsi": row["deskripsi"],
+                        "urutan": i,
+                    },
+                )
             for i, row in enumerate(data.get("tautan", [])):
                 Tautan.objects.update_or_create(
                     url=row["url"], defaults={"nama": row["nama"], "urutan": i}
                 )
-            self.stdout.write("Profil sudah ada; tautan resmi disinkronkan, data lainnya dilewati.")
+            self.stdout.write(self.style.SUCCESS("Profil, pengurus, layanan, dan tautan resmi disinkronkan."))
             return
 
         p = data["profil"]
