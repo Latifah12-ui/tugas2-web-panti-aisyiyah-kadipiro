@@ -21,7 +21,9 @@ export default function Layout() {
           )}
           <span>{NAMA_PANTI}</span>
         </Link>
-        <button className="burger" onClick={() => setOpen(!open)} aria-label="Menu">☰</button>
+        <button className="burger" onClick={() => setOpen(!open)} aria-label={open ? "Tutup menu" : "Buka menu"} aria-expanded={open}>
+          <span /><span /><span />
+        </button>
         <nav className={open ? "nav open" : "nav"} onClick={() => setOpen(false)}>
           {MENU.map(([to, label]) => <NavLink key={to} to={to} end={to === "/"}>{label}</NavLink>)}
         </nav>

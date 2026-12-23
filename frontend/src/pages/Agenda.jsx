@@ -81,7 +81,7 @@ function KalenderAgenda() {
           <h2>Ada kegiatan seru yang akan datang</h2>
           <p>Pilih tanggal untuk melihat detail agenda. Semua waktu mengikuti WIB.</p>
         </div>
-        <div className="agenda-intro-mark" aria-hidden="true">✦</div>
+        <div className="agenda-intro-mark" aria-hidden="true">A</div>
       </div>
       <Status state={agenda}>{(items) => {
         const agendaPerTanggal = new Map();
@@ -173,7 +173,7 @@ function KalenderAgenda() {
                   ) : (
                     <>
                       <span className="calendar-detail-label">AGENDA TERDEKAT</span>
-                      <div className="calendar-empty-icon" aria-hidden="true">☀</div>
+                      <div className="calendar-empty-icon" aria-hidden="true">—</div>
                       <h4>Belum ada agenda</h4>
                       <p className="calendar-no-event">Jadwal kegiatan berikutnya akan muncul di sini.</p>
                     </>
@@ -192,7 +192,7 @@ function KalenderAgenda() {
             {items.length
               ? <ul className="plain upcoming-agenda-list">{items.map((item) => <AgendaItem key={item.id} a={item} />)}</ul>
               : <div className="agenda-empty-state">
-                  <div aria-hidden="true">✦</div>
+                  <div aria-hidden="true">—</div>
                   <strong>Belum ada agenda mendatang</strong>
                   <p>Silakan cek kembali nanti untuk melihat kegiatan terbaru.</p>
                 </div>}
