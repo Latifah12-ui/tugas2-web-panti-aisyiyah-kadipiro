@@ -16,15 +16,16 @@ function InfoCard({ icon, title, children }) {
 
 export default function Profil() {
   const profil = useFetch("/profil/");
+  const pengurus = useFetch("/pengurus/");
   useTitle("Profil", profil.data?.tentang);
 
   return <div className="profile-page">
     <Status state={profil} notFound={<p className="state">Informasi profil belum tersedia.</p>}>{(p) => {
       const highlights = (p.angka_penting || []).filter((item) => available(item.label) && available(item.nilai));
       const extraFacts = [
-        available(p.sejarah) && { icon: "\u{1F4D6}", title: "Sejarah", text: p.sejarah },
-        available(p.organisasi_induk) && { icon: "\u{1F3E2}", title: "Di bawah naungan", text: p.organisasi_induk },
-        available(p.jam_layanan) && { icon: "\u{1F552}", title: "Jam layanan", text: p.jam_layanan },
+        available(p.sejarah) && { icon: "01", title: "Sejarah", text: p.sejarah },
+        available(p.organisasi_induk) && { icon: "02", title: "Di bawah naungan", text: p.organisasi_induk },
+        available(p.jam_layanan) && { icon: "03", title: "Jam layanan", text: p.jam_layanan },
       ].filter(Boolean);
       return <>
         <section className="profile-intro">
@@ -33,41 +34,41 @@ export default function Profil() {
             <h1>{p.nama || "Profil Panti"}</h1>
             {available(p.tentang) && <p className="profile-description">{p.tentang}</p>}
             <div className="profile-actions">
-              <Link className="profile-button profile-button-primary" to="/donasi"><span aria-hidden="true">&#x1F49A;</span> Donasi Sekarang</Link>
+              <Link className="profile-button profile-button-primary" to="/donasi">Donasi Sekarang</Link>
               <Link className="profile-button profile-button-secondary" to="/layanan">Lihat Program Kami <span aria-hidden="true">›</span></Link>
             </div>
           </div>
           <div className="profile-photo-wrap">
             {p.gambar_utama ? <img className="profile-photo" src={p.gambar_utama} alt={`Gedung ${p.nama || "panti"}`} />
-              : <div className="profile-photo-placeholder" aria-label="Foto panti belum tersedia"><span aria-hidden="true">&#x1F3E1;</span></div>}
+              : <div className="profile-photo-placeholder" aria-label="Foto panti belum tersedia">Panti</div>}
             {highlights.slice(0, 1).map((item) => <div className="profile-photo-badge" key={item.label}>
-              <span className="profile-badge-icon" aria-hidden="true">&#x1F331;</span><span><strong>{item.nilai}</strong><small>{item.label}</small></span>
+              <span className="profile-badge-icon" aria-hidden="true">A</span><span><strong>{item.nilai}</strong><small>{item.label}</small></span>
             </div>)}
           </div>
         </section>
 
         <section className="profile-highlights" aria-label="Informasi singkat">
-          {highlights.slice(0, 3).map((item, index) => <InfoCard key={item.label} icon={["\u{1F4C5}", "\u{1F9D2}", "\u2728"][index]} title={item.label}>{item.nilai}</InfoCard>)}
+          {highlights.slice(0, 3).map((item, index) => <InfoCard key={item.label} icon={String(index + 1).padStart(2, "0")} title={item.label}>{item.nilai}</InfoCard>)}
           {extraFacts.map((fact) => <InfoCard key={fact.title} icon={fact.icon} title={fact.title}>{fact.text}</InfoCard>)}
         </section>
 
         <section className="profile-details" aria-label="Detail profil">
-          {!available(p.visi) && !p.misi_list?.some(available) && <article className="profile-detail-card"><span className="profile-detail-icon" aria-hidden="true">📝</span><h2>Visi &amp; Misi</h2><p>Informasi visi dan misi belum tersedia.</p></article>}
+          {!available(p.visi) && !p.misi_list?.some(available) && <article className="profile-detail-card"><span className="profile-detail-index" aria-hidden="true">01</span><h2>Visi &amp; Misi</h2><p>Informasi visi dan misi belum tersedia.</p></article>}
           {available(p.visi) && <article className="profile-detail-card profile-vision-card">
-            <span className="profile-detail-icon" aria-hidden="true">&#x1F31F;</span>
+            <span className="profile-detail-index" aria-hidden="true">01</span>
             <h2>Visi</h2><p>{p.visi}</p>
           </article>}
           {p.misi_list?.some(available) && <article className="profile-detail-card profile-mission-card">
-            <span className="profile-detail-icon" aria-hidden="true">&#x1F3AF;</span>
+            <span className="profile-detail-index" aria-hidden="true">02</span>
             <h2>Misi</h2><ol>{p.misi_list.filter(available).map((m, i) => <li key={i}>{m}</li>)}</ol>
           </article>}
           {(available(p.tentang) || available(p.alamat) || available(p.telepon) || available(p.email)) && <article className="profile-detail-card profile-other-card">
-            <span className="profile-detail-icon" aria-hidden="true">&#x1F49A;</span>
+            <span className="profile-detail-index" aria-hidden="true">03</span>
             <h2>Tentang Kami</h2>
             {available(p.tentang) && <p>{p.tentang}</p>}
-            {available(p.alamat) && <p><strong>&#x1F4CD; Alamat:</strong> {p.alamat}</p>}
-            {available(p.telepon) && <p><strong>&#x260E;&#xFE0F; Telepon:</strong> {p.telepon}</p>}
-            {available(p.email) && <p><strong>&#x2709;&#xFE0F; Email:</strong> {p.email}</p>}
+            {available(p.alamat) && <p><strong>Alamat:</strong> {p.alamat}</p>}
+            {available(p.telepon) && <p><strong>Telepon:</strong> {p.telepon}</p>}
+            {available(p.email) && <p><strong>Email:</strong> {p.email}</p>}
           </article>}
         </section>
 
@@ -75,6 +76,22 @@ export default function Profil() {
           <span className="profile-eyebrow">Moto Kami</span>
           <h2>“{p.tagline}”</h2>
         </section>}
+
+        <section className="profile-details" aria-label="Pengurus panti">
+          <article className="profile-detail-card">
+            <span className="profile-detail-index" aria-hidden="true">04</span>
+            <h2>Pengurus Panti</h2>
+            {pengurus.loading
+              ? <p>Memuat data pengurus…</p>
+              : pengurus.error
+                ? <p>Data pengurus belum dapat dimuat.</p>
+                : <ol>
+                    {(pengurus.data.results ?? pengurus.data).map((orang) => (
+                      <li key={orang.id}><strong>{orang.nama}</strong> — {orang.jabatan}</li>
+                    ))}
+                  </ol>}
+          </article>
+        </section>
       </>;
     }}</Status>
   </div>;

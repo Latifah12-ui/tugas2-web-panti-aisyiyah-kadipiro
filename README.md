@@ -9,7 +9,7 @@
 
 ## Objek yang dipilih
 Nama lengkap: **Panti Asuhan Yatim Putri Aisyiyah II Kadipiro** · Jenis: AUM sosial · Wilayah: Kadipiro, Banjarsari, Surakarta · Organisasi induk: PDA 'Aisyiyah Kota Surakarta
-Pengurus pemberi izin: **ISI**
+Pengurus pemberi izin: **Dra. Elly Elliyun, Ketua Panti**
 
 ### Sumber data
 | Data | Sumber | Tanggal diambil |
@@ -17,7 +17,7 @@ Pengurus pemberi izin: **ISI**
 | Alamat: Jl. Tulang Bawang Utara 41, Surakarta | Tautan Google Maps pilihan objek | ISI tanggal |
 | Mulai beroperasi 25 Des 1996; di bawah PDA Surakarta | Jurnal pengabdian (ejurnalmalahayati.ac.id, artikel 5670) | ISI tanggal |
 | Kecamatan Banjarsari | Jurnal pengabdian (Garuda Kemdikbud, Suryanti & Kusumaningtyas) | ISI tanggal |
-| ISI | Wawancara pengurus: ISI | ISI |
+| Profil, alamat, visi, misi, pengurus, layanan, dan jadwal | Daftar Pertanyaan: Website Panti Asuhan Yatim Putri Aisyiyah II Kadipiro Surakarta | 23 Desember 2026 |
 
 Aturan data: tidak ada foto anak asuh yang wajahnya dapat dikenali, tidak ada data anak asuh (nama, foto, kondisi), tidak ada nomor HP pribadi/alamat rumah/NIK. Data yang tidak ada ditulis "belum tersedia".
 
