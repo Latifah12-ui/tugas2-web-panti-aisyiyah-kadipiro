@@ -1367,8 +1367,8 @@ input:focus, textarea:focus, select:focus { border-color: #198166; outline-color
 
 /* Editorial refresh: warm spacing, clear hierarchy, and restrained details. */
 :root {
-  --font-heading: "Fraunces", Georgia, serif;
-  --font-body: "Source Sans 3", "Segoe UI", sans-serif;
+  --font-heading: "Raleway", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Karla", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --paper: #f4f7f7;
   --surface: #ffffff;
   --text: #183844;
