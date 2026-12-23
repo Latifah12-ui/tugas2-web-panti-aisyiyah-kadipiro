@@ -46,11 +46,25 @@ class Command(BaseCommand):
             for field, value in p.items():
                 setattr(profil, field, value)
             profil.save()
-            for i, row in enumerate(data.get("pengurus", [])):
-                obj, _ = Pengurus.objects.update_or_create(
-                    nama=row["nama"], jabatan=row["jabatan"],
-                    defaults={"periode": row["periode"], "urutan": i},
-                )
+            pengurus_by_jabatan = {}
+            for row in data.get("pengurus", []):
+                pengurus_by_jabatan.setdefault(row["jabatan"], []).append(row)
+
+            for jabatan, rows in pengurus_by_jabatan.items():
+                existing = list(Pengurus.objects.filter(jabatan=jabatan).order_by("urutan", "id"))
+                for index, row in enumerate(rows):
+                    if index < len(existing):
+                        obj = existing[index]
+                        obj.nama = row["nama"]
+                        obj.periode = row["periode"]
+                        obj.urutan = sum(len(values) for values in list(pengurus_by_jabatan.values())[:list(pengurus_by_jabatan).index(jabatan)]) + index
+                        obj.save(update_fields=["nama", "periode", "urutan"])
+                    else:
+                        urutan = sum(len(values) for values in list(pengurus_by_jabatan.values())[:list(pengurus_by_jabatan).index(jabatan)]) + index
+                        Pengurus.objects.create(
+                            nama=row["nama"], jabatan=row["jabatan"],
+                            periode=row["periode"], urutan=urutan,
+                        )
             for i, row in enumerate(data.get("layanan", [])):
                 obj, _ = Layanan.objects.update_or_create(
                     nama=row["nama"],
