@@ -1,18 +1,32 @@
-﻿:root {
+﻿@import url("https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Mulish:wght@400;500;600;700;800&family=Patrick+Hand&display=swap");
+
+:root {
+  --primary-color: #14472A;
+  --secondary-color: #1C7A3F;
+  --accent-color: #1C7A3F;
+  --decor-color: #F28C28;
+  --cta-color: #FFDD57;
+  --cta-text-color: #173A22;
+  --cream: #FFF8E1;
+  --section-cream: #FFF4C7;
+  --body-text: #33402A;
+  --font-heading: "Baloo 2", "Segoe UI", sans-serif;
+  --font-body: "Mulish", "Segoe UI", system-ui, sans-serif;
+  --font-hand: "Patrick Hand", "Segoe UI", cursive;
   color-scheme: light;
-  --green-950: #2b6777;
-  --green-900: #2b6777;
-  --green-800: #2b6777;
-  --green-700: #52ab98;
-  --yellow: #E9DD8A;
+  --green-950: #14472A;
+  --green-900: #14472A;
+  --green-800: #1C7A3F;
+  --green-700: #1C7A3F;
+  --yellow: #FFDD57;
   --gold: var(--yellow);
-  --gold-soft: #c8d8e4;
-  --paper: #f2f2f2;
-  --surface: #ffffff;
-  --text: #2b6777;
-  --muted: #2b6777;
-  --border: #c8d8e4;
-  --shadow: 0 12px 32px rgba(43, 103, 119, .09);
+  --gold-soft: #FFF4C7;
+  --paper: #FFF8E1;
+  --surface: #FFFFFF;
+  --text: #33402A;
+  --muted: #33402A;
+  --border: #E4D49A;
+  --shadow: 0 12px 32px rgba(20, 71, 42, .09);
   --font-body: "Karla", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --font-heading: "Raleway", "Segoe UI", system-ui, sans-serif;
   font-family: var(--font-body);
@@ -1911,5 +1925,454 @@ select {
 
   .site-footer {
     margin-top: 48px;
+  }
+}
+
+/* Sprout palette and warm kindergarten-inspired application */
+:root {
+  --font-heading: "Baloo 2", "Segoe UI", sans-serif;
+  --font-body: "Mulish", "Segoe UI", system-ui, sans-serif;
+  --font-hand: "Patrick Hand", "Segoe UI", cursive;
+  --paper: #FFF8E1;
+  --surface: #FFFFFF;
+  --text: #33402A;
+  --muted: #33402A;
+  --border: #E3D69C;
+  --shadow: 0 8px 0 rgba(20, 71, 42, .12);
+  --green-950: #14472A;
+  --green-900: #14472A;
+  --green-800: #1C7A3F;
+  --green-700: #1C7A3F;
+  --gold: #FFDD57;
+  --gold-soft: #FFF4C7;
+}
+
+body {
+  background: radial-gradient(circle at 10% 8%, rgba(242, 140, 40, .08), transparent 22rem), var(--paper);
+  color: var(--text);
+  font-family: var(--font-body);
+}
+
+h1, h2, h3 {
+  color: var(--green-950);
+  font-family: var(--font-heading);
+}
+
+a {
+  color: var(--green-800);
+}
+
+a:hover {
+  color: var(--green-950);
+}
+
+.header {
+  min-height: 72px;
+  border-bottom: 0;
+  background: #14472A;
+  box-shadow: 0 5px 0 rgba(20, 71, 42, .18);
+  backdrop-filter: none;
+}
+
+.header a {
+  color: #FFF8E1;
+}
+
+.brand {
+  max-width: 420px;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  line-height: 1.12;
+}
+
+.nav a {
+  border-radius: 999px;
+  color: #FFF8E1;
+  font-family: var(--font-hand);
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.nav a:hover,
+.nav a.active {
+  background: rgba(255, 221, 87, .12);
+  box-shadow: none;
+  color: #FFDD57;
+}
+
+.burger {
+  border-color: rgba(255, 248, 225, .35);
+  border-radius: 999px;
+  background: #14472A;
+  color: #FFF8E1;
+}
+
+.burger span {
+  background: #FFF8E1;
+}
+
+main.container {
+  padding-bottom: 3rem;
+}
+
+.card,
+.form,
+.calendar,
+.agenda,
+.profile-info-card,
+.profile-detail-card,
+.profile-detail-card,
+.donasi-form-card,
+.agenda-intro,
+.calendar-detail {
+  border-radius: 24px;
+  box-shadow: 0 6px 0 rgba(20, 71, 42, .10);
+}
+
+.card {
+  border: 2px solid rgba(20, 71, 42, .10);
+  background: #FFFFFF;
+  overflow: hidden;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: #1C7A3F;
+  box-shadow: 0 10px 0 rgba(20, 71, 42, .10);
+}
+
+.card img {
+  border-radius: 18px;
+  filter: none;
+}
+
+.card p,
+.profile-description,
+.profile-detail-card p,
+.agenda p,
+.calendar-detail p {
+  color: #33402A;
+}
+
+button,
+.home-page .home-button,
+.profile-button,
+.donasi-submit,
+.donasi-success-link {
+  border-radius: 999px;
+  border: 2px solid #1C7A3F;
+  background: #1C7A3F;
+  box-shadow: 0 5px 0 rgba(20, 71, 42, .55);
+  color: #FFFFFF;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+button:hover:not(:disabled),
+.home-page .home-button:hover,
+.profile-button:hover,
+.donasi-submit:hover:not(:disabled),
+.donasi-success-link:hover {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 rgba(20, 71, 42, .55);
+}
+
+.home-page .home-button-donate,
+.profile-button-primary,
+.donasi-submit,
+.donasi-success-link {
+  border-color: #FFDD57;
+  background: #FFDD57;
+  color: #173A22;
+  box-shadow: 0 5px 0 rgba(20, 71, 42, .55);
+}
+
+.home-page .home-button-donate:hover,
+.profile-button-primary:hover,
+.donasi-submit:hover:not(:disabled),
+.donasi-success-link:hover {
+  border-color: #FFE98A;
+  background: #FFE98A;
+  color: #173A22;
+}
+
+.home-page .home-button-learn,
+.profile-button-secondary {
+  border-color: #1C7A3F;
+  background: transparent;
+  color: #1C7A3F;
+  box-shadow: 0 5px 0 rgba(28, 122, 63, .20);
+}
+
+.home-page > .home-hero {
+  min-height: 560px;
+  border: 0;
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at 88% 18%, rgba(255, 221, 87, .24), transparent 12rem),
+    linear-gradient(135deg, #14472A 0%, #1C7A3F 100%),
+    var(--home-photo, linear-gradient(135deg, #14472A, #1C7A3F)) center/cover no-repeat;
+  box-shadow: 0 10px 0 rgba(20, 71, 42, .16);
+  color: #FFF8E1;
+}
+
+.home-welcome-badge {
+  border: 0;
+  border-radius: 999px;
+  background: #FFDD57;
+  color: #173A22;
+  font-family: var(--font-hand);
+  font-size: 1rem;
+  letter-spacing: 0;
+  padding: .35rem .9rem;
+}
+
+.home-page .home-hero h1,
+.profile-intro h1 {
+  color: #FFF8E1;
+  font-family: var(--font-heading);
+  letter-spacing: -.03em;
+}
+
+.home-page .home-tagline {
+  color: #FFF8E1;
+}
+
+.home-page > .home-stats {
+  border: 2px solid rgba(20, 71, 42, .10);
+  border-radius: 24px;
+  background: #FFFFFF;
+  box-shadow: 0 8px 0 rgba(20, 71, 42, .10);
+}
+
+.home-page .home-stat strong,
+.home-stat-index,
+.home-page .home-stat-label {
+  color: #14472A;
+}
+
+.home-stat-index {
+  color: #F28C28;
+  font-family: var(--font-hand);
+  font-size: 1.15rem;
+}
+
+.section {
+  margin: 2.4rem 0 !important;
+  padding: clamp(1.4rem, 4vw, 3rem) 0;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 28px !important;
+}
+
+.home-layanan,
+.home-news,
+.home-agenda {
+  background: #FFF4C7 !important;
+  padding: clamp(1.4rem, 4vw, 3rem) clamp(1rem, 3vw, 2rem);
+  box-shadow: none !important;
+}
+
+.home-news {
+  background: #FFF8E1 !important;
+}
+
+.section-head {
+  border-bottom: 2px dashed rgba(20, 71, 42, .18);
+}
+
+.section-eyebrow,
+.profile-eyebrow,
+.agenda-eyebrow,
+.calendar-kicker,
+.calendar-detail-label {
+  color: #1C7A3F;
+  font-family: var(--font-hand);
+  font-size: .9rem;
+  letter-spacing: .04em;
+}
+
+.section-link,
+.map-link {
+  border-bottom: 0;
+  color: #1C7A3F;
+  font-weight: 800;
+}
+
+.home-news .card,
+.home-layanan .card {
+  border: 2px solid rgba(20, 71, 42, .10);
+  border-radius: 24px;
+  background: #FFFFFF;
+  padding: 1rem;
+}
+
+.home-agenda .agenda,
+.agenda,
+.calendar,
+.agenda-intro,
+.calendar-detail,
+.profile-info-card,
+.profile-detail-card,
+.form,
+.donasi-form-card {
+  border: 2px solid rgba(20, 71, 42, .10);
+  background: #FFFFFF;
+}
+
+.calendar-day.has-events,
+.agenda-intro,
+.calendar-detail {
+  background: #FFF4C7;
+}
+
+.calendar-day.selected,
+.calendar-day.selected:hover {
+  border-color: #14472A;
+  background: #14472A;
+  color: #FFF8E1;
+}
+
+.profile-intro {
+  border-radius: 28px;
+  background: #14472A;
+  color: #FFF8E1;
+  padding: clamp(1.5rem, 5vw, 3.5rem);
+}
+
+.profile-intro h1 {
+  color: #FFF8E1;
+}
+
+.profile-description {
+  color: #FFF8E1;
+}
+
+.profile-photo-badge {
+  background: #FFDD57;
+  color: #173A22;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 5px 0 rgba(20, 71, 42, .18);
+}
+
+.profile-photo-badge strong,
+.profile-photo-badge small {
+  color: #173A22;
+}
+
+.profile-motto {
+  border: 2px dashed #F28C28;
+  border-radius: 24px;
+  background: #FFF4C7;
+}
+
+.profile-detail-index,
+.profile-badge-icon,
+.profile-detail-icon,
+.agenda-intro-mark,
+.calendar-empty-icon {
+  border: 0;
+  background: #FFDD57;
+  color: #173A22;
+  border-radius: 50%;
+  font-family: var(--font-hand);
+}
+
+input,
+textarea,
+select,
+.donasi-control {
+  border: 2px solid #E3D69C;
+  border-radius: 12px;
+  background: #FFFFFF;
+  color: #33402A;
+}
+
+input:focus,
+textarea:focus,
+select:focus,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+.donasi-control:focus-visible,
+.donasi-money-input:focus-within {
+  border-color: #1C7A3F;
+  outline: 3px solid rgba(255, 221, 87, .85);
+  outline-offset: 2px;
+}
+
+.donasi-method-tab.is-active,
+.donasi-preset.is-active,
+.donasi-bank.is-selected,
+.donasi-qris-card.is-selected {
+  border-color: #1C7A3F;
+  background: #FFF4C7;
+  color: #14472A;
+}
+
+.site-footer {
+  margin-top: 64px;
+  border-top: 12px solid #FFDD57;
+  background: #14472A;
+  color: #FFF8E1;
+}
+
+.footer-brand-name,
+.footer-heading,
+.footer-description,
+.footer-tagline,
+.footer-address,
+.footer-copyright,
+.footer-credit {
+  color: #FFF8E1;
+}
+
+.footer-links a,
+.footer-brand-name,
+.site-footer a {
+  color: #FFDD57;
+}
+
+.footer-links a:hover,
+.site-footer a:hover {
+  color: #FFF8E1;
+}
+
+.footer-heading {
+  font-family: var(--font-heading);
+}
+
+.navmenu a:focus-visible,
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 3px solid #FFDD57;
+  outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  .header {
+    min-height: 64px;
+  }
+
+  .nav {
+    top: 64px;
+    background: #14472A;
+  }
+
+  .nav a {
+    border-bottom: 1px solid rgba(255, 248, 225, .12);
+  }
+
+  .profile-intro {
+    padding: 1.5rem;
+  }
+
+  .home-page > .home-stats {
+    width: calc(100% - 24px);
   }
 }
