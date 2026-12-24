@@ -33,28 +33,28 @@ export default function Layout() {
       <footer className="footer site-footer">
         <div className="footer-inner">
           <div className="footer-grid">
-            <section className="footer-col footer-brand">
+            <div className="footer-col footer-brand">
               <Link to="/" className="footer-brand-name">Panti Asuhan Yatim Putri Aisyiyah II Kadipiro</Link>
               <p className="footer-tagline">Di bawah Pimpinan Daerah 'Aisyiyah Kota Surakarta</p>
               <p className="footer-description">Pengasuhan dan pendidikan anak yatim putri di Kadipiro, Surakarta.</p>
-            </section>
-            <section className="footer-col">
+            </div>
+            <div className="footer-col">
               <h2 className="footer-heading">Tautan Cepat</h2>
               <ul className="footer-links">
                 {FOOTER_MENU.map(([to, label]) => <li key={to}><Link to={to}>{label}</Link></li>)}
               </ul>
-            </section>
-            <section className="footer-col">
+            </div>
+            <div className="footer-col">
               <h2 className="footer-heading">Persyarikatan</h2>
               <ul className="footer-links">
                 <li><a href="https://muhammadiyah.or.id/" target="_blank" rel="noreferrer">Persyarikatan Muhammadiyah</a></li>
                 <li><a href="https://aisyiyah-surakarta.or.id/" target="_blank" rel="noreferrer">PDA Kota Surakarta</a></li>
               </ul>
-            </section>
-            <section className="footer-col">
+            </div>
+            <div className="footer-col">
               <h2 className="footer-heading">Hubungi Kami</h2>
               <address className="footer-address">Jalan Tulang Bawang Utara No. 41, Kadipiro, Banjarsari, Surakarta</address>
-            </section>
+            </div>
           </div>
           <div className="footer-bottom">
             <p className="footer-copyright">© 2026 Panti Asuhan Yatim Putri Aisyiyah II Kadipiro. Website tugas kuliah, bukan website resmi Panti Asuhan Yatim Putri Aisyiyah II Kadipiro.</p>
