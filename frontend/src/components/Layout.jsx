@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, NavLink, Outlet } from "react-router-dom";
 
-const NAMA_PANTI = "Panti Asuhan 'Aisyiyah II Kadipiro";
+const NAMA_PANTI = "Panti Asuhan Yatim Putri 'Aisyiyah II Kadipiro";
 
 const MENU = [["/", "Beranda"], ["/profil", "Profil"], ["/layanan", "Layanan"],
   ["/berita", "Berita"], ["/agenda", "Agenda"], ["/donasi", "Donasi"], ["/kontak", "Kontak"]];
