@@ -9,27 +9,28 @@ const FOOTER_MENU = MENU.filter(([to]) => to !== "/");
 
 export default function Layout() {
   const [open, setOpen] = useState(false);
-  const [logoAvailable, setLogoAvailable] = useState(true);
 
   return (
     <>
-      <header className="header">
-        <Link to="/" className="brand">
-          {logoAvailable && (
-            <img src="/logo-muhammadiyah.svg" alt="Logo Muhammadiyah" width="36" height="36"
-              onError={() => setLogoAvailable(false)} />
-          )}
-          <span>{NAMA_PANTI}</span>
-        </Link>
-        <button className="burger" onClick={() => setOpen(!open)} aria-label={open ? "Tutup menu" : "Buka menu"} aria-expanded={open}>
-          <span /><span /><span />
-        </button>
-        <nav className={open ? "nav open" : "nav"} onClick={() => setOpen(false)}>
-          {MENU.map(([to, label]) => <NavLink key={to} to={to} end={to === "/"}>{label}</NavLink>)}
-        </nav>
+      <header className={`header sprout-header${open ? " mobile-nav-active" : ""}`}>
+        <div className="header-container container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
+          <Link to="/" className="logo d-flex align-items-center me-auto me-xl-0">
+            <span className="logo-mark"><i className="bi bi-flower3" aria-hidden="true" /></span>
+            <h1 className="sitename">{NAMA_PANTI}</h1>
+          </Link>
+          <nav className="navmenu" aria-label="Navigasi utama">
+            <ul onClick={() => setOpen(false)}>
+              {MENU.map(([to, label]) => <li key={to}><NavLink to={to} end={to === "/"}>{label}</NavLink></li>)}
+            </ul>
+            <button className="mobile-nav-toggle d-xl-none" onClick={() => setOpen(!open)} aria-label={open ? "Tutup menu" : "Buka menu"} aria-expanded={open}>
+              <i className={`bi ${open ? "bi-x" : "bi-list"}`} aria-hidden="true" />
+            </button>
+          </nav>
+          <Link className="btn-getstarted" to="/donasi">Dukung panti</Link>
+        </div>
       </header>
       <main className="container"><Outlet /></main>
-      <footer className="site-footer">
+      <footer className="footer site-footer">
         <div className="footer-inner">
           <div className="footer-grid">
             <section className="footer-col footer-brand">

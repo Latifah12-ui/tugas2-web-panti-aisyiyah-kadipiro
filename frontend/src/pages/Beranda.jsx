@@ -29,16 +29,53 @@ function BerandaSection({ path, judul, eyebrow, itemName, tautan, className = ""
 
 function HomeHero({ profile }) {
   return (
-    <section className="home-hero" style={profile?.gambar_utama ? { "--home-photo": `url("${profile.gambar_utama}")` } : undefined}>
-      <div className="home-hero-copy">
-        <span className="home-welcome-badge">{profile?.organisasi_induk || "Panti Asuhan Yatim Putri 'Aisyiyah II Kadipiro"}</span>
-        <h1>Menumbuhkan,<br /><span>mendidik, mendampingi.</span></h1>
-        <p className="home-tagline">{profile?.tagline && profile.tagline.toLowerCase() !== "belum tersedia" ? profile.tagline : PENGANTAR}</p>
-        <div className="home-actions">
-          <Link className="home-button home-button-donate" to="/donasi">Bantu mereka sekarang</Link>
-          <Link className="home-button home-button-learn" to="/profil">Pelajari lebih lanjut <span aria-hidden="true">›</span></Link>
+    <section id="hero" className="hero section sprout-home-hero">
+      <div className="container">
+        <div className="hero-shapes" aria-hidden="true">
+          <span className="blob blob-1" />
+          <span className="blob blob-2" />
+          <span className="dot-ring" />
+          <i className="bi bi-flower1 doodle d-1" />
+          <i className="bi bi-brightness-high doodle d-2" />
         </div>
-        <span className="home-since">Mendampingi sejak 1996</span>
+        <div className="row justify-content-center">
+          <div className="col-lg-10 col-xl-9 text-center hero-copy">
+            <span className="hand kicker">{profile?.organisasi_induk || "Panti Asuhan Yatim Putri 'Aisyiyah II Kadipiro"}</span>
+            <h1>Menumbuhkan, <span>mendidik, mendampingi.</span></h1>
+            <p>{profile?.tagline && profile.tagline.toLowerCase() !== "belum tersedia" ? profile.tagline : PENGANTAR}</p>
+            <div className="hero-actions">
+              <Link to="/donasi" className="btn-sprout">Bantu panti <i className="bi bi-arrow-right" /></Link>
+              <Link to="/profil" className="btn-sprout ghost">Kenali panti</Link>
+            </div>
+          </div>
+        </div>
+        <div className="photo-tickets">
+          <div className="ticket-wrap w-left">
+            <figure className="ticket scallop-top">
+              <img src="/sprout-template/Sprout/assets/img/education/kindergarten-5.webp" alt="Suasana kegiatan edukatif" />
+              <figcaption className="hand">belajar bersama</figcaption>
+            </figure>
+          </div>
+          <div className="ticket-wrap w-center">
+            <figure className="ticket scallop-top">
+              <img src="/sprout-template/Sprout/assets/img/education/kindergarten-15.webp" alt="Suasana kegiatan bersama" />
+              <figcaption className="hand">tumbuh bersama</figcaption>
+            </figure>
+            <span className="sticker">Mendampingi sejak 1996</span>
+          </div>
+          <div className="ticket-wrap w-right">
+            <figure className="ticket scallop-top">
+              <img src="/sprout-template/Sprout/assets/img/education/kindergarten-1.webp" alt="Suasana pembelajaran" />
+              <figcaption className="hand">bermain dan berkarya</figcaption>
+            </figure>
+          </div>
+        </div>
+        <ul className="hero-facts">
+          <li><i className="bi bi-calendar-heart" /> Mendampingi sejak 1996</li>
+          <li><i className="bi bi-people" /> Pengasuhan anak yatim putri</li>
+          <li><i className="bi bi-geo-alt" /> Kadipiro, Surakarta</li>
+          <li><i className="bi bi-patch-check" /> Di bawah PDA 'Aisyiyah</li>
+        </ul>
       </div>
     </section>
   );
@@ -90,6 +127,33 @@ function HighlightStats({ profile }) {
   );
 }
 
+function HomeMoments() {
+  const moments = [
+    { title: "Belajar bersama", detail: "Tumbuh dengan pendampingan", image: "/sprout-template/Sprout/assets/img/education/kindergarten-2.webp", className: "home-moment-small home-moment-left" },
+    { title: "Berkarya dan merawat", detail: "Belajar mandiri setiap hari", image: "/sprout-template/Sprout/assets/img/education/kindergarten-8.webp", className: "home-moment-main" },
+    { title: "Bermain bersama", detail: "Ruang aman untuk berkembang", image: "/sprout-template/Sprout/assets/img/education/kindergarten-14.webp", className: "home-moment-small home-moment-right" },
+  ];
+  return (
+    <section className="home-moments" aria-label="Kegiatan dan keseharian">
+      <div className="home-moments-inner">
+        <div className="home-moments-heading">
+          <span className="section-eyebrow">Cerita keseharian</span>
+          <h2>Ruang untuk tumbuh, belajar, dan berbagi</h2>
+        </div>
+        <div className="home-moments-gallery">
+          {moments.map((moment) => (
+            <figure className={`home-moment ${moment.className}`} key={moment.title}>
+              <img src={moment.image} alt={moment.title} loading="lazy" />
+              <figcaption><strong>{moment.title}</strong><span>{moment.detail}</span></figcaption>
+            </figure>
+          ))}
+          <span className="home-moments-stamp">Tumbuh<br />bersama</span>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function Beranda() {
   const profil = useFetch("/profil/");
   useTitle("Beranda", profil.data?.tagline || profil.data?.tentang || PENGANTAR);
@@ -97,6 +161,7 @@ export default function Beranda() {
     <div className="home-page">
       <HomeHero profile={profil.data} />
       <HighlightStats profile={profil.data} />
+      <HomeMoments />
       <HomeStory profile={profil.data} />
       <BerandaSection path="/layanan/" judul="Layanan dan pembinaan" eyebrow="Apa yang kami jalankan" itemName="layanan" tautan="/layanan" className="home-layanan">
         {(items) => <div className="grid">{items.map((l) => <LayananCard key={l.id} l={l} />)}</div>}
