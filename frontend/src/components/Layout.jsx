@@ -5,6 +5,7 @@ const NAMA_PANTI = "Panti Asuhan Yatim Putri 'Aisyiyah II Kadipiro";
 
 const MENU = [["/", "Beranda"], ["/profil", "Profil"], ["/layanan", "Layanan"],
   ["/berita", "Berita"], ["/agenda", "Agenda"], ["/donasi", "Donasi"], ["/kontak", "Kontak"]];
+const HEADER_MENU = MENU.filter(([to]) => to !== "/donasi");
 const FOOTER_MENU = MENU.filter(([to]) => to !== "/");
 
 export default function Layout() {
@@ -20,13 +21,15 @@ export default function Layout() {
           </Link>
           <nav className="navmenu" aria-label="Navigasi utama">
             <ul onClick={() => setOpen(false)}>
-              {MENU.map(([to, label]) => <li key={to}><NavLink to={to} end={to === "/"}>{label}</NavLink></li>)}
+              {HEADER_MENU.map(([to, label]) => <li key={to}><NavLink to={to} end={to === "/"}>{label}</NavLink></li>)}
             </ul>
             <button className="mobile-nav-toggle d-xl-none" onClick={() => setOpen(!open)} aria-label={open ? "Tutup menu" : "Buka menu"} aria-expanded={open}>
               <i className={`bi ${open ? "bi-x" : "bi-list"}`} aria-hidden="true" />
             </button>
           </nav>
-          <Link className="btn-getstarted" to="/donasi">Dukung panti</Link>
+          <Link className="btn-getstarted" to="/donasi">
+            <i className="bi bi-heart-fill" aria-hidden="true" /> Donasi
+          </Link>
         </div>
       </header>
       <main className="container"><Outlet /></main>

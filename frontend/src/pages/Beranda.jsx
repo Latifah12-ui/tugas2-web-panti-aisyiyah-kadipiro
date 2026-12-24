@@ -1,4 +1,5 @@
-﻿import { Link } from "react-router-dom";
+﻿import { useLayoutEffect } from "react";
+import { Link } from "react-router-dom";
 import { useFetch, useTitle } from "../hooks.js";
 import { AgendaItem, BeritaCard, LayananCard } from "./Cards.jsx";
 
@@ -41,10 +42,10 @@ function HomeHero({ profile }) {
         <div className="row justify-content-center">
           <div className="col-lg-10 col-xl-9 text-center hero-copy">
             <span className="hand kicker">{profile?.organisasi_induk || "Panti Asuhan Yatim Putri 'Aisyiyah II Kadipiro"}</span>
-            <h1>Menumbuhkan, <span>mendidik, mendampingi.</span></h1>
+            <h1>Menumbuhkan, <span>Mendidik, Mendampingi.</span></h1>
             <p>{profile?.tagline && profile.tagline.toLowerCase() !== "belum tersedia" ? profile.tagline : PENGANTAR}</p>
             <div className="hero-actions">
-              <Link to="/donasi" className="btn-sprout">Bantu panti <i className="bi bi-arrow-right" /></Link>
+              <Link to="/donasi" className="btn-sprout">Dukung panti</Link>
               <Link to="/profil" className="btn-sprout ghost">Kenali panti</Link>
             </div>
           </div>
@@ -70,12 +71,22 @@ function HomeHero({ profile }) {
             </figure>
           </div>
         </div>
-        <ul className="hero-facts">
-          <li><i className="bi bi-calendar-heart" /> Mendampingi sejak 1996</li>
-          <li><i className="bi bi-people" /> Pengasuhan anak yatim putri</li>
-          <li><i className="bi bi-geo-alt" /> Kadipiro, Surakarta</li>
-          <li><i className="bi bi-patch-check" /> Di bawah PDA 'Aisyiyah</li>
-        </ul>
+        <div className="hero-facts" aria-label="Informasi singkat panti">
+          {[
+            { icon: "bi-people", value: "27+", label: "Anak Asuh Dibina", detail: "Anak-anak yatim dan dhuafa yang kami bina" },
+            { icon: "bi-award", value: "11+", label: "Pengurus Aktif", detail: "Pengurus dan relawan yang berdedikasi" },
+            { icon: "bi-calendar3", value: "5+", label: "Program & Kegiatan", detail: "Program pendidikan, keagamaan dan sosial" },
+            { icon: "bi-heart", value: "14+", label: "Donatur & Sahabat", detail: "Sahabat baik yang telah percaya dan mendukung" },
+            { icon: "bi-globe", value: "3982", label: "Total Pengunjung", detail: "Orang yang mengunjungi website ini" },
+          ].map((fact) => (
+            <article className="hero-fact" key={fact.label}>
+              <i className={`bi ${fact.icon}`} aria-hidden="true" />
+              <strong>{fact.value}</strong>
+              <span>{fact.label}</span>
+              <small>{fact.detail}</small>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -154,14 +165,36 @@ function HomeMoments() {
   );
 }
 
+function SupporterBanner() {
+  return (
+    <section className="supporter-banner" aria-labelledby="supporter-banner-title">
+      <h2 id="supporter-banner-title">Didukung &amp; Berafiliasi Dengan</h2>
+      <div className="supporter-logo-grid">
+        {[1, 2, 3].map((item) => (
+          <div className="supporter-logo-slot" key={item} aria-label={`Template logo ${item}`}>
+            <span>Logo {item}</span>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 export default function Beranda() {
   const profil = useFetch("/profil/");
   useTitle("Beranda", profil.data?.tagline || profil.data?.tentang || PENGANTAR);
+  useLayoutEffect(() => {
+    if ("scrollRestoration" in window.history) window.history.scrollRestoration = "manual";
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+    window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+    requestAnimationFrame(() => window.scrollTo(0, 0));
+  }, []);
   return (
     <div className="home-page">
       <HomeHero profile={profil.data} />
-      <HighlightStats profile={profil.data} />
       <HomeMoments />
+      <SupporterBanner />
       <HomeStory profile={profil.data} />
       <BerandaSection path="/layanan/" judul="Layanan dan pembinaan" eyebrow="Apa yang kami jalankan" itemName="layanan" tautan="/layanan" className="home-layanan">
         {(items) => <div className="grid">{items.map((l) => <LayananCard key={l.id} l={l} />)}</div>}

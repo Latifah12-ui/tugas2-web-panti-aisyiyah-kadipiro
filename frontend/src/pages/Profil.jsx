@@ -102,21 +102,27 @@ export default function Profil() {
               <Link className="profile-button profile-button-secondary" to="/layanan">Lihat Program Kami <span aria-hidden="true">›</span></Link>
             </div>
           </div>
-          <div className="profile-photo-wrap">
-            {p.gambar_utama ? <img className="profile-photo" src={p.gambar_utama} alt={`Gedung ${p.nama || "panti"}`} />
-              : <div className="profile-photo-placeholder" aria-label="Foto panti belum tersedia">Panti</div>}
-            {highlights.slice(0, 1).map((item) => <div className="profile-photo-badge" key={item.label}>
-              <span className="profile-badge-icon" aria-hidden="true">A</span><span><strong>{item.nilai}</strong><small>{item.label}</small></span>
-            </div>)}
+          <div className="profile-media-column">
+            <div className="profile-photo-wrap">
+              {p.gambar_utama ? <img className="profile-photo" src={p.gambar_utama} alt={`Gedung ${p.nama || "panti"}`} />
+                : <div className="profile-photo-placeholder" aria-label="Foto panti belum tersedia">Panti</div>}
+            </div>
+            <section className="profile-highlights" aria-label="Informasi singkat">
+              {[
+                { icon: "01", title: "Berdiri Sejak 1963", text: "Bergerak melayani dengan kasih sejak tahun 1963." },
+                { icon: "02", title: "Di Bawah Naungan Aisyiyah", text: "Bagian dari gerakan dakwah sosial Muhammadiyah." },
+                { icon: "03", title: "Komitmen Kami", text: "Membina generasi Qurani, mandiri, dan berakhlak mulia." },
+              ].map((fact) => <InfoCard key={fact.title} icon={fact.icon} title={fact.title}>{fact.text}</InfoCard>)}
+            </section>
           </div>
         </section>
 
-        <section className="profile-highlights" aria-label="Informasi singkat">
-          {highlights.slice(0, 3).map((item, index) => <InfoCard key={item.label} icon={String(index + 1).padStart(2, "0")} title={item.label}>{item.nilai}</InfoCard>)}
-          {extraFacts.map((fact) => <InfoCard key={fact.title} icon={fact.icon} title={fact.title}>{fact.text}</InfoCard>)}
-        </section>
-
-        <section className="profile-details" aria-label="Detail profil">
+        {available(p.tagline) && <section className="profile-motto">
+          <span className="profile-eyebrow">Moto Kami</span>
+          <h2>“{p.tagline}”</h2>
+        </section>}
+        <StrukturKepengurusan />
+        <section className="profile-details" aria-label="Visi dan misi">
           {!available(p.visi) && !p.misi_list?.some(available) && <article className="profile-detail-card"><span className="profile-detail-index" aria-hidden="true">01</span><h2>Visi &amp; Misi</h2><p>Informasi visi dan misi belum tersedia.</p></article>}
           {available(p.visi) && <article className="profile-detail-card profile-vision-card">
             <span className="profile-detail-index" aria-hidden="true">01</span>
@@ -126,21 +132,21 @@ export default function Profil() {
             <span className="profile-detail-index" aria-hidden="true">02</span>
             <h2>Misi</h2><ol>{p.misi_list.filter(available).map((m, i) => <li key={i}>{m}</li>)}</ol>
           </article>}
-          {(available(p.tentang) || available(p.alamat) || available(p.telepon) || available(p.email)) && <article className="profile-detail-card profile-other-card">
-            <span className="profile-detail-index" aria-hidden="true">03</span>
-            <h2>Tentang Kami</h2>
-            {available(p.tentang) && <p>{p.tentang}</p>}
-            {available(p.alamat) && <p><strong>Alamat:</strong> {p.alamat}</p>}
-            {available(p.telepon) && <p><strong>Telepon:</strong> {p.telepon}</p>}
-            {available(p.email) && <p><strong>Email:</strong> {p.email}</p>}
-          </article>}
         </section>
-
-        {available(p.tagline) && <section className="profile-motto">
-          <span className="profile-eyebrow">Moto Kami</span>
-          <h2>“{p.tagline}”</h2>
-        </section>}
-        <StrukturKepengurusan />
+        <section className="profile-history" aria-labelledby="profile-history-title">
+          <div className="profile-history-heading">
+            <span className="profile-eyebrow">Detail Sejarah</span>
+            <h2 id="profile-history-title">Sejarah Panti</h2>
+          </div>
+          <div className="profile-history-grid">
+            {available(p.sejarah) && <article className="profile-history-main"><p>{p.sejarah}</p></article>}
+            {(available(p.alamat) || available(p.telepon) || available(p.email)) && <article className="profile-history-contact">
+              {available(p.alamat) && <p><strong>Alamat:</strong> {p.alamat}</p>}
+              {available(p.telepon) && <p><strong>Telepon:</strong> {p.telepon}</p>}
+              {available(p.email) && <p><strong>Email:</strong> {p.email}</p>}
+            </article>}
+          </div>
+        </section>
       </>;
     }}</Status>
   </div>;
