@@ -2,7 +2,6 @@
 import { useFetch, useTitle } from "../hooks.js";
 import { AgendaItem, BeritaCard, LayananCard } from "./Cards.jsx";
 
-const SALAM = "Generasi Qur'ani, Mandiri & Berakhlak Mulia";
 const PENGANTAR = "Melalui kasih sayang, pendidikan, dan pembinaan yang berkelanjutan, kami berkomitmen untuk tumbuh kembang anak-anak yatim dan dhuafa.";
 
 function BerandaSection({ path, judul, eyebrow, itemName, tautan, className = "", children }) {
@@ -32,14 +31,38 @@ function HomeHero({ profile }) {
   return (
     <section className="home-hero" style={profile?.gambar_utama ? { "--home-photo": `url("${profile.gambar_utama}")` } : undefined}>
       <div className="home-hero-copy">
-        <span className="home-welcome-badge">Panti Asuhan Yatim Putri Aisyiyah II Kadipiro</span>
+        <span className="home-welcome-badge">{profile?.organisasi_induk || "Panti Asuhan Yatim Putri 'Aisyiyah II Kadipiro"}</span>
         <h1>Menumbuhkan,<br /><span>mendidik, mendampingi.</span></h1>
         <p className="home-tagline">{profile?.tagline && profile.tagline.toLowerCase() !== "belum tersedia" ? profile.tagline : PENGANTAR}</p>
         <div className="home-actions">
           <Link className="home-button home-button-donate" to="/donasi">Bantu mereka sekarang</Link>
           <Link className="home-button home-button-learn" to="/profil">Pelajari lebih lanjut <span aria-hidden="true">›</span></Link>
         </div>
-        <div className="home-slide-dots" aria-hidden="true"><span /><i /></div>
+        <span className="home-since">Mendampingi sejak 1996</span>
+      </div>
+    </section>
+  );
+}
+
+function HomeStory({ profile }) {
+  const description = profile?.tentang && profile.tentang.toLowerCase() !== "belum tersedia"
+    ? profile.tentang
+    : PENGANTAR;
+  return (
+    <section className="home-story" aria-labelledby="home-story-title">
+      <div className="home-story-art" aria-hidden="true">
+        <span className="home-story-sun">✳</span>
+        <span className="home-story-stem" />
+        <span className="home-story-leaf home-story-leaf-one" />
+        <span className="home-story-leaf home-story-leaf-two" />
+        <span className="home-story-ground" />
+        <span className="home-story-year">1996</span>
+      </div>
+      <div className="home-story-copy">
+        <span className="section-eyebrow">Ruang tumbuh dan belajar</span>
+        <h2 id="home-story-title">Pengasuhan yang menumbuhkan kemandirian</h2>
+        <p>{description}</p>
+        <Link className="home-story-link" to="/profil">Kenali perjalanan panti <span aria-hidden="true">→</span></Link>
       </div>
     </section>
   );
@@ -74,6 +97,7 @@ export default function Beranda() {
     <div className="home-page">
       <HomeHero profile={profil.data} />
       <HighlightStats profile={profil.data} />
+      <HomeStory profile={profil.data} />
       <BerandaSection path="/layanan/" judul="Layanan dan pembinaan" eyebrow="Apa yang kami jalankan" itemName="layanan" tautan="/layanan" className="home-layanan">
         {(items) => <div className="grid">{items.map((l) => <LayananCard key={l.id} l={l} />)}</div>}
       </BerandaSection>
