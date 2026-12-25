@@ -62,31 +62,18 @@ function StrukturKepengurusan() {
                 <h3>Ketua Panti</h3>
                 {renderCards(chair)}
               </section>
-              <div className="org-chart-connector org-chart-connector-main" aria-hidden="true" />
-              <section className="org-chart-level org-chart-leadership" aria-label="Pimpinan panti">
-                <div className="org-chart-side org-chart-side-left">
-                  <div className="org-chart-column">
-                    <h3>Wakil Ketua Panti</h3>
-                    {renderCards(viceChair)}
-                  </div>
-                  <div className="org-chart-column">
-                    <h3>Sekretaris</h3>
-                    {renderCards(secretary)}
-                  </div>
-                </div>
-                <div className="org-chart-side org-chart-side-right">
-                  <div className="org-chart-column">
-                    <h3>Bendahara</h3>
-                    {renderCards(treasurers)}
-                  </div>
-                </div>
+              <section className="org-chart-level org-chart-vice" aria-label="Wakil Ketua Panti">
+                <h3>Wakil Ketua Panti</h3>
+                {renderCards(viceChair)}
               </section>
-              <div className="org-chart-connector org-chart-connector-divisions" aria-hidden="true" />
+              <section className="org-chart-level org-chart-officers" aria-label="Sekretaris dan bendahara">
+                <h3>Sekretaris dan Bendahara</h3>
+                {renderCards([...secretary, ...treasurers])}
+              </section>
               <section className="org-chart-level org-chart-units" aria-label="Pekerja sosial dan divisi">
-                <h3>Peksos dan Divisi</h3>
+                <h3>Pekerja Sosial dan Divisi</h3>
                 {renderCards(divisionRows)}
               </section>
-              <div className="org-chart-connector" aria-hidden="true" />
               <section className="org-chart-level org-chart-caregivers" aria-label="Pengasuh">
                 <h3>Pengasuh</h3>
                 {renderCards(caregivers)}
