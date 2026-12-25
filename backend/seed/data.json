@@ -1,138 +1,157 @@
 {
-  "_petunjuk": "Data profil dan pengurus bersumber dari daftar pertanyaan yang disetujui pengurus. Tidak ada foto anak asuh atau data identitas anak asuh.",
-  "profil": {
-    "nama": "LKSA/Panti Asuhan Yatim Putri 'Aisyiyah II Kadipiro Surakarta",
-    "nama_singkat": "PAYPA II Kadipiro Surakarta",
-    "jenis": "aum_sosial",
-    "organisasi_induk": "Pimpinan Daerah 'Aisyiyah (PDA) Kota Surakarta",
-    "tagline": "Berakhlaq Mulia, Cerdas, Terampil dan Mandiri.",
-    "tentang": "Panti Asuhan Yatim Putri 'Aisyiyah II Kadipiro Kota Surakarta merupakan lembaga pengasuhan alternatif bagi anak perempuan yang kehilangan hak pengasuhan oleh keluarganya. Panti melayani anak-anak yatim, piatu, yatim piatu, dan dhuafa perempuan yang memerlukan bantuan, dengan fokus pada pemenuhan hak dasar, pengasuhan berbasis kasih sayang dan keluarga, perlindungan anak, pendidikan karakter dan spiritualitas, pengembangan potensi, kesehatan fisik dan psikososial, serta persiapan kemandirian.",
-    "sejarah": "Panti Asuhan Yatim Putri 'Aisyiyah (PAYPA) II Kadipiro Kota Surakarta didirikan oleh Hj. Oem Rochimah, BA dan kawan-kawan pada tahun 1996 dan mulai beroperasi sejak 25 Desember 1996. Lokasinya berada di Jalan Tulang Bawang Utara No. 41, Sukomulyo, Kadipiro, Surakarta. Sebagian tanah merupakan wakaf dari Hj. Ngali Usman dan sebagian lagi dibeli dengan dana donatur. Pembangunan dilakukan bertahap melalui dana donatur dan pemerintah, termasuk pembangunan masjid, gedung aula dan kamar anak/pengasuh, gedung kamar makan/dapur, serta gedung pertemuan yang dapat digunakan untuk kegiatan.",
-    "visi": "Mewujudkan Panti Asuhan Yatim Putri 'Aisyiyah II Kadipiro sebagai Lembaga yang menjadi pusat pelayanan pengasuhan anak, kesejahteraan masyarakat yang profesional, bermutu, berkemajuan dan berbasis pada Fiqh Al Ma'un dalam membentuk kader muslimah yang berakhlak mulia, cerdas, terampil dan mandiri.",
-    "misi": "Menyelenggarakan pelayanan dan perlindungan dengan mengutamakan kepentingan terbaik anak.\nMeningkatkan mutu dan profesionalisme pelayanan alternatif berbasis keluarga, masyarakat/komunitas dan lembaga.\nMemfasilitasi penanaman dan pengembangan karakter (akhlak) yang unggul, aqidah kuat dan kemandirian anak sehingga terbentuk kepribadian tangguh, memiliki resiliensi dan mampu menjalani kehidupan dengan optimis.\nMenjadi pusat pembelajaran, penyadaran dan partisipasi masyarakat dalam pelayanan kesejahteraan anak.\nMengimplementasikan Firman Allah SWT dalam Al-Qur'an Surat Al-Ma'un.",
-    "alamat": "Jl. Tulang Bawang Utara No. 41, Sukomulyo, RT 06/RW XI, Kelurahan Kadipiro, Kecamatan Banjarsari, Kota Surakarta, Jawa Tengah 57136",
-    "telepon": "(0271) 742485 / 08122647273",
-    "email": "pantiyatimaisyiyah2kadipiro@gmail.com",
-    "jam_layanan": "Setiap hari, pukul 08.00-16.00",
-    "angka_penting": [
-      {
-        "label": "Mulai beroperasi",
-        "nilai": "1996"
-      },
-      {
-        "label": "Luas tanah",
-        "nilai": "600 m²"
-      },
-      {
-        "label": "Status",
-        "nilai": "LKSA"
-      }
-    ]
-  },
-  "pengurus": [
-    {
-      "nama": "Dra. Elly Elliyun",
-      "jabatan": "Ketua Panti",
-      "periode": "belum tersedia"
-    },
-    {
-      "nama": "Sutan Muda Faisal, S.Ag., M.Ag.",
-      "jabatan": "Wakil Ketua Panti",
-      "periode": "belum tersedia"
-    },
-    {
-      "nama": "Afifaturrauf, S.Pd.",
-      "jabatan": "Sekretaris",
-      "periode": "belum tersedia"
-    },
-    {
-      "nama": "Sukardi Sugeng Rahmat, S.Kep., M.Kes.",
-      "jabatan": "Bendahara I",
-      "periode": "belum tersedia"
-    },
-    {
-      "nama": "Dra. Sri Lestari",
-      "jabatan": "Bendahara II",
-      "periode": "belum tersedia"
-    },
-    {
-      "nama": "Andjar Miharsih, S.Pd., M.Pd.",
-      "jabatan": "Divisi Layanan Pendidikan",
-      "periode": "belum tersedia"
-    },
-    {
-      "nama": "Dwi Purnomo, S.Sos.",
-      "jabatan": "Divisi Layanan Humas",
-      "periode": "belum tersedia"
-    },
-    {
-      "nama": "Mulyaningsih, S.Kep., Ns., M.Kep.",
-      "jabatan": "Divisi Layanan Kesehatan & Konseling",
-      "periode": "belum tersedia"
-    },
-    {
-      "nama": "Dr. Murfiah Dewi Wulandari, M.Psi.",
-      "jabatan": "Divisi Layanan Kesehatan & Konseling",
-      "periode": "belum tersedia"
-    },
-    {
-      "nama": "Mahmudi, S.Ag.",
-      "jabatan": "Divisi Kerumahtanggaan",
-      "periode": "belum tersedia"
-    },
-    {
-      "nama": "Hj. Sri Sukati, S.Pd.",
-      "jabatan": "Divisi Kerumahtanggaan",
-      "periode": "belum tersedia"
-    },
-    {
-      "nama": "Hj. Hindun Zulaikha",
-      "jabatan": "Divisi Kerumahtanggaan",
-      "periode": "belum tersedia"
-    },
-    {
-      "nama": "H. Sukardi Sugeng Rahmat, S.Kep., MPH.",
-      "jabatan": "Usaha Ekonomi Produktif (UEP)",
-      "periode": "belum tersedia"
-    }
-  ],
-  "layanan": [
-    {
-      "nama": "Pengasuhan dan Perlindungan Anak",
-      "ringkasan": "Peran sebagai orang tua sementara dengan pemenuhan kebutuhan dasar, kasih sayang, dan perlindungan.",
-      "deskripsi": "Menyelenggarakan pengasuhan sebagai alternatif terakhir setelah pengasuhan keluarga. Pelayanan mencakup pemenuhan kebutuhan dasar, emosional, asesmen kebutuhan, pencegahan kekerasan, penguatan kesehatan fisik dan psikososial, serta pengasuhan berbasis kasih sayang dan keluarga."
-    },
-    {
-      "nama": "Pendidikan dan Pembinaan Karakter",
-      "ringkasan": "Pembinaan akhlak, aqidah, kemandirian, hafalan, dan pendidikan formal anak.",
-      "deskripsi": "Fasilitas pembinaan meliputi murojaah hafalan Al-Qur'an 28-30, talaqi, tahsin, dzikir pagi, belajar mandiri, fiqih wanita, terjemahan Al-Qur'an, Ke-'Aisyiyahan, aqidah dan akhlak, tilawah, pengajian, serta pembinaan Tapak Suci. Panti juga memfasilitasi pendidikan formal dan pengembangan karakter untuk membentuk kepribadian tangguh dan mandiri."
-    },
-    {
-      "nama": "Pengembangan Potensi dan Keterampilan",
-      "ringkasan": "Pengembangan bakat, keterampilan, dan persiapan masa depan anak asuh.",
-      "deskripsi": "Panti mendampingi pengembangan potensi, bakat, dan keterampilan sebagai bekal anak setelah keluar dari LKSA. Program jangka panjang juga mencakup pendampingan pencarian pekerjaan dan pengembangan usaha ekonomi produktif untuk mendukung kemandirian lembaga."
-    },
-    {
-      "nama": "Pendampingan Keluarga dan Pendidikan",
-      "ringkasan": "Dukungan keuangan dan akses pendidikan bagi anak bersama keluarganya.",
-      "deskripsi": "Panti memberikan dukungan pemberdayaan keluarga dan memfasilitasi akses pendidikan melalui biaya sekolah, perlengkapan sekolah, transportasi, dan uang saku. Dukungan ditujukan untuk meningkatkan pemenuhan kebutuhan dasar dan pencapaian pendidikan formal."
-    },
-    {
-      "nama": "Layanan Kesehatan dan Konseling",
-      "ringkasan": "Pelayanan kesehatan fisik, psikososial, dan pendampingan perkembangan anak.",
-      "deskripsi": "Divisi kesehatan dan konseling mendampingi pemenuhan kesehatan fisik dan psikososial anak serta membantu kebutuhan kesehatan dan kesejahteraan setiap anak secara profesional."
-    }
-  ],
-  "berita": [],
-  "agenda": [],
-  "tautan": [
-    {
-      "nama": "Persyarikatan Muhammadiyah",
-      "url": "https://muhammadiyah.or.id/"
-    },
-    {
-      "nama": "Pimpinan Daerah 'Aisyiyah Kota Surakarta",
-      "url": "https://aisyiyah-surakarta.or.id/"
-    }
-  ]
+    "_petunjuk":  "Data profil dan pengurus bersumber dari daftar pertanyaan yang disetujui pengurus. Tidak ada foto anak asuh atau data identitas anak asuh.",
+    "profil":  {
+                   "nama":  "LKSA/Panti Asuhan Yatim Putri \u0027Aisyiyah II Kadipiro Surakarta",
+                   "nama_singkat":  "PAYPA II Kadipiro Surakarta",
+                   "jenis":  "aum_sosial",
+                   "organisasi_induk":  "Pimpinan Daerah \u0027Aisyiyah (PDA) Kota Surakarta",
+                   "tagline":  "Berakhlaq Mulia, Cerdas, Terampil dan Mandiri.",
+                   "tentang":  "PAYPA II Kadipiro adalah lembaga pengasuhan alternatif dan amal usaha sosial Pimpinan Daerah Aisyiyah Kota Surakarta. Panti memberi pengasuhan, perlindungan, pendidikan, dan pendampingan kemandirian bagi anak perempuan Muslim yang yatim, piatu, yatim piatu, atau dhuafa, baik di dalam maupun di luar panti.",
+                   "sejarah":  "Gerakan sosial Aisyiyah berkembang sejak 1911 sebagai ikhtiar membantu masyarakat yang terdampak kolonialisme, termasuk melalui pelayanan pendidikan, kesehatan, dan pengasuhan anak. PAYPA II Kadipiro didirikan oleh Hj. Oem Rochimah, BA bersama rekan-rekan dan mulai beroperasi pada 25 Desember 1996 sebagai amal usaha sosial Pimpinan Daerah Aisyiyah Kota Surakarta. Panti beralamat di Jalan Tulang Bawang Utara No. 41, Sukomulyo, RT 06/RW IV, Kadipiro, Surakarta, dengan luas tanah 600 m2. Sebagian tanah merupakan wakaf Hj. Ngali Usman dan sebagian lainnya dibeli dari dana donatur. Pembangunan fasilitas dilakukan bertahap dengan dukungan donatur dan pemerintah, meliputi masjid, aula dan kamar, ruang makan dan dapur, serta gedung pertemuan.",
+                   "visi":  "Mewujudkan Panti Asuhan Yatim Putri \u0027Aisyiyah II Kadipiro sebagai Lembaga yang menjadi pusat pelayanan pengasuhan anak, kesejahteraan masyarakat yang profesional, bermutu, berkemajuan dan berbasis pada Fiqh Al Maun dalam membentuk kader muslimah yang berakhlak mulia, cerdas, terampil dan mandiri.",
+                   "misi":  "Menyelenggarakan pelayanan dan perlindungan dengan mengutamakan kepentingan terbaik anak;\nMeningkatkan mutu dan profesionalisme pelayanan alternatif berbasis keluarga, masyarakat/komunitas, dan lembaga;\nMemfasilitasi penanaman dan pengembangan karakter (akhlak) yang unggul, aqidah kuat, dan kemandirian anak sehingga terbentuk kepribadian yang tangguh, kuat, memiliki resiliensi, dan mampu menjalani kehidupan dengan optimis;\nMenjadi pusat pembelajaran, penyadaran, dan partisipasi masyarakat dalam pelayanan kesejahteraan anak;\nMengimplementasikan firman Allah SWT dalam Al-Qur\u0027an Surat Al-Maun.",
+                   "alamat":  "Jl. Tulang Bawang Utara No. 41, Sukomulyo, RT 06/RW XI, Kelurahan Kadipiro, Kecamatan Banjarsari, Kota Surakarta, Jawa Tengah 57136",
+                   "telepon":  "(0271) 742485 / 08122647273",
+                   "email":  "pantiyatimaisyiyah2kadipiro@gmail.com",
+                   "jam_layanan":  "Setiap hari, pukul 08.00-16.00",
+                   "angka_penting":  [
+                                         {
+                                             "label":  "Mulai beroperasi",
+                                             "nilai":  "1996"
+                                         },
+                                         {
+                                             "label":  "Luas tanah",
+                                             "nilai":  "600 mÃƒâ€šÃ‚Â²"
+                                         },
+                                         {
+                                             "label":  "Status",
+                                             "nilai":  "LKSA"
+                                         }
+                                     ]
+               },
+    "pengurus":  [
+                     {
+                         "jabatan":  "Ketua Panti",
+                         "periode":  "belum tersedia",
+                         "nama":  "Dra. Elly Elliyun"
+                     },
+                     {
+                         "jabatan":  "Wakil Ketua Panti",
+                         "periode":  "belum tersedia",
+                         "nama":  "Sutan Muda Faisal, S.Ag., M.Ag."
+                     },
+                     {
+                         "jabatan":  "Sekretaris",
+                         "periode":  "belum tersedia",
+                         "nama":  "Afifaturrauf, S.Pd."
+                     },
+                     {
+                         "jabatan":  "Bendahara I",
+                         "periode":  "belum tersedia",
+                         "nama":  "Sukardi Sugeng Rahmat, S.Kep., M.Kes."
+                     },
+                     {
+                         "jabatan":  "Bendahara II",
+                         "periode":  "belum tersedia",
+                         "nama":  "Dra. Sri Lestari"
+                     },
+                     {
+                         "jabatan":  "Peksos",
+                         "periode":  "belum tersedia",
+                         "nama":  "Sulistyorini, S.Sos."
+                     },
+                     {
+                         "jabatan":  "Divisi Layanan Pendidikan",
+                         "periode":  "belum tersedia",
+                         "nama":  "Andjar Miharsih, S.Pd., M.Pd."
+                     },
+                     {
+                         "jabatan":  "Divisi Layanan Humas",
+                         "periode":  "belum tersedia",
+                         "nama":  "Dwi Purnomo, S.Sos."
+                     },
+                     {
+                         "jabatan":  "Divisi Layanan Kesehatan \u0026 Konseling",
+                         "periode":  "belum tersedia",
+                         "nama":  "Mulyaningsih, S.Kep., Ns., M.Kep."
+                     },
+                     {
+                         "jabatan":  "Divisi Layanan Kesehatan \u0026 Konseling",
+                         "periode":  "belum tersedia",
+                         "nama":  "Dr. Murfiah Dewi Wulandari, M.Psi."
+                     },
+                     {
+                         "jabatan":  "Divisi Kerumahtanggaan",
+                         "periode":  "belum tersedia",
+                         "nama":  "Mahmudi, S.Ag."
+                     },
+                     {
+                         "jabatan":  "Divisi Kerumahtanggaan",
+                         "periode":  "belum tersedia",
+                         "nama":  "Hj. Sri Sukati, S.Pd."
+                     },
+                     {
+                         "jabatan":  "Divisi Kerumahtanggaan",
+                         "periode":  "belum tersedia",
+                         "nama":  "Hj. Hindun Zulaikha"
+                     },
+                     {
+                         "jabatan":  "Usaha Ekonomi Produktif (UEP)",
+                         "periode":  "belum tersedia",
+                         "nama":  "H. Sukardi Sugeng Rahmat, S.Kep., MPH."
+                     },
+                     {
+                         "jabatan":  "Pengasuh",
+                         "periode":  "belum tersedia",
+                         "nama":  "Sutrisno, S.Pd.I"
+                     },
+                     {
+                         "jabatan":  "Pembantu Pengasuh",
+                         "periode":  "belum tersedia",
+                         "nama":  "Siti Nurseha"
+                     }
+                 ],
+    "layanan":  [
+                    {
+                        "nama":  "Pengasuhan dan Perlindungan Anak",
+                        "ringkasan":  "Peran sebagai orang tua sementara dengan pemenuhan kebutuhan dasar, kasih sayang, dan perlindungan.",
+                        "deskripsi":  "Menyelenggarakan pengasuhan sebagai alternatif terakhir setelah pengasuhan keluarga. Pelayanan mencakup pemenuhan kebutuhan dasar, emosional, asesmen kebutuhan, pencegahan kekerasan, penguatan kesehatan fisik dan psikososial, serta pengasuhan berbasis kasih sayang dan keluarga."
+                    },
+                    {
+                        "nama":  "Pendidikan dan Pembinaan Karakter",
+                        "ringkasan":  "Pembinaan akhlak, aqidah, kemandirian, hafalan, dan pendidikan formal anak.",
+                        "deskripsi":  "Fasilitas pembinaan meliputi murojaah hafalan Al-Qur\u0027an 28-30, talaqi, tahsin, dzikir pagi, belajar mandiri, fiqih wanita, terjemahan Al-Qur\u0027an, Ke-\u0027Aisyiyahan, aqidah dan akhlak, tilawah, pengajian, serta pembinaan Tapak Suci. Panti juga memfasilitasi pendidikan formal dan pengembangan karakter untuk membentuk kepribadian tangguh dan mandiri."
+                    },
+                    {
+                        "nama":  "Pengembangan Potensi dan Keterampilan",
+                        "ringkasan":  "Pengembangan bakat, keterampilan, dan persiapan masa depan anak asuh.",
+                        "deskripsi":  "Panti mendampingi pengembangan potensi, bakat, dan keterampilan sebagai bekal anak setelah keluar dari LKSA. Program jangka panjang juga mencakup pendampingan pencarian pekerjaan dan pengembangan usaha ekonomi produktif untuk mendukung kemandirian lembaga."
+                    },
+                    {
+                        "nama":  "Pendampingan Keluarga dan Pendidikan",
+                        "ringkasan":  "Dukungan keuangan dan akses pendidikan bagi anak bersama keluarganya.",
+                        "deskripsi":  "Panti memberikan dukungan pemberdayaan keluarga dan memfasilitasi akses pendidikan melalui biaya sekolah, perlengkapan sekolah, transportasi, dan uang saku. Dukungan ditujukan untuk meningkatkan pemenuhan kebutuhan dasar dan pencapaian pendidikan formal."
+                    },
+                    {
+                        "nama":  "Layanan Kesehatan dan Konseling",
+                        "ringkasan":  "Pelayanan kesehatan fisik, psikososial, dan pendampingan perkembangan anak.",
+                        "deskripsi":  "Divisi kesehatan dan konseling mendampingi pemenuhan kesehatan fisik dan psikososial anak serta membantu kebutuhan kesehatan dan kesejahteraan setiap anak secara profesional."
+                    }
+                ],
+    "berita":  [
+
+               ],
+    "agenda":  [
+
+               ],
+    "tautan":  [
+                   {
+                       "nama":  "Persyarikatan Muhammadiyah",
+                       "url":  "https://muhammadiyah.or.id/"
+                   },
+                   {
+                       "nama":  "Pimpinan Daerah \u0027Aisyiyah Kota Surakarta",
+                       "url":  "https://aisyiyah-surakarta.or.id/"
+                   }
+               ]
 }

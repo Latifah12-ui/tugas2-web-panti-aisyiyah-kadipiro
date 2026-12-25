@@ -1,4 +1,4 @@
-﻿import { Link } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { useFetch, useTitle } from "../hooks.js";
 import Status from "../components/Status.jsx";
 
@@ -14,32 +14,31 @@ function InfoCard({ icon, title, children }) {
   </article>;
 }
 
-function StrukturNode({ jabatan, nama }) {
+function initials(nama) {
+  return nama.split(/[\s,]+/).filter(Boolean).slice(0, 2).map((part) => part[0]).join('').toUpperCase();
+}
+
+function StructurePersonCard({ person }) {
   return (
-    <article className="structure-node">
-      <h3>{jabatan}</h3>
-      <p>{nama}</p>
+    <article className="structure-person-card" key={person.id}>
+      <div className="structure-person-photo">
+        {person.foto
+          ? <img src={person.foto} alt={`Foto ${person.nama}`} />
+          : <><span aria-hidden="true">{initials(person.nama)}</span><small>Foto belum tersedia</small></>}
+      </div>
+      <p className="structure-person-role">{person.jabatan}</p>
+      <h4>{person.nama}</h4>
     </article>
   );
 }
 
 function StrukturKepengurusan() {
-  const divisions = [
-    { jabatan: "Layanan Pendidikan", nama: "Andjar Miharsih, S.Pd., M.Pd." },
-    { jabatan: "Layanan Humas", nama: "Dwi Purnomo, S.Sos." },
-    {
-      jabatan: "Layanan Kesehatan & Konseling",
-      nama: "Mulyaningsih, S.Kep., Ns., M.Kep.; Dr. Murfiah Dewi Wulandari, M.Psi.",
-    },
-    {
-      jabatan: "Kerumahtanggaan",
-      nama: "Mahmudi, S.Ag.; Hj. Sri Sukati, S.Pd.; Hj. Hindun Zulaikha",
-    },
-    {
-      jabatan: "Usaha Ekonomi Produktif (UEP)",
-      nama: "H. Sukardi Sugeng Rahmat, S.Kep., MPH.",
-    },
-  ];
+  const pengurus = useFetch("/pengurus/");
+  const renderCards = (people, className = "") => (
+    <div className={`structure-people-grid ${className}`}>
+      {people.map((person) => <StructurePersonCard key={person.id} person={person} />)}
+    </div>
+  );
 
   return (
     <section className="structure-section" aria-labelledby="struktur-kepengurusan">
@@ -47,34 +46,55 @@ function StrukturKepengurusan() {
         <span className="profile-eyebrow">Organisasi Panti</span>
         <h2 id="struktur-kepengurusan">Struktur Kepengurusan</h2>
       </div>
+      <Status state={pengurus} notFound={<p className="state">Data pengurus belum tersedia.</p>}>
+        {(rows) => {
+          const role = (jabatan) => rows.filter((person) => person.jabatan === jabatan);
+          const chair = role("Ketua Panti");
+          const viceChair = role("Wakil Ketua Panti");
+          const secretary = role("Sekretaris");
+          const treasurers = rows.filter((person) => ["Bendahara I", "Bendahara II"].includes(person.jabatan));
+          const caregivers = rows.filter((person) => ["Pengasuh", "Pembantu Pengasuh"].includes(person.jabatan));
+          const divisionRows = rows.filter((person) => person.jabatan === "Peksos" || person.jabatan.startsWith("Divisi") || person.jabatan === "Usaha Ekonomi Produktif (UEP)");
 
-      <div className="structure-chart" role="group" aria-label="Diagram struktur kepengurusan panti">
-        <div className="structure-top">
-          <StrukturNode jabatan="Ketua Panti" nama="Dra. Elly Elliyun" />
-          <div className="structure-connector structure-connector-single" aria-hidden="true" />
-          <StrukturNode jabatan="Wakil Ketua Panti" nama="Sutan Muda Faisal, S.Ag., M.Ag." />
-        </div>
-
-        <div className="structure-branch-link" aria-hidden="true" />
-        <div className="structure-branches">
-          <div className="structure-side structure-side-left">
-            <StrukturNode jabatan="Bendahara I" nama="Sukardi Sugeng Rahmat, S.Kep., M.Kes." />
-            <StrukturNode jabatan="Bendahara II" nama="Dra. Sri Lestari" />
-          </div>
-          <div className="structure-side structure-side-right">
-            <StrukturNode jabatan="Sekretaris" nama="Afifaturrauf, S.Pd." />
-          </div>
-        </div>
-
-        <div className="structure-divisions-link" aria-hidden="true" />
-        <div className="structure-divisions">
-          {divisions.map((division) => (
-            <div className="structure-division" key={division.jabatan}>
-              <StrukturNode jabatan={division.jabatan} nama={division.nama} />
+          return (
+            <div className="org-hierarchy">
+              <section className="org-chart-level org-chart-chair" aria-label="Ketua Panti">
+                <h3>Ketua Panti</h3>
+                {renderCards(chair)}
+              </section>
+              <div className="org-chart-connector org-chart-connector-main" aria-hidden="true" />
+              <section className="org-chart-level org-chart-leadership" aria-label="Pimpinan panti">
+                <div className="org-chart-side org-chart-side-left">
+                  <div className="org-chart-column">
+                    <h3>Wakil Ketua Panti</h3>
+                    {renderCards(viceChair)}
+                  </div>
+                  <div className="org-chart-column">
+                    <h3>Sekretaris</h3>
+                    {renderCards(secretary)}
+                  </div>
+                </div>
+                <div className="org-chart-side org-chart-side-right">
+                  <div className="org-chart-column">
+                    <h3>Bendahara</h3>
+                    {renderCards(treasurers)}
+                  </div>
+                </div>
+              </section>
+              <div className="org-chart-connector org-chart-connector-divisions" aria-hidden="true" />
+              <section className="org-chart-level org-chart-units" aria-label="Pekerja sosial dan divisi">
+                <h3>Peksos dan Divisi</h3>
+                {renderCards(divisionRows)}
+              </section>
+              <div className="org-chart-connector" aria-hidden="true" />
+              <section className="org-chart-level org-chart-caregivers" aria-label="Pengasuh">
+                <h3>Pengasuh</h3>
+                {renderCards(caregivers)}
+              </section>
             </div>
-          ))}
-        </div>
-      </div>
+          );
+        }}
+      </Status>
     </section>
   );
 }
@@ -94,34 +114,33 @@ export default function Profil() {
       return <>
         <section className="profile-intro">
           <div className="profile-intro-copy">
-            <span className="profile-eyebrow">Tentang</span>
             <h1>{p.nama || "Profil Panti"}</h1>
-            {available(p.tentang) && <p className="profile-description">{p.tentang}</p>}
-            <div className="profile-actions">
-              <Link className="profile-button profile-button-primary" to="/donasi">Donasi Sekarang</Link>
-              <Link className="profile-button profile-button-secondary" to="/layanan">Lihat Program Kami <span aria-hidden="true">›</span></Link>
-            </div>
+            {available(p.tentang) && <p className="profile-description">PAYPA II Kadipiro adalah lembaga pengasuhan alternatif dan amal usaha sosial Pimpinan Daerah Aisyiyah Kota Surakarta. Panti mendampingi anak perempuan Muslim yang yatim, piatu, yatim piatu, atau dhuafa melalui pengasuhan, perlindungan, pendidikan, dan pembinaan kemandirian.</p>}
           </div>
           <div className="profile-media-column">
             <div className="profile-photo-wrap">
               {p.gambar_utama ? <img className="profile-photo" src={p.gambar_utama} alt={`Gedung ${p.nama || "panti"}`} />
                 : <div className="profile-photo-placeholder" aria-label="Foto panti belum tersedia">Panti</div>}
             </div>
-            <section className="profile-highlights" aria-label="Informasi singkat">
-              {[
-                { icon: "01", title: "Berdiri Sejak 1963", text: "Bergerak melayani dengan kasih sejak tahun 1963." },
-                { icon: "02", title: "Di Bawah Naungan Aisyiyah", text: "Bagian dari gerakan dakwah sosial Muhammadiyah." },
-                { icon: "03", title: "Komitmen Kami", text: "Membina generasi Qurani, mandiri, dan berakhlak mulia." },
-              ].map((fact) => <InfoCard key={fact.title} icon={fact.icon} title={fact.title}>{fact.text}</InfoCard>)}
-            </section>
+            <div className="profile-actions">
+              <Link className="profile-button profile-button-primary" to="/donasi">Donasi Sekarang</Link>
+              <Link className="profile-button profile-button-secondary" to="/layanan">Lihat Program Kami</Link>
+            </div>
           </div>
         </section>
 
+                  <section className="profile-highlights" aria-label="Informasi singkat">
+            {[
+              { icon: "01", title: "Beroperasi Sejak 1996", text: "Mendampingi anak sejak 25 Desember 1996." },
+              { icon: "02", title: "Di Bawah Naungan Aisyiyah", text: "Bagian dari gerakan dakwah sosial Muhammadiyah." },
+              { icon: "03", title: "Komitmen Kami", text: "Membina generasi Qurani, mandiri, dan berakhlak mulia." },
+            ].map((fact) => <InfoCard key={fact.title} icon={fact.icon} title={fact.title}>{fact.text}</InfoCard>)}
+          </section>
         {available(p.tagline) && <section className="profile-motto">
           <span className="profile-eyebrow">Moto Kami</span>
-          <h2>“{p.tagline}”</h2>
+          <h2>{p.tagline}</h2>
         </section>}
-        <StrukturKepengurusan />
+        
         <section className="profile-details" aria-label="Visi dan misi">
           {!available(p.visi) && !p.misi_list?.some(available) && <article className="profile-detail-card"><span className="profile-detail-index" aria-hidden="true">01</span><h2>Visi &amp; Misi</h2><p>Informasi visi dan misi belum tersedia.</p></article>}
           {available(p.visi) && <article className="profile-detail-card profile-vision-card">
@@ -133,20 +152,36 @@ export default function Profil() {
             <h2>Misi</h2><ol>{p.misi_list.filter(available).map((m, i) => <li key={i}>{m}</li>)}</ol>
           </article>}
         </section>
+        
+
         <section className="profile-history" aria-labelledby="profile-history-title">
           <div className="profile-history-heading">
             <span className="profile-eyebrow">Detail Sejarah</span>
             <h2 id="profile-history-title">Sejarah Panti</h2>
           </div>
-          <div className="profile-history-grid">
-            {available(p.sejarah) && <article className="profile-history-main"><p>{p.sejarah}</p></article>}
-            {(available(p.alamat) || available(p.telepon) || available(p.email)) && <article className="profile-history-contact">
-              {available(p.alamat) && <p><strong>Alamat:</strong> {p.alamat}</p>}
-              {available(p.telepon) && <p><strong>Telepon:</strong> {p.telepon}</p>}
-              {available(p.email) && <p><strong>Email:</strong> {p.email}</p>}
-            </article>}
-          </div>
+          <ol className="history-timeline" aria-label="Perjalanan sejarah panti">
+            <li>
+              <span className="history-timeline-point" aria-hidden="true" />
+              <span className="history-timeline-year">1911</span>
+              <p>Gerakan Aisyiyah mulai mengembangkan pelayanan sosial, pendidikan, dan kesehatan untuk membantu masyarakat.</p>
+            </li>
+            <li>
+              <span className="history-timeline-point" aria-hidden="true" />
+              <span className="history-timeline-year">1996</span>
+              <p>PAYPA II Kadipiro didirikan Hj. Oem Rochimah, BA bersama rekan-rekan dan mulai beroperasi pada 25 Desember.</p>
+            </li>
+            <li>
+              <span className="history-timeline-point" aria-hidden="true" />
+              <span className="history-timeline-year">Berkembang</span>
+              <p>Fasilitas panti dibangun bertahap, mulai dari masjid hingga gedung pertemuan.</p>
+            </li>
+          </ol>
+          {available(p.sejarah) && <details className="history-story">
+            <summary>Baca kisah sejarah selengkapnya</summary>
+            <p>{p.sejarah}</p>
+          </details>}
         </section>
+        <StrukturKepengurusan />
       </>;
     }}</Status>
   </div>;
