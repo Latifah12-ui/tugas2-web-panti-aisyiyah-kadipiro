@@ -37,31 +37,33 @@ export default function Layout() {
         <div className="footer-inner">
           <div className="footer-grid">
             <div className="footer-col footer-brand">
-              <Link to="/" className="footer-brand-name">Panti Asuhan Yatim Putri Aisyiyah II Kadipiro</Link>
-              <p className="footer-tagline">Di bawah Pimpinan Daerah 'Aisyiyah Kota Surakarta</p>
-              <p className="footer-description">Pengasuhan dan pendidikan anak yatim putri di Kadipiro, Surakarta.</p>
+              <div className="footer-brand-lockup">
+                <img className="footer-logo" src="/logo-panti-aisyiyah.png" alt="" />
+                <Link to="/" className="footer-brand-name">Panti Asuhan Yatim Putri 'Aisyiyah II Kadipiro</Link>
+              </div>
+              <p className="footer-tagline">Amal usaha sosial Pimpinan Daerah 'Aisyiyah Kota Surakarta.</p>
+              <p className="footer-description">Pengasuhan dan pendampingan bagi anak perempuan yatim dan dhuafa.</p>
             </div>
             <div className="footer-col">
-              <h2 className="footer-heading">Tautan Cepat</h2>
+              <h2 className="footer-heading">Jelajahi</h2>
               <ul className="footer-links">
                 {FOOTER_MENU.map(([to, label]) => <li key={to}><Link to={to}>{label}</Link></li>)}
-              </ul>
-            </div>
-            <div className="footer-col">
-              <h2 className="footer-heading">Persyarikatan</h2>
-              <ul className="footer-links">
-                <li><a href="https://muhammadiyah.or.id/" target="_blank" rel="noreferrer">Persyarikatan Muhammadiyah</a></li>
+                <li><a href="https://muhammadiyah.or.id/" target="_blank" rel="noreferrer">Muhammadiyah</a></li>
                 <li><a href="https://aisyiyah-surakarta.or.id/" target="_blank" rel="noreferrer">PDA Kota Surakarta</a></li>
               </ul>
             </div>
             <div className="footer-col">
               <h2 className="footer-heading">Hubungi Kami</h2>
-              <address className="footer-address">Jalan Tulang Bawang Utara No. 41, Kadipiro, Banjarsari, Surakarta</address>
+              <address className="footer-address">
+                <p><i className="bi bi-geo-alt-fill" aria-hidden="true" /> Jl. Tulang Bawang Utara No. 41, Sukomulyo, RT 06/RW XI, Kelurahan Kadipiro, Kecamatan Banjarsari, Kota Surakarta, Jawa Tengah 57136</p>
+                <p><i className="bi bi-map-fill" aria-hidden="true" /> <a href="https://www.google.com/maps/search/?api=1&query=Jl.%20Tulang%20Bawang%20Utara%20No.%2041%2C%20Sukomulyo%2C%20RT%2006%2FRW%20XI%2C%20Kelurahan%20Kadipiro%2C%20Kecamatan%20Banjarsari%2C%20Kota%20Surakarta%2C%20Jawa%20Tengah%2057136" target="_blank" rel="noreferrer">Lihat lokasi di Google Maps</a></p>
+                <p><i className="bi bi-telephone-fill" aria-hidden="true" /> <a href="tel:+62271742485">(0271) 742485</a> / <a href="tel:+628122647273">0812-2647-273</a></p>
+                <p><i className="bi bi-envelope-fill" aria-hidden="true" /> <a href="mailto:pantiyatimaisyiyah2kadipiro@gmail.com">pantiyatimaisyiyah2kadipiro@gmail.com</a></p>
+              </address>
             </div>
           </div>
           <div className="footer-bottom">
-            <p className="footer-copyright">Â© 2026 Panti Asuhan Yatim Putri Aisyiyah II Kadipiro. Website tugas kuliah, bukan website resmi Panti Asuhan Yatim Putri Aisyiyah II Kadipiro.</p>
-            <p className="footer-credit">Logo Muhammadiyah: K. H. Siradj Dahlan, vektor oleh Hibensis, Wikimedia Commons, CC BY-SA 4.0.</p>
+            <p className="footer-copyright">© 2026 Panti Asuhan Yatim Putri 'Aisyiyah II Kadipiro.</p>
           </div>
         </div>
       </footer>
