@@ -1,21 +1,83 @@
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { useFetch, useTitle } from "../hooks.js";
 import Status from "../components/Status.jsx";
 import { LayananCard } from "./Cards.jsx";
 
 export function Layanan() {
-  useTitle("Layanan & Program", "Daftar layanan dan program panti asuhan.");
+  useTitle("Layanan & Program", "Layanan dan program pembinaan Panti Asuhan Aisyiyah II Kadipiro.");
   const s = useFetch("/layanan/");
-  return (<><h1>Layanan & Program</h1>
-    <Status state={s}>{(list) => list.length
-      ? <div className="grid">{list.map((l) => <LayananCard key={l.id} l={l} />)}</div>
-      : <p className="state">Belum ada data.</p>}</Status></>);
+
+  return (
+    <section className="services-page">
+      <header className="services-intro">
+        <div className="services-intro-copy">
+          <span className="services-eyebrow">PROGRAM PANTI</span>
+          <h1>Layanan dan pembinaan</h1>
+          <p>Berbagai program pengasuhan, pendidikan, dan pendampingan yang dijalankan di Panti Asuhan Aisyiyah II Kadipiro.</p>
+        </div>
+        <div className="services-intro-mark" aria-hidden="true">
+          <i className="bi bi-heart-pulse-fill" />
+        </div>
+      </header>
+
+      <div className="services-section-heading">
+        <div>
+          <span className="services-eyebrow">PROGRAM KAMI</span>
+          <h2>Ruang tumbuh dan belajar</h2>
+        </div>
+        <p>Setiap program mendukung tumbuh kembang, pendidikan, dan kemandirian.</p>
+      </div>
+
+      <Status state={s}>{(list) => list.length
+        ? <div className="services-grid">{list.map((l) => <LayananCard key={l.id} l={l} />)}</div>
+        : <p className="state">Belum ada data layanan.</p>}</Status>
+    </section>
+  );
+}
+
+function ServiceFacts({ description }) {
+  const lines = String(description || "").split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
+  const facts = lines.map((line) => {
+    const separator = line.indexOf(":");
+    return separator > 0
+      ? { label: line.slice(0, separator).trim(), value: line.slice(separator + 1).trim() }
+      : null;
+  });
+
+  if (facts.length && facts.every(Boolean)) {
+    return <dl className="service-facts">{facts.map((fact) => (
+      <div className="service-fact" key={fact.label}>
+        <dt>{fact.label}</dt>
+        <dd>{fact.value}</dd>
+      </div>
+    ))}</dl>;
+  }
+
+  return <p className="service-description">{description}</p>;
 }
 
 function Isi({ l }) {
   useTitle(l.nama, l.ringkasan);
-  return (<article><h1>{l.nama}</h1>{l.gambar && <img className="cover" src={l.gambar} alt={l.nama} />}
-    <p className="pre">{l.deskripsi}</p></article>);
+  return (
+    <section className="service-detail-page">
+      <Link className="service-back-link" to="/layanan"><i className="bi bi-arrow-left" aria-hidden="true" /> Semua layanan</Link>
+      <article className="service-detail-card">
+        <div className="service-detail-media">
+          {l.gambar
+            ? <img src={l.gambar} alt={l.nama} />
+            : <div className="service-image-fallback" aria-hidden="true"><i className="bi bi-book-half" /></div>}
+          <span>LAYANAN PANTI</span>
+        </div>
+        <div className="service-detail-content">
+          <span className="services-eyebrow">PROGRAM &amp; PEMBINAAN</span>
+          <h1>{l.nama}</h1>
+          <p className="service-summary">{l.ringkasan}</p>
+          <ServiceFacts description={l.deskripsi} />
+          <Link className="service-return-button" to="/layanan">Jelajahi layanan lainnya <i className="bi bi-arrow-right" aria-hidden="true" /></Link>
+        </div>
+      </article>
+    </section>
+  );
 }
 
 export function LayananDetail() {

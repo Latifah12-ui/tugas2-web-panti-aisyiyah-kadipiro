@@ -1,4 +1,4 @@
-# Website Panti Asuhan Aisyiyah — Tugas 2 TIF1336
+﻿# Website Panti Asuhan Aisyiyah â€” Tugas 2 TIF1336
 
 > **Lengkapi bagian bertanda `ISI`.** Kerangka kode sudah jadi; data riil dan deployment harus Anda isi sendiri.
 
@@ -8,7 +8,7 @@
 | ISI | ISI | ISI |
 
 ## Objek yang dipilih
-Nama lengkap: **Panti Asuhan Yatim Putri Aisyiyah II Kadipiro** · Jenis: AUM sosial · Wilayah: Kadipiro, Banjarsari, Surakarta · Organisasi induk: PDA 'Aisyiyah Kota Surakarta
+Nama lengkap: **Panti Asuhan Yatim Putri Aisyiyah II Kadipiro** Â· Jenis: AUM sosial Â· Wilayah: Kadipiro, Banjarsari, Surakarta Â· Organisasi induk: PDA 'Aisyiyah Kota Surakarta
 Pengurus pemberi izin: **Dra. Elly Elliyun, Ketua Panti**
 
 ### Sumber data
@@ -25,7 +25,7 @@ Aturan data: tidak ada foto anak asuh yang wajahnya dapat dikenali, tidak ada da
 ISI (bagian + repo asal), atau "tidak ada".
 
 ## Arsitektur
-Browser → Frontend (Vite + React, domain `ISI`) → API Django/DRF (`ISI`) → PostgreSQL (`ISI`) dan object storage (`ISI`).
+Browser â†’ Frontend (Vite + React, domain `ISI`) â†’ API Django/DRF (`ISI`) â†’ PostgreSQL (`ISI`) dan object storage (`ISI`).
 
 ## Menjalankan di laptop
 ```bash
@@ -37,7 +37,7 @@ uv run python manage.py migrate
 uv run python manage.py seed_data
 uv run python manage.py createsuperuser
 uv run python manage.py runserver
-uv run python manage.py test    # 14 test
+uv run python manage.py test    # 23 test
 
 # Frontend
 cd frontend
@@ -65,7 +65,7 @@ Prasyarat: `backend/uv.lock`, `backend/website/migrations/`, dan `frontend/packa
 Access dan refresh token JWT disimpan di **sessionStorage** (hilang saat tab ditutup). Risikonya: skrip yang disuntikkan lewat XSS dapat membaca token; mitigasinya React meng-escape output, tidak ada `dangerouslySetInnerHTML`, dan access token hanya berlaku 30 menit. Saat access token kedaluwarsa, FE otomatis meminta token baru dengan refresh token; jika refresh juga kedaluwarsa (1 hari) atau ditolak, token dihapus dan pengguna diarahkan ke `/masuk`.
 
 ## Produksi (ISI)
-- FE: ISI · API: ISI · `/api/docs/`: ISI
+- FE: ISI Â· API: ISI Â· `/api/docs/`: ISI
 - Platform dan alasan: ISI
 - Domain: registrar ISI, nama domain ISI
 
@@ -77,3 +77,4 @@ Access dan refresh token JWT disimpan di **sessionStorage** (hilang saat tab dit
 Lihat `backend/.env.example`, `frontend/.env.example`, `.env.example`. `VITE_API_URL` ditanam saat build (di Docker lewat build arg).
 Untuk SPA di Vercel/Netlify tambahkan rewrite semua path ke `/index.html`.
 Akun demo staf dikirim terpisah (jangan di-commit).
+
