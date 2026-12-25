@@ -138,7 +138,7 @@ export default function Profil() {
           </section>
         {available(p.tagline) && <section className="profile-motto">
           <span className="profile-eyebrow">Moto Kami</span>
-          <h2>{p.tagline}</h2>
+          <h2>“{p.tagline}”</h2>
         </section>}
         
         <section className="profile-details" aria-label="Visi dan misi">
