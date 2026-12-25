@@ -16,7 +16,7 @@ export default function Layout() {
       <header className={`header sprout-header${open ? " mobile-nav-active" : ""}`}>
         <div className="header-container container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
           <Link to="/" className="logo d-flex align-items-center me-auto me-xl-0">
-            <span className="logo-mark"><i className="bi bi-flower3" aria-hidden="true" /></span>
+            <img className="logo-mark-image" src="/logo-panti-aisyiyah.png" alt="Logo Panti Asuhan Yatim Putri Aisyiyah II Kadipiro" />
             <h1 className="sitename">{NAMA_PANTI}</h1>
           </Link>
           <nav className="navmenu" aria-label="Navigasi utama">
@@ -60,7 +60,7 @@ export default function Layout() {
             </div>
           </div>
           <div className="footer-bottom">
-            <p className="footer-copyright">© 2026 Panti Asuhan Yatim Putri Aisyiyah II Kadipiro. Website tugas kuliah, bukan website resmi Panti Asuhan Yatim Putri Aisyiyah II Kadipiro.</p>
+            <p className="footer-copyright">Â© 2026 Panti Asuhan Yatim Putri Aisyiyah II Kadipiro. Website tugas kuliah, bukan website resmi Panti Asuhan Yatim Putri Aisyiyah II Kadipiro.</p>
             <p className="footer-credit">Logo Muhammadiyah: K. H. Siradj Dahlan, vektor oleh Hibensis, Wikimedia Commons, CC BY-SA 4.0.</p>
           </div>
         </div>
