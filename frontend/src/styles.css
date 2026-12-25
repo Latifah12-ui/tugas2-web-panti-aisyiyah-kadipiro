@@ -5370,3 +5370,169 @@ button,
   color: #ffdd57;
   font-size: .88em;
 }
+/* Clear, compact hierarchy for the Panti management roster. */
+.profile-page .org-hierarchy {
+  display: grid;
+  gap: 22px;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+.profile-page .org-chart-level {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  text-align: center;
+}
+.profile-page .org-chart-level > h3 {
+  margin: 0 0 10px;
+  color: #14472a;
+  font-family: "Cute Dino", "Alte Haas Grotesk", sans-serif;
+  font-size: 1.1rem;
+  text-align: center;
+}
+.profile-page .org-chart-chair .structure-people-grid,
+.profile-page .org-chart-vice .structure-people-grid {
+  grid-template-columns: 180px;
+}
+.profile-page .org-chart-officers .structure-people-grid {
+  grid-template-columns: repeat(3, 180px);
+}
+.profile-page .org-chart-units .structure-people-grid {
+  grid-template-columns: repeat(auto-fit, 180px);
+}
+.profile-page .org-chart-caregivers .structure-people-grid {
+  grid-template-columns: repeat(2, 180px);
+}
+.profile-page .org-chart-level .structure-people-grid {
+  justify-content: center;
+  align-items: stretch;
+  gap: 12px;
+  margin: 0 auto;
+}
+.profile-page .structure-person-card {
+  box-sizing: border-box;
+  display: flex;
+  width: 180px;
+  height: 232px;
+  min-height: 232px;
+  flex-direction: column;
+  align-items: stretch;
+  overflow: hidden;
+  padding: 8px;
+  border: 1px solid rgba(20, 71, 42, .14);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 5px 14px rgba(20, 71, 42, .08);
+}
+.profile-page .structure-person-photo {
+  width: 100%;
+  height: 100px;
+  min-height: 100px;
+  flex: 0 0 100px;
+  aspect-ratio: auto;
+  border-radius: 10px;
+}
+.profile-page .structure-person-photo > span {
+  width: 42px;
+  height: 42px;
+  font-size: 1rem;
+}
+.profile-page .structure-person-photo small {
+  margin-top: 5px;
+  font-size: .62rem;
+}
+.profile-page .structure-person-role {
+  display: -webkit-box;
+  min-height: 36px;
+  margin: 7px 0 3px;
+  overflow: hidden;
+  color: #1c7a3f;
+  font-size: .68rem;
+  font-weight: 700;
+  line-height: 1.3;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.profile-page .structure-person-card h4 {
+  display: -webkit-box;
+  min-height: 0;
+  margin: 0;
+  overflow: hidden;
+  color: #143b2a;
+  font-size: .76rem;
+  font-weight: 700;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+@media (max-width: 760px) {
+  .profile-page .org-hierarchy { gap: 18px; }
+  .profile-page .org-chart-officers .structure-people-grid {
+    grid-template-columns: repeat(3, minmax(0, 180px));
+  }
+  .profile-page .org-chart-units .structure-people-grid {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 180px));
+  }
+}
+@media (max-width: 560px) {
+  .profile-page .org-chart-officers .structure-people-grid,
+  .profile-page .org-chart-units .structure-people-grid,
+  .profile-page .org-chart-caregivers .structure-people-grid {
+    grid-template-columns: repeat(2, minmax(0, 180px));
+  }
+}
+@media (max-width: 390px) {
+  .profile-page .org-chart-officers .structure-people-grid,
+  .profile-page .org-chart-units .structure-people-grid,
+  .profile-page .org-chart-caregivers .structure-people-grid {
+    grid-template-columns: minmax(0, 180px);
+  }
+}
+.profile-page .org-chart-level::before,
+.profile-page .org-chart-level::after {
+  display: none !important;
+}
+.profile-page .structure-person-card {
+  height: 248px;
+  min-height: 248px;
+  overflow: visible;
+}
+.profile-page .structure-person-role,
+.profile-page .structure-person-card h4 {
+  display: block;
+  overflow: visible;
+  -webkit-line-clamp: unset;
+  -webkit-box-orient: initial;
+}
+@media (max-width: 560px) {
+  .profile-page .structure-person-card {
+    width: 100%;
+    height: 248px;
+    min-height: 248px;
+  }
+}
+.profile-page .org-chart-level {
+  background: transparent !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+@media (min-width: 1100px) {
+  .profile-page .org-chart-units .structure-people-grid {
+    grid-template-columns: repeat(6, 180px);
+  }
+  .profile-page .org-chart-units .structure-person-card:nth-child(7) {
+    grid-column-start: 3;
+  }
+}
+.profile-page .org-chart-units .structure-people-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 100%;
+}
+.profile-page .org-chart-units .structure-person-card:nth-child(7) {
+  grid-column-start: auto;
+}
