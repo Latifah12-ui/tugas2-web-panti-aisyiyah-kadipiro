@@ -5245,3 +5245,128 @@ button,
 .org-tier-caregivers > h3 { margin-bottom: 8px; }
 @media (max-width: 560px) { .org-units-tier > .structure-people-grid { grid-template-columns: repeat(2, 160px); gap: 10px; } .structure-person-card { min-height: 230px; height: auto; } .structure-person-photo { height: 108px; min-height: 108px; flex-basis: 108px; } }
 @media (max-width: 370px) { .org-units-tier > .structure-people-grid { grid-template-columns: 160px; } }
+
+/* Compact footer with the Panti logo and essential links. */
+.site-footer.footer {
+  padding: 28px 0 0;
+}
+.site-footer.footer .footer-inner {
+  width: min(100% - 40px, 1180px);
+}
+.site-footer.footer .footer-grid {
+  grid-template-columns: 1.25fr .8fr 1.15fr;
+  gap: 32px;
+  padding-bottom: 22px;
+}
+.footer-brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.footer-logo {
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  padding: 4px;
+  border-radius: 12px;
+  background: #fff8e1;
+  object-fit: contain;
+}
+.site-footer.footer .footer-brand-name {
+  margin: 0;
+  color: #fff8e1;
+  font-size: .98rem;
+  line-height: 1.3;
+}
+.site-footer.footer .footer-tagline,
+.site-footer.footer .footer-description,
+.site-footer.footer .footer-address,
+.site-footer.footer .footer-links a {
+  font-size: .9rem;
+}
+.site-footer.footer .footer-tagline {
+  margin-bottom: 4px;
+}
+.site-footer.footer .footer-heading {
+  margin-bottom: 10px;
+}
+.site-footer.footer .footer-heading::after {
+  width: 24px;
+  height: 2px;
+  margin-top: 6px;
+}
+.site-footer.footer .footer-links {
+  gap: 5px;
+}
+.site-footer.footer .footer-address p {
+  margin: 0 0 7px;
+}
+.site-footer.footer .footer-address p:last-child {
+  margin-bottom: 0;
+}
+.site-footer.footer .footer-address a {
+  color: inherit;
+  text-decoration: none;
+}
+.site-footer.footer .footer-bottom {
+  gap: 12px 24px;
+  padding: 12px 0 14px;
+  font-size: .78rem;
+}
+.site-footer.footer .footer-credit {
+  flex-basis: auto;
+  max-width: none;
+}
+@media (max-width: 760px) {
+  .site-footer.footer {
+    padding-top: 24px;
+  }
+  .site-footer.footer .footer-inner {
+    width: calc(100% - 32px);
+  }
+  .site-footer.footer .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 24px;
+    padding-bottom: 18px;
+  }
+  .site-footer.footer .footer-brand {
+    grid-column: 1 / -1;
+  }
+  .site-footer.footer .footer-bottom {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+}
+@media (max-width: 480px) {
+  .site-footer.footer .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .site-footer.footer .footer-brand {
+    grid-column: auto;
+  }
+  .site-footer.footer .footer-bottom {
+    flex-direction: column;
+    gap: 4px;
+  }
+}
+.site-footer.footer .footer-links {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 16px;
+  row-gap: 5px;
+}
+.site-footer.footer .footer-brand-name {
+  font-family: "Cute Dino", "Alte Haas Grotesk", sans-serif !important;
+}
+.site-footer.footer .footer-address p {
+  position: relative;
+  padding-left: 22px;
+}
+.site-footer.footer .footer-address p > i {
+  position: absolute;
+  top: .28em;
+  left: 0;
+  color: #ffdd57;
+  font-size: .88em;
+}
