@@ -3,6 +3,13 @@ import { useFetch, useTitle } from "../hooks.js";
 import Status from "../components/Status.jsx";
 import { LayananCard } from "./Cards.jsx";
 
+const GALERI_TAPAK_SUCI = [
+  { src: "/layanan/tapak-suci/latihan-2.jpeg", alt: "Peserta bersiap mengikuti latihan Tapak Suci", caption: "Persiapan latihan di aula panti." },
+  { src: "/layanan/tapak-suci/latihan-3.jpeg", alt: "Peserta mengikuti rangkaian latihan Tapak Suci", caption: "Peserta mengikuti latihan bersama." },
+  { src: "/layanan/tapak-suci/latihan-4.jpeg", alt: "Latihan Tapak Suci di aula", caption: "Suasana latihan di aula." },
+  { src: "/layanan/tapak-suci/latihan-5.jpeg", alt: "Peserta berlatih bersama", caption: "Kegiatan olahraga dan pembinaan." },
+];
+
 export function Layanan() {
   useTitle("Layanan & Program", "Layanan dan program pembinaan Panti Asuhan Aisyiyah II Kadipiro.");
   const s = useFetch("/layanan/");
@@ -58,6 +65,7 @@ function ServiceFacts({ description }) {
 
 function Isi({ l }) {
   useTitle(l.nama, l.ringkasan);
+  const galeri = l.slug === "ekstrakurikuler-tapak-suci" ? GALERI_TAPAK_SUCI : [];
   return (
     <section className="service-detail-page">
       <Link className="service-back-link" to="/layanan"><i className="bi bi-arrow-left" aria-hidden="true" /> Semua layanan</Link>
@@ -76,6 +84,19 @@ function Isi({ l }) {
           <Link className="service-return-button" to="/layanan">Jelajahi layanan lainnya <i className="bi bi-arrow-right" aria-hidden="true" /></Link>
         </div>
       </article>
+      {galeri.length > 0 && <section className="service-gallery" aria-label="Dokumentasi latihan Tapak Suci">
+        <div className="service-gallery-heading">
+          <span className="services-eyebrow">KEGIATAN RUTIN</span>
+          <h2>Dokumentasi latihan</h2>
+        </div>
+        <div className="service-gallery-grid">
+          {galeri.map((photo) => <figure className="service-gallery-item" key={photo.src}>
+            <img src={photo.src} alt={photo.alt} loading="lazy" />
+            <figcaption>{photo.caption}</figcaption>
+          </figure>)}
+        </div>
+        <p className="service-gallery-credit">Foto dokumentasi: Panti Asuhan Yatim Putri 'Aisyiyah II Kadipiro Surakarta.</p>
+      </section>}
     </section>
   );
 }
