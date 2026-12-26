@@ -28,7 +28,9 @@ function digitsFromPhone(phone) {
 export default function Donasi() {
   const needsState = useFetch("/kebutuhan-donasi/");
   const profileState = useFetch("/profil/");
+  const channelsState = useFetch("/cara-donasi/");
   const needs = getItems(needsState);
+  const channels = getItems(channelsState);
   const phone = digitsFromPhone(profileState.data?.telepon);
 
   useTitle(
@@ -57,6 +59,23 @@ export default function Donasi() {
           <span aria-hidden="true">●</span> Hubungi Pengurus via WhatsApp
         </button>
       </section>
+
+      {channels.length > 0 && <section className="donation-transfer" aria-labelledby="donation-transfer-title">
+        <div className="donation-transfer-heading">
+          <span className="needs-eyebrow">Salurkan dukungan</span>
+          <h2 id="donation-transfer-title">Rekening resmi panti</h2>
+          <p>Periksa nama penerima sebelum menyelesaikan transfer.</p>
+        </div>
+        <div className="donation-transfer-grid">
+          {channels.map((channel) => <article className="donation-transfer-card" key={channel.id}>
+            <span className="donation-bank-name">{channel.nama_bank}</span>
+            <h3>{channel.nama}</h3>
+            <p className="donation-account-number">{channel.nomor_rekening}</p>
+            <p className="donation-account-owner">Atas nama<br /><strong>{channel.atas_nama}</strong></p>
+            {channel.instruksi && <p className="donation-account-note">{channel.instruksi}</p>}
+          </article>)}
+        </div>
+      </section>}
 
       <section className="needs-list" aria-labelledby="needs-list-title">
         <div className="needs-list-heading">
