@@ -5849,3 +5849,8 @@ main.container > section.news-related { margin: 0 auto 2rem; padding: 1rem 0; bo
 .donation-account-owner strong { color: #243a28; font-size: .95rem; }
 .donation-account-note { margin: .65rem 0 0; color: #53634f; font-size: .86rem; }
 @media (max-width: 640px) { .donation-transfer-grid { grid-template-columns: 1fr; } }
+/* Header refinements: clear backdrop, larger mark, and readable brand name. */
+.sprout-header { background: #ffffff !important; }
+.sprout-header .logo-mark-image { width: 88px; height: 88px; flex-basis: 88px; }
+.sprout-header .sitename { display: block !important; max-width: 470px; color: #173A22; white-space: normal; }
+@media (max-width: 760px) { .sprout-header .logo-mark-image { width: 62px; height: 62px; flex-basis: 62px; } .sprout-header .sitename-full { display: none !important; } .sprout-header .sitename-short { display: inline !important; } }
