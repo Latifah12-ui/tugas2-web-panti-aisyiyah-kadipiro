@@ -6,6 +6,7 @@ import { BeritaCard } from "./Cards.jsx";
 
 const DOKUMENTASI = {
   "pembelajaran-ibadah-dan-akhlaq-perkuat-aqidah-islamiyah": {
+    heading: "Suasana pembelajaran ibadah dan akhlaq",
     photos: [
       {
         src: "/berita/pembelajaran-ibadah-dan-akhlaq/narasumber.jpeg",
@@ -21,6 +22,49 @@ const DOKUMENTASI = {
         src: "/berita/pembelajaran-ibadah-dan-akhlaq/suasana-belajar-2.jpeg",
         alt: "Peserta menyimak materi pembelajaran",
         caption: "Suasana kegiatan pembelajaran.",
+      },
+    ],
+  },
+  "doa-bersama-dan-berbagi-kebahagiaan-bersama-shoja-corporation": {
+    heading: "Kebersamaan bersama Shoja Corporation",
+    layout: "news-gallery-three",
+    photos: [
+      {
+        src: "/berita/shoja-doa-bersama/kebersamaan-1.jpeg",
+        alt: "Peserta dan pendamping mengikuti acara bersama",
+        caption: "Kebersamaan peserta dan pendamping acara.",
+      },
+      {
+        src: "/berita/shoja-doa-bersama/kebersamaan-2.jpeg",
+        alt: "Peserta dan pendamping berfoto bersama",
+        caption: "Dokumentasi bersama seusai kegiatan.",
+      },
+      {
+        src: "/berita/shoja-doa-bersama/kebersamaan-3.jpeg",
+        alt: "Peserta berfoto dalam acara berbagi kebahagiaan",
+        caption: "Momen berbagi kebahagiaan bersama.",
+      },
+    ],
+  },
+  "penyuluhan-kesehatan-bersama-rotary-club": {
+    heading: "Penyuluhan kesehatan bersama",
+    layout: "news-gallery-single",
+    photos: [
+      {
+        src: "/berita/dokumentasi-kegiatan/rotary-audiens.jpeg",
+        alt: "Suasana penyuluhan kesehatan di panti",
+        caption: "Suasana kegiatan bersama peserta.",
+      },
+    ],
+  },
+  "mengenal-tokoh-muhammadiyah-di-lingkungan-desa": {
+    heading: "Mengenal tokoh Muhammadiyah",
+    layout: "news-gallery-single",
+    photos: [
+      {
+        src: "/berita/dokumentasi-kegiatan/tokoh-muhammadiyah-2.jpeg",
+        alt: "Dokumentasi bersama tokoh Muhammadiyah di lingkungan desa",
+        caption: "Dokumentasi bersama seusai kegiatan.",
       },
     ],
   },
@@ -40,21 +84,25 @@ export function Berita() {
     const p = {}; if (next.q) p.q = next.q; if (next.page > 1) p.page = next.page;
     setParams(p);
   };
-  return (<>
-    <h1>Berita</h1>
-    <form className="search" onSubmit={(e) => { e.preventDefault(); go({ q: input.trim(), page: 1 }); }}>
-      <input value={input} onChange={(e) => setInput(e.target.value)} placeholder="Cari berita…" aria-label="Cari berita" />
-      <button>Cari</button>
-    </form>
-    <Status state={s}>{(d) => d.results.length ? (<>
-      <div className="grid">{d.results.map((b) => <BeritaCard key={b.id} b={b} />)}</div>
-      <div className="pager">
-        <button disabled={!d.previous} onClick={() => go({ q, page: page - 1 })}>← Sebelumnya</button>
-        <span>Halaman {page}</span>
-        <button disabled={!d.next} onClick={() => go({ q, page: page + 1 })}>Berikutnya →</button>
-      </div></>) : <p className="state">Tidak ada berita{q && ` untuk “${q}”`}.</p>}
-    </Status>
-  </>);
+  return (
+    <section className="recent-news section berita-page">
+      <div className="container">
+        <h1>Berita</h1>
+        <form className="search" onSubmit={(e) => { e.preventDefault(); go({ q: input.trim(), page: 1 }); }}>
+          <input value={input} onChange={(e) => setInput(e.target.value)} placeholder="Cari berita…" aria-label="Cari berita" />
+          <button>Cari</button>
+        </form>
+        <Status state={s}>{(d) => d.results.length ? (<>
+          <div className="row gy-5">{d.results.map((b) => <div className="col-xl-3 col-md-6" key={b.id}><BeritaCard b={b} /></div>)}</div>
+          <div className="pager">
+            <button disabled={!d.previous} onClick={() => go({ q, page: page - 1 })}>← Sebelumnya</button>
+            <span>Halaman {page}</span>
+            <button disabled={!d.next} onClick={() => go({ q, page: page + 1 })}>Berikutnya →</button>
+          </div></>) : <p className="state">Tidak ada berita{q && ` untuk “${q}”`}.</p>}
+        </Status>
+      </div>
+    </section>
+  );
 }
 
 function Isi({ b }) {
@@ -88,15 +136,15 @@ function Isi({ b }) {
           {facts.map((fact) => <div key={fact.label}><dt>{fact.label}</dt><dd>{fact.value}</dd></div>)}
         </dl>}
       </div>
-      {dokumentasi && <section className="news-gallery" aria-label="Dokumentasi kegiatan">
-        <div className="news-gallery-heading"><span className="news-article-kicker">MOMEN KEGIATAN</span><h2>Belajar bersama</h2></div>
+      {dokumentasi && <section className={`news-gallery ${dokumentasi.layout || ""}`} aria-label="Dokumentasi kegiatan">
+        <div className="news-gallery-heading"><span className="news-article-kicker">MOMEN KEGIATAN</span><h2>{dokumentasi.heading || "Dokumentasi kegiatan"}</h2></div>
         <div className="news-gallery-grid">
           {dokumentasi.photos.map((photo) => <figure className="news-gallery-item" key={photo.src}>
             <img src={photo.src} alt={photo.alt} loading="lazy" />
             <figcaption>{photo.caption}</figcaption>
           </figure>)}
         </div>
-        <p className="news-photo-credit">Foto dokumentasi: Panti Asuhan Yatim Putri 'Aisyiyah II Kadipiro Surakarta.</p>
+        <p className="news-photo-credit">Foto dokumentasi: Panti Asuhan Yatim Putri 'Aisyiyah II Kadipiro Surakarta{b.slug === "doa-bersama-dan-berbagi-kebahagiaan-bersama-shoja-corporation" ? " dan Shoja Corporation" : ""}.</p>
       </section>}
     </article>
     {lain.length > 0 && <section className="news-related"><h2>Berita lainnya</h2>

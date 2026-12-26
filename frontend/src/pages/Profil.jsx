@@ -2,6 +2,34 @@ import { Link } from "react-router-dom";
 import { useFetch, useTitle } from "../hooks.js";
 import Status from "../components/Status.jsx";
 
+const LEGALITAS = [
+  { title: "Pengesahan badan hukum", number: "AHU-88.AH.01.07 Tahun 2010", detail: "Menteri Hukum dan HAM Republik Indonesia · 23 Juni 2010" },
+  { title: "Surat keputusan", number: "K/162-IK/71/MS", detail: "7 September 1971 · K.H. Dr. Idham Cholid" },
+  { title: "Tanda daftar LKSA", number: "So.11/624/I/2024", detail: "Dinas Sosial Kota Surakarta · Berlaku sampai 18 Januari 2027" },
+  { title: "Akreditasi panti", number: "Peringkat A · Sangat Baik", detail: "Sertifikat 1290.SA-LKSA.A/2024 · Berlaku sampai 6 September 2029" },
+];
+
+const MITRA = [
+  "SD Muhammadiyah 22 Sruni Surakarta",
+  "SMP Muhammadiyah 2 Surakarta",
+  "SMK Muhammadiyah 4 Surakarta",
+  "SMK Muhammadiyah 5 Surakarta",
+  "SMK Negeri 7 Surakarta",
+  "Universitas Muhammadiyah Surakarta · Prodi PGSD",
+  "Universitas Muhammadiyah PKU Surakarta",
+  "Universitas 'Aisyiyah Kota Surakarta",
+  "Lembaga Koordinasi Kesejahteraan Sosial Kota Surakarta",
+  "Forum Lembaga Kesejahteraan Sosial Anak",
+];
+
+const FASILITAS = [
+  { src: "/profil/fasilitas/gedung-panti.jpeg", alt: "Tampak depan gedung panti", caption: "Gedung panti" },
+  { src: "/profil/fasilitas/masjid-panti.jpeg", alt: "Ruang masjid panti", caption: "Masjid" },
+  { src: "/profil/fasilitas/aula-panti.jpeg", alt: "Aula panti", caption: "Aula" },
+  { src: "/profil/fasilitas/kamar-panti.jpeg", alt: "Kamar tidur panti", caption: "Kamar tidur" },
+  { src: "/profil/fasilitas/perpustakaan-panti.jpeg", alt: "Rak buku perpustakaan panti", caption: "Perpustakaan" },
+];
+
 function available(value) {
   return Boolean(value && value.trim() && value.trim().toLowerCase() !== "belum tersedia");
 }
@@ -99,13 +127,13 @@ export default function Profil() {
         available(p.jam_layanan) && { icon: "03", title: "Jam layanan", text: p.jam_layanan },
       ].filter(Boolean);
       return <>
-        <section className="profile-intro">
-          <div className="profile-intro-copy">
+        <section className="profile-intro about section">
+          <div className="profile-intro-copy content">
             <h1>{p.nama || "Profil Panti"}</h1>
-            {available(p.tentang) && <p className="profile-description">PAYPA II Kadipiro adalah lembaga pengasuhan alternatif dan amal usaha sosial Pimpinan Daerah Aisyiyah Kota Surakarta. Panti mendampingi anak perempuan Muslim yang yatim, piatu, yatim piatu, atau dhuafa melalui pengasuhan, perlindungan, pendidikan, dan pembinaan kemandirian.</p>}
+            {available(p.tentang) && <p className="profile-description">{p.tentang}</p>}
           </div>
           <div className="profile-media-column">
-            <div className="profile-photo-wrap">
+            <div className="profile-photo-wrap image-wrapper">
               {p.gambar_utama ? <img className="profile-photo" src={p.gambar_utama} alt={`Gedung ${p.nama || "panti"}`} />
                 : <div className="profile-photo-placeholder" aria-label="Foto panti belum tersedia">Panti</div>}
             </div>
@@ -167,6 +195,36 @@ export default function Profil() {
             <summary>Baca kisah sejarah selengkapnya</summary>
             <p>{p.sejarah}</p>
           </details>}
+        </section>
+        <section className="profile-legalitas" aria-labelledby="profile-legalitas-title">
+          <div className="profile-section-heading">
+            <span className="profile-eyebrow">Dokumen kelembagaan</span>
+            <h2 id="profile-legalitas-title">Legalitas dan akreditasi</h2>
+          </div>
+          <div className="profile-legalitas-grid">
+            {LEGALITAS.map((item) => <article className="profile-legalitas-card" key={item.title}>
+              <h3>{item.title}</h3><strong>{item.number}</strong><p>{item.detail}</p>
+            </article>)}
+          </div>
+        </section>
+        <section className="profile-facilities" aria-labelledby="profile-facilities-title">
+          <div className="profile-section-heading">
+            <span className="profile-eyebrow">Ruang panti</span>
+            <h2 id="profile-facilities-title">Fasilitas</h2>
+          </div>
+          <div className="profile-facilities-grid">
+            {FASILITAS.map((item) => <figure className="profile-facility-card" key={item.src}>
+              <img src={item.src} alt={item.alt} loading="lazy" />
+              <figcaption>{item.caption}</figcaption>
+            </figure>)}
+          </div>
+        </section>
+        <section className="profile-partners" aria-labelledby="profile-partners-title">
+          <div className="profile-section-heading">
+            <span className="profile-eyebrow">Kolaborasi</span>
+            <h2 id="profile-partners-title">Mitra pendidikan dan sosial</h2>
+          </div>
+          <ul>{MITRA.map((partner) => <li key={partner}>{partner}</li>)}</ul>
         </section>
         <StrukturKepengurusan />
       </>;
