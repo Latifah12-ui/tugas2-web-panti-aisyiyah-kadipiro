@@ -93,7 +93,7 @@ export function Berita() {
           <button>Cari</button>
         </form>
         <Status state={s}>{(d) => d.results.length ? (<>
-          <div className="row gy-5">{d.results.map((b) => <div className="col-xl-3 col-md-6" key={b.id}><BeritaCard b={b} /></div>)}</div>
+          <div className="row g-4">{d.results.map((b) => <div className="col-lg-4 col-md-6 col-12" key={b.id}><BeritaCard b={b} /></div>)}</div>
           <div className="pager">
             <button disabled={!d.previous} onClick={() => go({ q, page: page - 1 })}>← Sebelumnya</button>
             <span>Halaman {page}</span>

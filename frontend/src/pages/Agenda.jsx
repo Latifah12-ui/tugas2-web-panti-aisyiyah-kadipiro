@@ -1,7 +1,101 @@
 import { useState } from "react";
 import { useFetch, useTitle } from "../hooks.js";
 import Status from "../components/Status.jsx";
-import { AgendaItem } from "./Cards.jsx";
+
+const GAYA = `
+.agp, .agp *, .agp *::before, .agp *::after { box-sizing: border-box; }
+.myschool-page .agp { width: 100%; max-width: 1040px; margin: 0 auto; padding: 32px 24px 56px; color: #33402a; font-size: 16px; line-height: 1.6; overflow-wrap: anywhere; }
+.myschool-page .agp h1, .myschool-page .agp h2, .myschool-page .agp h3, .myschool-page .agp h4 { margin: 0; color: #14472a; font-family: "Raleway", sans-serif; font-weight: 800; line-height: 1.3; }
+.myschool-page .agp h1 { margin-bottom: 24px; font-size: 28px; }
+.myschool-page .agp p { margin: 0; }
+
+.agp-intro { padding: 24px; border-radius: 16px; background: #14472a; color: #fff; }
+.myschool-page .agp .agp-intro h2 { margin: 4px 0; color: #fff; font-size: 22px; }
+.agp-intro-mark { display: none; }
+.agp-eyebrow, .agp-calendar-kicker, .agp-calendar-detail-label { display: block; font-size: 14px; font-weight: 700; color: #1c7a3f; }
+.agp-intro .agp-eyebrow { color: #ffdd57; }
+
+.agp-calendar { margin-top: 24px; padding: 24px; border: 1px solid #dfe7e1; border-radius: 16px; background: #fff; }
+.agp-calendar-topline { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
+.myschool-page .agp .agp-calendar-topline h3 { font-size: 22px; }
+.agp-calendar-controls { display: flex; gap: 8px; }
+.agp-calendar-controls button { min-width: 40px; height: 40px; padding: 0 14px; border: 1px solid #cfdcd2; border-radius: 999px; background: #fff; color: #14472a; font-weight: 700; }
+.agp-calendar-controls button:disabled { opacity: .35; }
+.agp-calendar-content { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 24px; align-items: stretch; }
+.agp-calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; text-align: center; }
+.agp-calendar-weekday { padding: 4px 0; font-size: 14px; font-weight: 700; }
+.agp .calendar-day { width: 100%; height: 44px; padding: 0; border: 2px solid transparent; border-radius: 10px; background: #f1f4f1; color: #33402a; font-size: 15px; font-weight: 600; }
+.agp .calendar-day.has-events { background: #ffdd57; color: #14472a; font-weight: 800; }
+.agp .calendar-day.is-today { border-color: #1c7a3f; }
+.agp .calendar-day.selected { background: #14472a; color: #fff; }
+.agp button:focus-visible { outline: 3px solid #1c7a3f; outline-offset: 2px; }
+.agp-calendar-legend { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 12px; font-size: 14px; }
+.agp-calendar-legend i { display: inline-block; width: 12px; height: 12px; margin-right: 4px; border-radius: 3px; background: #ffdd57; }
+.agp-calendar-detail { min-width: 0; padding: 20px; border-radius: 12px; background: #fff4c7; }
+.myschool-page .agp .agp-calendar-detail h4 { margin: 8px 0; font-size: 18px; }
+.agp-calendar-event-list { max-height: 260px; margin: 0; padding: 0; overflow-y: auto; list-style: none; }
+.agp-calendar-event-list li { display: grid; margin-bottom: 14px; }
+.agp-calendar-show-date { margin-top: 12px; padding: 8px 18px; border: 0; border-radius: 999px; background: #14472a; color: #fff; font-weight: 700; }
+
+.agp-list-heading { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; margin: 40px 0 16px; }
+.myschool-page .agp .agp-list-heading h3, .myschool-page .agp .agp-past h2 { font-size: 22px; }
+.agp-count { padding: 4px 14px; border-radius: 999px; background: #e5f0e8; font-size: 14px; font-weight: 700; }
+.agp-past { margin-top: 40px; }
+.myschool-page .agp .agp-past h2 { margin-bottom: 16px; }
+.myschool-page .agp .agp-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.agp-card { display: flex; align-items: flex-start; gap: 16px; height: 100%; margin: 0; padding: 16px; border: 1px solid #dfe7e1; border-radius: 16px; background: #fff; }
+.agp-date { display: flex; flex: none; flex-direction: column; align-items: center; justify-content: center; width: 80px; height: 80px; border-radius: 12px; background: #14472a; color: #fff; line-height: 1.2; }
+.agp-date strong { font-size: 26px; color: #ffdd57; }
+.agp-date span { font-size: 13px; text-align: center; }
+.agp-body { flex: 1; min-width: 0; }
+.myschool-page .agp .agp-body h3 { margin-bottom: 6px; font-size: 18px; }
+.agp-body p { font-size: 15px; }
+.myschool-page .agp .agp-body .agp-note { margin-top: 8px; }
+.agp-empty-state { padding: 24px; border: 1px dashed #cfdcd2; border-radius: 16px; text-align: center; }
+
+@media (max-width: 767px) {
+  .agp-calendar-content { grid-template-columns: minmax(0, 1fr); }
+  .myschool-page .agp .agp-cards { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 480px) {
+  .myschool-page .agp { padding: 24px 16px 40px; }
+  .myschool-page .agp h1 { font-size: 24px; }
+  .agp-intro, .agp-calendar { padding: 16px; }
+  .agp-calendar-grid { gap: 3px; }
+  .agp .calendar-day { height: 40px; }
+  .agp-card { gap: 12px; }
+  .agp-date { width: 68px; height: 72px; }
+}
+/* Tampilan formal dan perbaikan jarak dari gaya global */
+.myschool-page section.agp { max-width: 960px !important; margin: 0 auto !important; padding: 32px 24px 56px !important; }
+.myschool-page .agp section { margin-left: 0 !important; margin-right: 0 !important; padding: 0 !important; }
+.myschool-page .agp .agp-lead { margin: -16px 0 24px; color: #5b6660; }
+.myschool-page .agp h1, .myschool-page .agp h2, .myschool-page .agp h3, .myschool-page .agp h4 { font-weight: 700; color: #1f2a24; }
+.myschool-page .agp .agp-calendar { margin-top: 0; border-radius: 8px; }
+.myschool-page .agp .agp-calendar-controls button, .myschool-page .agp .agp-calendar-show-date { border: 1px solid #cfd6d1; border-radius: 6px; box-shadow: none; }
+.myschool-page .agp .agp-calendar-show-date { background: #14472a; border-color: #14472a; }
+.myschool-page .agp .calendar-day { border-radius: 4px; background: transparent; box-shadow: none; font-weight: 500; }
+.myschool-page .agp .calendar-day.has-events { background: #e3eee7; color: #14472a; font-weight: 700; }
+.myschool-page .agp .calendar-day.is-today { border: 1px solid #14472a; }
+.myschool-page .agp .calendar-day.selected { background: #14472a; color: #fff; }
+.agp .agp-calendar-legend i { background: #e3eee7; border: 1px solid #14472a; border-radius: 2px; }
+.agp .agp-calendar-detail { border-left: 3px solid #14472a; border-radius: 4px; background: #f6f8f6; }
+.agp .agp-calendar-detail-label { color: #5b6660; font-weight: 600; }
+.agp .agp-count { padding: 0; background: none; font-weight: 500; color: #5b6660; }
+.myschool-page .agp .agp-past { margin-top: 40px !important; }
+.myschool-page .agp .agp-cards { grid-template-columns: minmax(0, 1fr); gap: 0; border-top: 1px solid #dfe5e1; }
+.agp .agp-card { padding: 16px 0; border: 0; border-bottom: 1px solid #dfe5e1; border-radius: 0; background: transparent; }
+.agp .agp-date { border: 1px solid #dfe5e1; border-radius: 6px; background: #f6f8f6; color: #5b6660; }
+.agp .agp-date strong { color: #14472a; }
+.agp .agp-empty-state { border-radius: 8px; }
+@media (max-width: 480px) { .myschool-page section.agp { padding: 24px 16px 40px !important; } }
+.myschool-page .agp .agp-calendar-detail h4 { margin: 4px 0 12px; font-size: 18px; font-weight: 700 !important; }
+.myschool-page .agp .agp-calendar-event-list { max-height: none; overflow: visible; }
+.myschool-page .agp .agp-calendar-event-list li { display: grid; gap: 2px; margin: 0; padding: 12px 0; border-top: 1px solid #dfe5e1; font-size: 15px; line-height: 1.5; }
+.myschool-page .agp .agp-calendar-event-list li:last-child { padding-bottom: 0; }
+.myschool-page .agp .agp-calendar-event-list .agp-jam { color: #14472a; font-weight: 600; }
+.myschool-page .agp .agp-calendar-event-list p { margin: 4px 0 0; color: #5b6660; }
+`;
 
 const HARI = ["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"];
 const ZONA_WAKTU = "Asia/Jakarta";
@@ -52,8 +146,26 @@ function formatRingkasTanggal(value) {
   }).format(new Date(value));
 }
 
+function KartuAgenda({ a }) {
+  const bagian = (opsi) => new Intl.DateTimeFormat("id-ID", { timeZone: ZONA_WAKTU, ...opsi }).format(new Date(a.waktu_mulai));
+  return (
+    <li className="agp-card">
+      <time className="agp-date" dateTime={a.waktu_mulai}>
+        <strong>{bagian({ day: "numeric" })}</strong>
+        <span>{bagian({ month: "short" })} {bagian({ year: "numeric" })}</span>
+      </time>
+      <div className="agp-body">
+        <h3>{a.nama}</h3>
+        <p><i className="bi bi-clock" aria-hidden="true" /> {bagian({ hour: "2-digit", minute: "2-digit" })} WIB</p>
+        {a.tempat && <p><i className="bi bi-geo-alt" aria-hidden="true" /> {a.tempat}</p>}
+        {a.keterangan && <p className="agp-note">{a.keterangan}</p>}
+      </div>
+    </li>
+  );
+}
+
 function KalenderAgenda() {
-  const agenda = useFetch("/agenda/?waktu=akan-datang");
+  const agenda = useFetch("/agenda/");
   const [bulan, setBulan] = useState(bulanSaatIni);
   const [tanggalTerpilih, setTanggalTerpilih] = useState(null);
   const bulanAwal = bulanSaatIni();
@@ -74,15 +186,8 @@ function KalenderAgenda() {
   };
 
   return (
-    <section className="agenda-page-section">
-      <div className="agenda-intro">
-        <div>
-          <span className="agenda-eyebrow">JADWAL KEGIATAN</span>
-          <h2>Ada kegiatan seru yang akan datang</h2>
-          <p>Pilih tanggal untuk melihat detail agenda. Semua waktu mengikuti WIB.</p>
-        </div>
-        <div className="agenda-intro-mark" aria-hidden="true">A</div>
-      </div>
+    <section className="agp-page-section">
+      <p className="agp-lead">Pilih tanggal untuk melihat rincian agenda. Seluruh waktu dalam WIB.</p>
       <Status state={agenda}>{(items) => {
         const agendaPerTanggal = new Map();
         items.forEach((item) => {
@@ -105,26 +210,29 @@ function KalenderAgenda() {
           const dateParts = bagianTanggalJakarta(new Date(item.waktu_mulai));
           return Number(dateParts.year) === bulan.year && Number(dateParts.month) === bulan.month;
         }).length;
-        const agendaTerdekat = items[0];
+        const sekarang = Date.now();
+        const mendatang = items
+          .filter((item) => new Date(item.waktu_mulai).getTime() >= sekarang)
+          .sort((x, y) => new Date(x.waktu_mulai) - new Date(y.waktu_mulai));
+        const agendaTerdekat = mendatang[0];
 
         return (
           <>
-            <div className="calendar">
-              <div className="calendar-topline">
+            <div className="agp-calendar">
+              <div className="agp-calendar-topline">
                 <div>
-                  <span className="calendar-kicker">KALENDER AGENDA</span>
                   <h3>{labelBulan(bulan)}</h3>
                 </div>
-                <div className="calendar-controls">
-                  <button className="calendar-today" type="button" onClick={pilihHariIni}>Hari ini</button>
-                  <button className="calendar-arrow" type="button" aria-label="Bulan sebelumnya" disabled={bulanSaatIniDipilih} onClick={() => geserBulan(-1)}>‹</button>
-                  <button className="calendar-arrow" type="button" aria-label="Bulan berikutnya" onClick={() => geserBulan(1)}>›</button>
+                <div className="agp-calendar-controls">
+                  <button className="agp-calendar-today" type="button" onClick={pilihHariIni}>Hari ini</button>
+                  <button className="agp-calendar-arrow" type="button" aria-label="Bulan sebelumnya" disabled={bulanSaatIniDipilih} onClick={() => geserBulan(-1)}>‹</button>
+                  <button className="agp-calendar-arrow" type="button" aria-label="Bulan berikutnya" onClick={() => geserBulan(1)}>›</button>
                 </div>
               </div>
-              <div className="calendar-content">
+              <div className="agp-calendar-content">
                 <div>
-                  <div className="calendar-grid" role="group" aria-label={`Kalender agenda ${labelBulan(bulan)}`}>
-                    {HARI.map((hari) => <span className="calendar-weekday" key={hari}>{hari}</span>)}
+                  <div className="agp-calendar-grid" role="group" aria-label={`Kalender agenda ${labelBulan(bulan)}`}>
+                    {HARI.map((hari) => <span className="agp-calendar-weekday" key={hari}>{hari}</span>)}
                     {sel.map((cell, index) => cell
                       ? <button
                           type="button"
@@ -134,64 +242,63 @@ function KalenderAgenda() {
                           aria-pressed={tanggalTerpilih === cell.key}
                           onClick={() => setTanggalTerpilih(cell.key)}
                         >{cell.day}</button>
-                      : <span className="calendar-empty" aria-hidden="true" key={`kosong-${bulan.year}-${bulan.month}-${index}`} />)}
+                      : <span className="agp-calendar-empty" aria-hidden="true" key={`kosong-${bulan.year}-${bulan.month}-${index}`} />)}
                   </div>
-                  <div className="calendar-legend">
+                  <div className="agp-calendar-legend">
                     <span><i aria-hidden="true" /> Ada agenda</span>
                     <span>{agendaBulanIni} agenda bulan ini</span>
                   </div>
                 </div>
 
-                <aside className="calendar-detail" aria-live="polite">
+                <aside className="agp-calendar-detail" aria-live="polite">
                   {tanggalTerpilih ? (
                     <>
-                      <span className="calendar-detail-label">AGENDA PILIHAN</span>
+                      <span className="agp-calendar-detail-label">Agenda pada tanggal</span>
                       <h4>{labelTanggal(tanggalTerpilih)}</h4>
                       {agendaTerpilih.length
-                        ? <ul className="calendar-event-list">{agendaTerpilih.map((item) => (
+                        ? <ul className="agp-calendar-event-list">{agendaTerpilih.map((item) => (
                             <li key={item.id}>
                               <strong>{item.nama}</strong>
-                              <span>{formatRingkasTanggal(item.waktu_mulai)} · {new Intl.DateTimeFormat("id-ID", { timeZone: ZONA_WAKTU, hour: "2-digit", minute: "2-digit" }).format(new Date(item.waktu_mulai))} WIB</span>
+                              <span className="agp-jam">{new Intl.DateTimeFormat("id-ID", { timeZone: ZONA_WAKTU, hour: "2-digit", minute: "2-digit" }).format(new Date(item.waktu_mulai))} WIB</span>
                               {item.tempat && <span>{item.tempat}</span>}
                               {item.keterangan && <p>{item.keterangan}</p>}
                             </li>
                           ))}</ul>
-                        : <p className="calendar-no-event">Belum ada kegiatan di tanggal ini. Coba pilih tanggal lain yang bertanda.</p>}
+                        : <p className="agp-calendar-no-event">Belum ada kegiatan di tanggal ini. Silakan pilih tanggal lain yang ditandai.</p>}
                     </>
                   ) : agendaTerdekat ? (
                     <>
-                      <span className="calendar-detail-label">AGENDA TERDEKAT</span>
+                      <span className="agp-calendar-detail-label">Agenda terdekat</span>
                       <h4>{agendaTerdekat.nama}</h4>
-                      <p className="calendar-next-date">{formatRingkasTanggal(agendaTerdekat.waktu_mulai)}</p>
-                      {agendaTerdekat.tempat && <p className="calendar-next-place">{agendaTerdekat.tempat}</p>}
-                      <button className="calendar-show-date" type="button" onClick={() => {
+                      <p className="agp-calendar-next-date">{formatRingkasTanggal(agendaTerdekat.waktu_mulai)}</p>
+                      {agendaTerdekat.tempat && <p className="agp-calendar-next-place">{agendaTerdekat.tempat}</p>}
+                      <button className="agp-calendar-show-date" type="button" onClick={() => {
                         const parts = bagianTanggalJakarta(new Date(agendaTerdekat.waktu_mulai));
                         setBulan({ year: Number(parts.year), month: Number(parts.month) });
                         setTanggalTerpilih(kunciTanggal(agendaTerdekat.waktu_mulai));
-                      }}>Lihat di kalender <span aria-hidden="true">→</span></button>
+                      }}>Lihat di kalender</button>
                     </>
                   ) : (
                     <>
-                      <span className="calendar-detail-label">AGENDA TERDEKAT</span>
-                      <div className="calendar-empty-icon" aria-hidden="true">—</div>
+                      <span className="agp-calendar-detail-label">Agenda terdekat</span>
+                      <div className="agp-calendar-empty-icon" aria-hidden="true">—</div>
                       <h4>Belum ada agenda</h4>
-                      <p className="calendar-no-event">Jadwal kegiatan berikutnya akan muncul di sini.</p>
+                      <p className="agp-calendar-no-event">Jadwal kegiatan berikutnya akan muncul di sini.</p>
                     </>
                   )}
                 </aside>
               </div>
             </div>
 
-            <div className="agenda-list-heading">
+            <div className="agp-list-heading">
               <div>
-                <span className="agenda-eyebrow">JANGAN LEWATKAN</span>
                 <h3>Agenda mendatang</h3>
               </div>
-              <span className="agenda-count">{items.length} kegiatan</span>
+              <span className="agp-count">{mendatang.length} kegiatan</span>
             </div>
-            {items.length
-              ? <ul className="plain upcoming-agenda-list">{items.map((item) => <AgendaItem key={item.id} a={item} />)}</ul>
-              : <div className="agenda-empty-state">
+            {mendatang.length
+              ? <ul className="agp-cards">{mendatang.map((item) => <KartuAgenda key={item.id} a={item} />)}</ul>
+              : <div className="agp-empty-state">
                   <div aria-hidden="true">—</div>
                   <strong>Belum ada agenda mendatang</strong>
                   <p>Silakan cek kembali nanti untuk melihat kegiatan terbaru.</p>
@@ -205,13 +312,14 @@ function KalenderAgenda() {
 
 function Bagian({ judul, waktu }) {
   const s = useFetch(`/agenda/?waktu=${waktu}`);
-  return (<section><h2>{judul}</h2>
+  return (
     <Status state={s}>{(list) => list.length
-      ? <ul className="plain">{list.map((a) => <AgendaItem key={a.id} a={a} />)}</ul>
-      : <p className="state">Belum ada agenda.</p>}</Status></section>);
+      ? <section className="agp-past"><h2>{judul}</h2><ul className="agp-cards">{list.map((a) => <KartuAgenda key={a.id} a={a} />)}</ul></section>
+      : null}</Status>
+  );
 }
 
 export default function Agenda() {
   useTitle("Agenda", "Agenda kegiatan panti asuhan, mendatang dan yang sudah terlaksana.");
-  return (<><h1>Agenda Kegiatan</h1><KalenderAgenda /><Bagian judul="Kenangan kegiatan" waktu="selesai" /></>);
+  return (<section className="agp"><style>{GAYA}</style><h1>Agenda Kegiatan</h1><KalenderAgenda /><Bagian judul="Kegiatan terlaksana" waktu="selesai" /></section>);
 }

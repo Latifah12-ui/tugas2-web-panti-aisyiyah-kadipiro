@@ -12,13 +12,16 @@ from django.core.files import File
 from django.core.management.base import BaseCommand, CommandError
 from django.utils.dateparse import parse_datetime
 
-from website.models import Agenda, Berita, Layanan, Pengurus, Profil, Tautan
+from website.models import Agenda, Berita, CaraDonasi, Layanan, Pengurus, Profil, Tautan
 
 SEED_DIR = Path(settings.BASE_DIR) / "seed"
 
 
 def attach(instance, field, filename):
     if not filename:
+        return
+    current = getattr(instance, field).name
+    if current and Path(current).name == filename:
         return
     path = SEED_DIR / "images" / filename
     if not path.exists():
@@ -42,10 +45,11 @@ class Command(BaseCommand):
             angka = p.pop("angka_penting", [])
             for i, a in enumerate(angka, start=1):
                 p[f"angka{i}_label"], p[f"angka{i}_nilai"] = a["label"], a["nilai"]
-            p.pop("gambar_utama", None)
+            hero = p.pop("gambar_utama", "")
             for field, value in p.items():
                 setattr(profil, field, value)
             profil.save()
+            attach(profil, "gambar_utama", hero)
             pengurus_by_jabatan = {}
             for row in data.get("pengurus", []):
                 pengurus_by_jabatan.setdefault(row["jabatan"], []).append(row)
@@ -59,12 +63,14 @@ class Command(BaseCommand):
                         obj.periode = row["periode"]
                         obj.urutan = sum(len(values) for values in list(pengurus_by_jabatan.values())[:list(pengurus_by_jabatan).index(jabatan)]) + index
                         obj.save(update_fields=["nama", "periode", "urutan"])
+                        attach(obj, "foto", row.get("foto", ""))
                     else:
                         urutan = sum(len(values) for values in list(pengurus_by_jabatan.values())[:list(pengurus_by_jabatan).index(jabatan)]) + index
-                        Pengurus.objects.create(
+                        obj = Pengurus.objects.create(
                             nama=row["nama"], jabatan=row["jabatan"],
                             periode=row["periode"], urutan=urutan,
                         )
+                        attach(obj, "foto", row.get("foto", ""))
             for i, row in enumerate(data.get("layanan", [])):
                 obj, _ = Layanan.objects.update_or_create(
                     nama=row["nama"],
@@ -72,6 +78,30 @@ class Command(BaseCommand):
                         "ringkasan": row["ringkasan"],
                         "deskripsi": row["deskripsi"],
                         "urutan": i,
+                    },
+                )
+                attach(obj, "gambar", row.get("gambar", ""))
+            for row in data.get("berita", []):
+                values = dict(row)
+                cover = values.pop("gambar_sampul", "")
+                values["tanggal_terbit"] = parse_datetime(values["tanggal_terbit"])
+                obj, _ = Berita.objects.update_or_create(
+                    judul=values["judul"], defaults={**values, "status": Berita.Status.TERBIT}
+                )
+                attach(obj, "gambar_sampul", cover)
+            for row in data.get("agenda", []):
+                waktu = parse_datetime(row["waktu_mulai"])
+                Agenda.objects.update_or_create(
+                    nama=row["nama"], waktu_mulai=waktu,
+                    defaults={"tempat": row["tempat"], "keterangan": row.get("keterangan", "")},
+                )
+            for i, row in enumerate(data.get("cara_donasi", [])):
+                CaraDonasi.objects.update_or_create(
+                    nama=row["nama"],
+                    defaults={
+                        "instruksi": row["instruksi"], "nama_bank": row["nama_bank"],
+                        "nomor_rekening": row["nomor_rekening"], "atas_nama": row["atas_nama"],
+                        "aktif": row.get("aktif", False), "urutan": i,
                     },
                 )
             for i, row in enumerate(data.get("tautan", [])):
@@ -107,4 +137,6 @@ class Command(BaseCommand):
             Agenda.objects.create(**row)
         for i, row in enumerate(data.get("tautan", [])):
             Tautan.objects.create(urutan=i, **row)
+        for i, row in enumerate(data.get("cara_donasi", [])):
+            CaraDonasi.objects.create(urutan=i, **row)
         self.stdout.write(self.style.SUCCESS("Seed selesai."))

@@ -3,14 +3,8 @@ import { Link } from "react-router-dom";
 import { useFetch, useTitle } from "../hooks.js";
 import { fmtTanggal } from "../components/Status.jsx";
 
-const PENGANTAR = "Melalui kasih sayang, pendidikan, dan pembinaan yang berkelanjutan, kami berkomitmen untuk tumbuh kembang anak-anak yatim dan dhuafa.";
-const PANTI_FACTS = [
-  { icon: "bi-people-fill", value: "27+", label: "Anak Asuh Dibina", detail: "Anak-anak yatim dan dhuafa yang kami bina" },
-  { icon: "bi-award-fill", value: "11+", label: "Pengurus Aktif", detail: "Pengurus dan relawan yang berdedikasi" },
-  { icon: "bi-calendar3", value: "5+", label: "Program & Kegiatan", detail: "Program pendidikan, keagamaan dan sosial" },
-  { icon: "bi-heart-fill", value: "14+", label: "Donatur & Sahabat", detail: "Sahabat baik yang telah percaya dan mendukung" },
-  { icon: "bi-globe-americas", value: "3982", label: "Total Pengunjung", detail: "Orang yang mengunjungi website ini" },
-];
+const PENGANTAR_PARAGRAF_1 = "PAYPA II Kadipiro Surakarta merupakan amal usaha sosial Pimpinan Daerah 'Aisyiyah Kota Surakarta yang menyediakan layanan pengasuhan bagi anak perempuan Muslim yang berstatus yatim, piatu, yatim piatu, maupun berasal dari keluarga dhuafa.";
+const PENGANTAR_PARAGRAF_2 = "Dengan mengedepankan kasih sayang dan kepedulian, panti berkomitmen mendampingi tumbuh kembang anak melalui pemenuhan kebutuhan pendidikan, kesehatan, perlindungan, serta pembekalan keterampilan untuk mempersiapkan mereka menjadi pribadi yang mandiri dan berdaya.";
 const LAYANAN_PHOTOS = [
   { image: "/layanan/tapak-suci/latihan-2.jpeg", alt: "Peserta bersiap mengikuti latihan Tapak Suci", caption: "Persiapan latihan di aula panti." },
   { image: "/layanan/keterampilan/keterampilan-bros.jpeg", alt: "Hasil keterampilan membuat bros", caption: "Contoh hasil kegiatan keterampilan membuat bros." },
@@ -27,7 +21,7 @@ function BerandaSection({ path, judul, eyebrow, itemName, tautan, className = ""
       </div>
       <div className="container">
         <div className="home-section-action">
-          <Link className="section-link" to={tautan}>Semua {itemName} <span aria-hidden="true">→</span></Link>
+          <Link className="section-link" to={tautan}>Semua {itemName} <span aria-hidden="true">&#8594;</span></Link>
         </div>
         {state.loading ? <p className="state">Memuat {itemName}…</p>
           : state.error ? <p className="state error">Data {itemName} belum dapat dimuat.</p>
@@ -55,121 +49,93 @@ function eventDateParts(value) {
   };
 }
 
-function HomeHero({ profile, agendaState }) {
-  const featuredAgenda = !agendaState.loading && !agendaState.error ? getResults(agendaState)[0] : null;
+function HomeHero() {
   return (
     <section id="hero" className="hero section myschool-home-hero">
       <div className="hero-container">
         <div className="hero-content">
-          <span className="hero-kicker">{profile?.organisasi_induk || "Panti Asuhan Yatim Putri 'Aisyiyah II Kadipiro"}</span>
-          <h1>Menumbuhkan, <span>Mendidik, Mendampingi.</span></h1>
-          <p>{profile?.tagline && profile.tagline.toLowerCase() !== "belum tersedia" ? profile.tagline : PENGANTAR}</p>
+          <h1>
+            Berakhlak Mulia, Cerdas, Terampil dan <em className="hero-tagline-em">Mandiri.</em>
+          </h1>
+          <p className="hero-caption">Menciptakan lingkungan pengasuhan yang penuh kasih, mendukung pendidikan, dan membekali setiap anak untuk meraih masa depan yang lebih baik.</p>
           <div className="cta-buttons">
             <Link to="/donasi" className="btn-apply">Dukung panti</Link>
             <Link to="/profil" className="btn-tour">Kenali panti</Link>
           </div>
-          <div className="announcement">
-            <div className="announcement-badge">Mendampingi</div>
-            <p>sejak 1996</p>
-          </div>
         </div>
       </div>
-      <div className="highlights-container container">
-        <div className="row gy-4">
-          {PANTI_FACTS.slice(0, 3).map((fact) => (
-            <div className="col-md-4" key={fact.label}>
-              <article className="highlight-item">
-                <div className="icon"><i className={`bi ${fact.icon}`} aria-hidden="true" /></div>
-                <h3>{fact.value} {fact.label}</h3>
-                <p>{fact.detail}</p>
-              </article>
-            </div>
+    </section>
+  );
+}
+function HomeStory() {
+  return (
+    <section className="cerita" aria-labelledby="home-story-title">
+      <style>{`
+        .home-page section.cerita { padding: 72px 0; background: #f5f8f6; }
+        .cerita-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 56px; align-items: center; }
+        .home-page .cerita h2 { margin: 0 0 24px; color: #14472a; font-size: clamp(28px, 3.2vw, 40px); font-weight: 800; line-height: 1.25; }
+        .home-page .cerita-teks { margin: 0; color: #3f4a44; font-size: 18px; line-height: 1.8; }
+        .cerita-tombol { display: inline-block; padding: 12px 22px; border-radius: 6px; background: #14472a; color: #fff; font-weight: 700; }
+        .cerita-tombol:hover, .cerita-tombol:focus-visible { background: #1c7a3f; color: #fff; }
+        .cerita-angka { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 32px 0 0; border-top: 1px solid #cfdcd2; }
+        .cerita-angka > div { padding: 20px 20px 0 0; }
+        .cerita-angka > div + div { padding-left: 24px; border-left: 1px solid #cfdcd2; }
+        .cerita-angka strong { display: block; color: #14472a; font-size: 36px; line-height: 1.2; }
+        .cerita-angka span { display: block; font-weight: 700; }
+        .home-page .cerita-angka p { margin: 4px 0 0; color: #5b6660; font-size: 14px; }
+        @media (max-width: 991px) {
+          .home-page section.cerita { padding: 48px 0; }
+          .cerita-grid { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+        }
+      `}</style>
+      <div className="container">
+        <div className="cerita-grid">
+          <div className="cerita-copy">
+            <h2 id="home-story-title">Pengasuhan yang Menumbuhkan Kemandirian</h2>
+            <p className="cerita-teks">{PENGANTAR_PARAGRAF_1}</p>
+            <p className="cerita-teks">{PENGANTAR_PARAGRAF_2}</p>
+            <Link className="cerita-tombol" to="/profil">
+              Kenali perjalanan panti <span className="cerita-tombol-arrow" aria-hidden="true">&gt;</span>
+            </Link>
+          </div>
+          <figure className="cerita-foto-card">
+            <img src="/layanan/tapak-suci/latihan-3.jpeg" alt="Anak-anak mengikuti kegiatan Tapak Suci di panti" loading="lazy" />
+          </figure>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+
+function HighlightStats() {
+  const items = [
+    { value: "27+", label: "Anak Asuh Dibina", detail: "Anak-anak yatim dan dhuafa yang kami bina", icon: "bi-people" },
+    { value: "11+", label: "Pengurus Aktif", detail: "Pengurus dan relawan yang berdedikasi", icon: "bi-award" },
+    { value: "5+", label: "Program & Kegiatan", detail: "Program pendidikan, keagamaan dan sosial", icon: "bi-calendar-event" },
+    { value: "14+", label: "Donatur & Sahabat", detail: "Sahabat baik yang telah percaya dan mendukung", icon: "bi-heart" },
+    { value: "4054", label: "Total Pengunjung", detail: "Orang yang mengunjungi website ini", icon: "bi-globe" },
+  ];
+  return (
+    <section className="home-overview-card" aria-label="Informasi dan afiliasi panti">
+      <div className="home-impact-stats" aria-label="Informasi penting tentang panti">
+        {items.map((item) => (
+          <div className="home-impact-stat" key={item.label}>
+            <span className="home-impact-icon" aria-hidden="true"><i className={`bi ${item.icon}`} /></span>
+            <strong>{item.value}</strong>
+            <span className="home-impact-label">{item.label}</span>
+            <p>{item.detail}</p>
+          </div>
+        ))}
+      </div>
+      <div className="home-affiliations" aria-labelledby="home-affiliations-title">
+        <h2 id="home-affiliations-title">Didukung &amp; berafiliasi dengan</h2>
+        <div className="home-affiliation-grid">
+          {["Muhammadiyah", "Lazismu", "Universitas Negeri Padang"].map((organization) => (
+            <div className="home-affiliation-card" key={organization}>{organization}</div>
           ))}
         </div>
       </div>
-      {featuredAgenda && (() => {
-        const date = eventDateParts(featuredAgenda.waktu_mulai);
-        return (
-          <div className="event-banner">
-            <div className="container">
-              <div className="row align-items-center">
-                <div className="col-md-2"><div className="event-date"><span className="month">{date.month}</span><span className="day">{date.day}</span></div></div>
-                <div className="col-md-8">
-                  <h3>{featuredAgenda.nama}</h3>
-                  {featuredAgenda.keterangan && <p>{featuredAgenda.keterangan}</p>}
-                  <p className="event-place">{date.time} · {featuredAgenda.tempat}</p>
-                </div>
-                <div className="col-md-2"><Link className="btn-register" to="/agenda">Semua agenda</Link></div>
-              </div>
-            </div>
-          </div>
-        );
-      })()}
-    </section>
-  );
-}
-
-function HomeStory({ profile }) {
-  const description = profile?.tentang && profile.tentang.toLowerCase() !== "belum tersedia"
-    ? profile.tentang
-    : PENGANTAR;
-  return (
-    <section className="home-story about section" aria-labelledby="home-story-title">
-      <div className="container">
-        <div className="row gy-5">
-          <div className="col-lg-6">
-            <div className="content">
-              <h2 id="home-story-title">Pengasuhan yang menumbuhkan kemandirian</h2>
-              <p>{description}</p>
-              <div className="stats-row">
-                {PANTI_FACTS.slice(3).map((fact) => (
-                  <div className="stat-item" key={fact.label}>
-                    <div className="number">{fact.value}</div>
-                    <div className="label">{fact.label}</div>
-                    <p>{fact.detail}</p>
-                  </div>
-                ))}
-              </div>
-              <Link className="btn-learn-more" to="/profil">
-                Kenali perjalanan panti
-                <i className="bi bi-arrow-right" aria-hidden="true" />
-              </Link>
-            </div>
-          </div>
-          <div className="col-lg-6">
-            <div className="image-wrapper home-story-art" aria-hidden="true">
-              <span className="home-story-sun">✳</span>
-              <span className="home-story-stem" />
-              <span className="home-story-leaf home-story-leaf-one" />
-              <span className="home-story-leaf home-story-leaf-two" />
-              <span className="home-story-ground" />
-              <div className="experience-badge"><div className="years">1996</div></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function HighlightStats({ profile }) {
-  const items = (profile?.angka_penting || []).filter((item) => {
-    const label = String(item.label || "").trim();
-    const nilai = String(item.nilai || "").trim();
-    return label && nilai &&
-      label.toLowerCase() !== "belum tersedia" &&
-      nilai.toLowerCase() !== "belum tersedia";
-  }).slice(0, 3);
-  if (!items.length) return null;
-  return (
-    <section className="home-stats" aria-label="Informasi penting tentang panti">
-      {items.map((item, index) => (
-        <div className="home-stat" key={item.label}>
-          <span className="home-stat-index" aria-hidden="true">0{index + 1}</span>
-          <strong>{item.nilai}</strong>
-          <span className="home-stat-label">{item.label}</span>
-        </div>
-      ))}
     </section>
   );
 }
@@ -226,27 +192,6 @@ function HomeMoments() {
   );
 }
 
-function SupporterBanner() {
-  return (
-    <section className="supporter-banner call-to-action section light-background" aria-labelledby="supporter-banner-title">
-      <div className="container">
-        <div className="row align-items-center">
-          <div className="col-lg-5"><h2 id="supporter-banner-title">Didukung &amp; Berafiliasi Dengan</h2></div>
-          <div className="col-lg-7">
-            <div className="supporter-logo-grid">
-              {[1, 2, 3].map((item) => (
-                <div className="supporter-logo-slot" key={item} aria-label={`Template logo ${item}`}>
-                  <span>Logo {item}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 function HomeNewsCards({ items }) {
   return (
     <div className="row gy-5">
@@ -266,13 +211,13 @@ function HomeNewsCards({ items }) {
 
 function HomeAgendaSection({ state }) {
   const allItems = getResults(state);
-  const items = allItems.slice(1);
+  const items = allItems;
   return (
     <section className="section events home-agenda">
       <div className="container section-title">
         <h2>Agenda mendatang</h2>
         <p>Jangan lewatkan</p>
-        {allItems.length === 0 && <Link className="section-link" to="/agenda">Semua agenda <span aria-hidden="true">→</span></Link>}
+        {allItems.length === 0 && <Link className="section-link" to="/agenda">Semua agenda <span aria-hidden="true">&#8594;</span></Link>}
       </div>
       <div className="container">
         {state.loading ? <p className="state">Memuat agenda…</p>
@@ -286,11 +231,11 @@ function HomeAgendaSection({ state }) {
                       <article className="event-card">
                         <div className="event-date"><span className="month">{date.month}</span><span className="day">{date.day}</span><span className="year">{date.year}</span></div>
                         <div className="event-content">
-                          <h3>{item.nama}</h3>
-                          {item.keterangan && <p>{item.keterangan}</p>}
+                          <h3 className="agenda-title-italic">{item.nama}</h3>
+                          {item.keterangan && <p className="agenda-description-italic">{item.keterangan}</p>}
                           <div className="event-meta">
-                            <div className="meta-item"><i className="bi bi-clock" aria-hidden="true" /><span>{date.time}</span></div>
-                            <div className="meta-item"><i className="bi bi-geo-alt" aria-hidden="true" /><span>{item.tempat}</span></div>
+                            <div className="meta-item"><i className="bi bi-clock" aria-hidden="true" /><span className="agenda-meta-italic">{date.time}</span></div>
+                            <div className="meta-item"><i className="bi bi-geo-alt" aria-hidden="true" /><span className="agenda-meta-italic">{item.tempat}</span></div>
                           </div>
                         </div>
                       </article>
@@ -306,7 +251,7 @@ function HomeAgendaSection({ state }) {
 export default function Beranda() {
   const profil = useFetch("/profil/");
   const agenda = useFetch("/agenda/?waktu=akan-datang");
-  useTitle("Beranda", profil.data?.tagline || profil.data?.tentang || PENGANTAR);
+  useTitle("Beranda", profil.data?.tagline || profil.data?.tentang || `${PENGANTAR_PARAGRAF_1} ${PENGANTAR_PARAGRAF_2}`);
   useLayoutEffect(() => {
     if ("scrollRestoration" in window.history) window.history.scrollRestoration = "manual";
     document.documentElement.scrollTop = 0;
@@ -316,8 +261,9 @@ export default function Beranda() {
   }, []);
   return (
     <div className="home-page">
-      <HomeHero profile={profil.data} agendaState={agenda} />
-      <HomeStory profile={profil.data} />
+      <HomeHero />
+      <HighlightStats />
+      <HomeStory />
       <BerandaSection path="/layanan/" judul="Layanan dan pembinaan" eyebrow="Apa yang kami jalankan" itemName="layanan" tautan="/layanan" className="home-layanan featured-programs">
         {(items) => {
           const [featured, ...rest] = items;
@@ -348,7 +294,6 @@ export default function Beranda() {
         }}
       </BerandaSection>
       <HomeMoments />
-      <SupporterBanner />
       <BerandaSection path="/berita/?page=1" judul="Berita terbaru" eyebrow="Kabar panti" itemName="berita" tautan="/berita" className="home-news recent-news">
         {(items) => <HomeNewsCards items={items} />}
       </BerandaSection>
