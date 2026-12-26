@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { useFetch, useTitle } from "../hooks.js";
 import Status from "../components/Status.jsx";
+import "./profil-perbaikan.css";
 
 const LEGALITAS = [
   { title: "Pengesahan badan hukum", number: "AHU-88.AH.01.07 Tahun 2010", detail: "Menteri Hukum dan HAM Republik Indonesia · 23 Juni 2010" },
