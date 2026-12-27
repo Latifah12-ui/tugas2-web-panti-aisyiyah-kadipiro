@@ -55,6 +55,7 @@ export default function Layout() {
               <address className="footer-address">Jalan Tulang Bawang Utara No. 41, Kadipiro, Banjarsari, Surakarta</address>
             </section>
           </div>
+          <p className="footer-disclaimer">Situs ini dibuat untuk tugas kuliah Informatika Universitas Muhammadiyah Surakarta dan bukan situs resmi Panti Asuhan Yatim Putri 'Aisyiyah II Kadipiro.</p>
           <div className="footer-bottom">
             <p className="footer-copyright">© 2026 Panti Asuhan Yatim Putri Aisyiyah II Kadipiro. Website tugas kuliah, bukan website resmi Panti Asuhan Yatim Putri Aisyiyah II Kadipiro.</p>
             <p className="footer-credit">Logo Muhammadiyah: K. H. Siradj Dahlan, vektor oleh Hibensis, Wikimedia Commons, CC BY-SA 4.0.</p>

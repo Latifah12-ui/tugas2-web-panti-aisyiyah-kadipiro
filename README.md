@@ -1,79 +1,122 @@
-# Website Panti Asuhan Aisyiyah — Tugas 2 TIF1336
+# Website Panti Asuhan Yatim Putri 'Aisyiyah II Kadipiro
 
-> **Lengkapi bagian bertanda `ISI`.** Kerangka kode sudah jadi; data riil dan deployment harus Anda isi sendiri.
+> Website informasi dan layanan digital untuk Panti Asuhan Yatim Putri 'Aisyiyah II Kadipiro Surakarta. Proyek ini dibuat sebagai tugas mata kuliah Pemrograman Web berbasis Framework (TIF1336).
 
-## Anggota
-| Nama | NIM | Kontribusi |
-|---|---|---|
-| ISI | ISI | ISI |
+Website memuat profil panti, layanan, berita, agenda, unduhan, kontak, dan informasi donasi. Konten yang dikelola pengurus tersedia melalui Django Admin.
 
-## Objek yang dipilih
-Nama lengkap: **Panti Asuhan Yatim Putri Aisyiyah II Kadipiro** · Jenis: AUM sosial · Wilayah: Kadipiro, Banjarsari, Surakarta · Organisasi induk: PDA 'Aisyiyah Kota Surakarta
-Pengurus pemberi izin: **Dra. Elly Elliyun, Ketua Panti**
+## Anggota kelompok
 
-### Sumber data
-| Data | Sumber | Tanggal diambil |
-|---|---|---|
-| Alamat: Jl. Tulang Bawang Utara 41, Surakarta | Tautan Google Maps pilihan objek | ISI tanggal |
-| Mulai beroperasi 25 Des 1996; di bawah PDA Surakarta | Jurnal pengabdian (ejurnalmalahayati.ac.id, artikel 5670) | ISI tanggal |
-| Kecamatan Banjarsari | Jurnal pengabdian (Garuda Kemdikbud, Suryanti & Kusumaningtyas) | ISI tanggal |
-| Profil, alamat, visi, misi, pengurus, layanan, dan jadwal | Daftar Pertanyaan: Website Panti Asuhan Yatim Putri Aisyiyah II Kadipiro Surakarta | 23 Desember 2026 |
+| Nama | NIM |
+|---|---|
+| Annida Mayang Eka Pratiwi | L200240160 |
+| Latifah Puji Lestari | L200240170 |
 
-Aturan data: tidak ada foto anak asuh yang wajahnya dapat dikenali, tidak ada data anak asuh (nama, foto, kondisi), tidak ada nomor HP pribadi/alamat rumah/NIK. Data yang tidak ada ditulis "belum tersedia".
+## Teknologi
 
-### Kode yang dipakai ulang dari Tugas 1
-ISI (bagian + repo asal), atau "tidak ada".
+- **Frontend:** React, Vite, React Router
+- **Backend:** Django REST Framework, JWT, OpenAPI/Swagger
+- **Database:** SQLite untuk pengembangan lokal; PostgreSQL termasuk Neon dapat digunakan melalui `DATABASE_URL`
+- **Media:** penyimpanan lokal, dengan opsi object storage S3-compatible
+- **Docker:** Docker Compose untuk menjalankan frontend dan API bersama
 
-## Arsitektur
-Browser → Frontend (Vite + React, domain `ISI`) → API Django/DRF (`ISI`) → PostgreSQL (`ISI`) dan object storage (`ISI`).
+## Menjalankan untuk pengembangan
 
-## Menjalankan di laptop
-```bash
-# Backend
+### Prasyarat
+
+- Node.js dan npm
+- Python 3.12 atau lebih baru
+- [uv](https://docs.astral.sh/uv/)
+- Git
+
+Buka dua terminal dari folder proyek.
+
+### 1. Backend
+
+Di PowerShell:
+
+```powershell
 cd backend
-cp .env.example .env            # isi SECRET_KEY, DEBUG=True
+Copy-Item .env.example .env
 uv sync
 uv run python manage.py migrate
 uv run python manage.py seed_data
 uv run python manage.py createsuperuser
-uv run python manage.py runserver
-uv run python manage.py test    # 14 test
-
-# Frontend
-cd frontend
-cp .env.example .env
-npm install                     # commit package-lock.json
-npm run dev                     # http://localhost:5173
+uv run python manage.py runserver 0.0.0.0:8000
 ```
-Letakkan logo Muhammadiyah (Wikimedia Commons, tanpa diubah) di `frontend/public/logo-muhammadiyah.svg`.
 
-## Docker
-```bash
-cp .env.example .env            # opsional
-docker compose up --build       # web :3000, API :8000
+Backend tersedia di `http://127.0.0.1:8000`. Dokumentasi API ada di `http://127.0.0.1:8000/api/docs/`, dan panel admin di `http://127.0.0.1:8000/admin/`.
+
+Perintah `seed_data` mengisi atau menyelaraskan konten awal dari `backend/website/seed/data.json`. Jalankan setelah migrasi bila ingin memakai konten awal proyek.
+
+### 2. Frontend
+
+Di terminal kedua, dari folder proyek:
+
+```powershell
+cd frontend
+npm ci
+npm run dev
+```
+
+Buka `http://localhost:5173`. Vite meneruskan permintaan `/api`, `/admin`, `/static`, dan `/media` ke backend lokal pada port `8000`.
+
+## Menjalankan dengan Docker
+
+Dari folder proyek:
+
+```powershell
+Copy-Item .env.example .env
+docker compose up --build
+```
+
+Frontend tersedia di `http://localhost:3000`, API di `http://localhost:8000`, dan panel admin di `http://localhost:3000/admin/`. Backend menjalankan migrasi saat container dimulai. Untuk menyiapkan konten awal dan akun admin:
+
+```powershell
 docker compose exec api uv run python manage.py seed_data
 docker compose exec api uv run python manage.py createsuperuser
 ```
-`API_PORT` mengatur port API pada host (default `8000`); ubah jika port tersebut sedang dipakai.
-Untuk memakai Neon, isi `DATABASE_URL` pada `.env` di root proyek dengan connection string dari Neon (gunakan URL pooled dan `sslmode=require`). Jangan commit `.env`. Mengganti URL database tidak memindahkan data PostgreSQL lokal secara otomatis.
-Untuk akses sementara dari perangkat lain di Wi-Fi yang sama, ubah `LAN_HOST` di `.env` menjadi IPv4 komputer ini (lihat `ipconfig`), lalu jalankan ulang `docker compose up --build -d`. Perangkat lain membuka `http://<LAN_HOST>:3000`. Frontend mem-proxy API melalui Docker; port API hanya terikat ke komputer ini. Izinkan akses port 3000 hanya pada jaringan **Private** di Windows Firewall, jangan membuka akses publik.
-Panel admin dapat dibuka tanpa tautan publik di `http://localhost:3000/admin/` (Docker) atau `http://localhost:5173/admin/` (Vite).
-Halaman publik `/donasi` menampilkan kebutuhan dan cara donasi yang sudah dipublikasikan. Pengurus mengelolanya dari menu **Kebutuhan donasi** dan **Cara donasi** di Admin; data baru disembunyikan sampai diverifikasi dan diaktifkan. Tidak ada kebutuhan atau kanal pembayaran contoh yang dibuat otomatis.
-Prasyarat: `backend/uv.lock`, `backend/website/migrations/`, dan `frontend/package-lock.json` sudah di-commit.
 
-## Penyimpanan token
-Access dan refresh token JWT disimpan di **sessionStorage** (hilang saat tab ditutup). Risikonya: skrip yang disuntikkan lewat XSS dapat membaca token; mitigasinya React meng-escape output, tidak ada `dangerouslySetInnerHTML`, dan access token hanya berlaku 30 menit. Saat access token kedaluwarsa, FE otomatis meminta token baru dengan refresh token; jika refresh juga kedaluwarsa (1 hari) atau ditolak, token dihapus dan pengguna diarahkan ke `/masuk`.
+Hentikan layanan dengan `Ctrl+C`, atau jalankan `docker compose down` dari terminal lain.
 
-## Produksi (ISI)
-- FE: ISI · API: ISI · `/api/docs/`: ISI
-- Platform dan alasan: ISI
-- Domain: registrar ISI, nama domain ISI
+## Konfigurasi environment
 
-| Nama | Tipe | Nilai |
+Jangan commit file `.env` atau membagikan isinya. Gunakan file contoh sebagai acuan:
+
+| File | Dipakai oleh | Pengaturan utama |
 |---|---|---|
-| ISI | CNAME | ISI |
+| `backend/.env` | Backend yang dijalankan langsung dengan `uv` | `SECRET_KEY`, `DEBUG`, `DATABASE_URL`, host dan CORS |
+| `.env` di root | Docker Compose | kredensial lokal, `SECRET_KEY`, `DATABASE_URL`, port |
+| `frontend/.env` | Vite | `VITE_API_URL` |
 
-## Environment variable
-Lihat `backend/.env.example`, `frontend/.env.example`, `.env.example`. `VITE_API_URL` ditanam saat build (di Docker lewat build arg).
-Untuk SPA di Vercel/Netlify tambahkan rewrite semua path ke `/index.html`.
-Akun demo staf dikirim terpisah (jangan di-commit).
+Untuk Neon, ambil connection string dari tombol **Connect** di Neon Console dan isi `DATABASE_URL` pada environment yang benar. Backend lokal membaca `backend/.env`; Docker Compose membaca `.env` di root proyek. Gunakan connection string pooled bila diperlukan, dan jangan menyimpan URL berisi kredensial di Git.
+
+Tanpa `DATABASE_URL`, backend langsung menggunakan SQLite lokal. Pada Docker Compose, database default adalah PostgreSQL dalam container `db`. Mengubah `DATABASE_URL` tidak memindahkan data dari database sebelumnya.
+
+Frontend menggunakan `VITE_API_URL=/api` secara default. Pada Docker, nilainya diteruskan sebagai build argument dan request API diproxy oleh Nginx.
+
+## Endpoint penting
+
+| URL | Kegunaan |
+|---|---|
+| `/api/docs/` | Dokumentasi Swagger API |
+| `/api/schema/` | Skema OpenAPI |
+| `/admin/` | Panel pengelolaan Django |
+| `/api/auth/token/` | Membuat access dan refresh token |
+| `/api/auth/token/refresh/` | Memperbarui access token |
+
+Halaman utama frontend: `/`, `/profil`, `/layanan`, `/berita`, `/agenda`, `/unduhan`, `/donasi`, dan `/kontak`.
+
+## Struktur proyek
+
+```text
+backend/      Django API, model, admin, migrasi, dan data awal
+frontend/     React SPA dan konfigurasi Vite/Nginx
+compose.yaml  Layanan Docker Compose
+```
+
+## Privasi dan keamanan
+
+- Jangan masukkan `.env`, password, token, atau connection string ke commit.
+- Buat `SECRET_KEY` khusus untuk deployment dan set `DEBUG=False` di produksi.
+- Hindari mempublikasikan data pribadi atau foto anak asuh yang dapat dikenali.
+- Pastikan konten dan informasi donasi sudah mendapat persetujuan pengurus sebelum dipublikasikan.
