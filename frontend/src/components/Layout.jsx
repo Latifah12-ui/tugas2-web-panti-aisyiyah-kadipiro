@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { useFetch } from "../hooks.js";
 
@@ -71,7 +72,7 @@ export default function Layout() {
               if (open && event.target === event.currentTarget) setOpen(false);
             }}
           >
-            <ul id="primary-navigation" ref={navListRef} onClick={() => setOpen(false)}>
+            <ul id="primary-navigation" ref={navListRef}>
               {HEADER_MENU.map(([to, label]) => <li key={to}><NavLink to={to} end={to === "/"}>{label}</NavLink></li>)}
               <span className="nav-active-indicator" style={{ left: `${indicatorLeft}px` }} aria-hidden="true" />
             </ul>
@@ -84,6 +85,14 @@ export default function Layout() {
           </Link>
         </div>
       </header>
+      {open && createPortal(
+        <nav className="mobile-menu-portal" aria-label="Navigasi utama" onClick={() => setOpen(false)}>
+          <ul>
+            {HEADER_MENU.map(([to, label]) => <li key={to}><NavLink to={to} end={to === "/"}>{label}</NavLink></li>)}
+          </ul>
+        </nav>,
+        document.body
+      )}
       <main className="container myschool-page"><Outlet /></main>
       <footer className="footer site-footer">
         <div className="footer-inner">
@@ -100,7 +109,7 @@ export default function Layout() {
             <div className="footer-col">
               <h2 className="footer-heading">Jelajahi</h2>
               <ul className="footer-links footer-main-links">
-                {FOOTER_MENU.map(([to, label]) => <li key={to}><Link to={to}>{label}</Link></li>)}
+                {FOOTER_MENU.map(([to, label]) => <li key={to}><Link to={to}><i className="bi bi-stars footer-link-sparkle" aria-hidden="true" />{label}</Link></li>)}
               </ul>
               <h2 className="footer-heading footer-related-heading">Tautan Terkait</h2>
               <ul className="footer-links">

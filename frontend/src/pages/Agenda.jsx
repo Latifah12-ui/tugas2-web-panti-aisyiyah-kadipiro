@@ -95,6 +95,64 @@ const GAYA = `
 .myschool-page .agp .agp-calendar-event-list li:last-child { padding-bottom: 0; }
 .myschool-page .agp .agp-calendar-event-list .agp-jam { color: #14472a; font-weight: 600; }
 .myschool-page .agp .agp-calendar-event-list p { margin: 4px 0 0; color: #5b6660; }
+
+.myschool-page section.agp { max-width: 1120px !important; padding-top: 42px !important; }
+.agp-page-heading { position: relative; min-height: 210px; display: flex; flex-direction: column; justify-content: center; margin-bottom: 30px; padding: 36px 42px; overflow: hidden; border: 1px solid rgba(255,255,255,.12); border-radius: 26px; background: radial-gradient(circle at 84% 22%, rgba(255,221,87,.19), transparent 24%), linear-gradient(118deg, #103c26 0%, #155b36 53%, #237345 100%); box-shadow: 0 18px 42px rgba(20,71,42,.18); }
+.agp-page-heading::after { position: absolute; top: -92px; right: 4%; width: 290px; height: 290px; border: 1px solid rgba(255,255,255,.22); border-radius: 50%; box-shadow: 0 0 0 32px rgba(255,255,255,.045), 0 0 0 68px rgba(255,255,255,.035); content: ""; pointer-events: none; }
+.agp-page-heading::before { position: absolute; right: 12%; bottom: -74px; width: 170px; height: 170px; border-radius: 50%; background: rgba(255,221,87,.14); content: ""; filter: blur(1px); pointer-events: none; }
+.agp-page-heading > * { position: relative; z-index: 1; }
+.myschool-page .agp .agp-page-heading h1 { margin: 8px 0 9px; color: #fff; font-size: clamp(34px, 5vw, 52px); letter-spacing: -.045em; }
+.agp-page-heading p { max-width: 590px; color: rgba(255,255,255,.82); font-size: 16px; }
+.agp-page-kicker { display: inline-flex; align-items: center; gap: 9px; color: #ffdd57; font-size: 11px; font-weight: 850; letter-spacing: .16em; text-transform: uppercase; }
+.agp-page-kicker i { display: grid; width: 32px; height: 32px; place-items: center; border: 1px solid rgba(255,221,87,.45); border-radius: 11px; background: rgba(255,221,87,.12); font-size: 16px; }
+.agp-page-kicker i { font-size: 16px; }
+.agp-lead { display: flex; align-items: center; gap: 9px; margin: 0 0 14px !important; color: #68786e; font-size: 14px; }
+.agp-lead::before { width: 8px; height: 8px; flex: none; border-radius: 50%; background: #1c7a3f; box-shadow: 0 0 0 4px #e4f1e7; content: ""; }
+.myschool-page .agp .agp-calendar { margin-top: 0; padding: 27px; border: 1px solid #e1eae3; border-radius: 22px; background: #fff; box-shadow: 0 14px 38px rgba(20,71,42,.085); }
+.agp-calendar-topline { margin-bottom: 22px; }
+.myschool-page .agp .agp-calendar-topline h3 { color: #183f29; font-size: 24px; letter-spacing: -.025em; text-transform: capitalize; }
+.agp-calendar-controls { align-items: center; }
+.agp-calendar-controls button { min-height: 42px; transition: transform .18s ease, background .18s ease, border-color .18s ease; }
+.agp-calendar-controls button:hover:not(:disabled) { transform: translateY(-1px); border-color: #1c7a3f; background: #eff8f1; }
+.agp-calendar-controls .agp-calendar-today { padding-inline: 17px; border-color: #1c7a3f; background: #1c7a3f; color: #fff; }
+.agp-calendar-controls .agp-calendar-today:hover:not(:disabled) { background: #14472a; }
+.agp-calendar-content { gap: 28px; }
+.agp-calendar-weekday { padding: 8px 0; color: #77847b; font-size: 12px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+.agp .calendar-day { height: 46px; border: 1px solid transparent; border-radius: 13px; background: #f5f8f5; color: #3e5144; font-weight: 650; transition: transform .16s ease, background .16s ease, box-shadow .16s ease; }
+.agp .calendar-day:hover { transform: translateY(-2px); border-color: #cfe3d4; background: #edf6ef; box-shadow: 0 5px 12px rgba(20,71,42,.08); }
+.agp .calendar-day.has-events { border-color: #b7d8c0; background: #dff0e3; color: #145a32; font-weight: 800; }
+.agp .calendar-day.has-events:hover { background: #d6ebdc; }
+.agp .calendar-day.is-today { box-shadow: inset 0 0 0 1px #1c7a3f; }
+.agp .calendar-day.selected, .agp .calendar-day.selected:hover { border-color: #14472a; background: #14472a; color: #ffdd57; box-shadow: 0 7px 16px rgba(20,71,42,.24); }
+.agp-calendar-legend { align-items: center; color: #718076; font-size: 12px; }
+.agp-calendar-legend i { width: 10px; height: 10px; border: 0; border-radius: 50%; background: #4eaa6c; }
+.agp .agp-calendar-detail { position: relative; padding: 24px; overflow: hidden; border: 1px solid #dfe9d7; border-left: 0; border-radius: 18px; background: linear-gradient(145deg, #f4f8e9 0%, #fff9e5 100%); }
+.agp .agp-calendar-detail::after { position: absolute; right: -32px; bottom: -42px; width: 130px; height: 130px; border: 1px solid rgba(28,122,63,.12); border-radius: 50%; box-shadow: 0 0 0 18px rgba(28,122,63,.035); content: ""; pointer-events: none; }
+.agp .agp-calendar-detail > * { position: relative; z-index: 1; }
+.agp .agp-calendar-detail h4 { margin: 7px 0 10px; color: #183f29; font-size: 20px; }
+.agp-calendar-detail-label { color: #1c7a3f; font-size: 11px; font-weight: 800; letter-spacing: .11em; text-transform: uppercase; }
+.agp-calendar-next-date, .agp-calendar-next-place { display: flex; align-items: center; gap: 8px; color: #52665a; font-size: 14px; }
+.agp-calendar-next-date::before { content: "◷"; color: #1c7a3f; font-size: 18px; }
+.agp-calendar-next-place::before { content: "⌖"; color: #1c7a3f; font-size: 18px; }
+.agp .agp-calendar-show-date { min-height: 40px; margin-top: 16px; padding-inline: 16px; border: 0; background: #1c7a3f; transition: transform .18s ease, background .18s ease; }
+.agp .agp-calendar-show-date:hover { transform: translateY(-1px); background: #14472a; }
+.agp-calendar-empty-icon { display: grid; width: 42px; height: 42px; margin: 16px 0 12px; place-items: center; border-radius: 14px; background: #e1f0e4; color: #1c7a3f; font-size: 24px; }
+.agp-list-heading { align-items: center; margin: 38px 0 14px; }
+.myschool-page .agp .agp-list-heading h3, .myschool-page .agp .agp-past h2 { color: #183f29; font-size: 23px; letter-spacing: -.025em; }
+.agp-count { padding: 6px 12px; border: 1px solid #dceade; border-radius: 999px; background: #f0f8f1; color: #28633b; font-size: 12px; }
+.myschool-page .agp .agp-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; border: 0; }
+.agp .agp-card { position: relative; align-items: center; gap: 15px; min-height: 128px; padding: 18px; overflow: hidden; border: 1px solid #e1eae3; border-radius: 19px; background: linear-gradient(145deg, #fff 0%, #fbfdfb 100%); box-shadow: 0 7px 20px rgba(20,71,42,.055); transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
+.agp .agp-card:hover { transform: translateY(-4px); border-color: #aacfb3; box-shadow: 0 15px 30px rgba(20,71,42,.12); }
+.agp .agp-date { width: 74px; height: 82px; border: 0; border-radius: 16px; background: linear-gradient(150deg, #1c7a3f, #103c26); color: #fff; box-shadow: 0 7px 16px rgba(20,71,42,.2); }
+.agp .agp-date strong { color: #ffdd57; font-size: 29px; }
+.agp .agp-date span { color: rgba(255,255,255,.86); font-size: 11px; }
+.myschool-page .agp .agp-body h3 { margin-bottom: 8px; color: #203c2b; font-size: 17px; line-height: 1.4; }
+.agp .agp-body p { display: flex; align-items: flex-start; gap: 7px; margin: 4px 0; color: #6a786e; font-size: 13px; line-height: 1.5; }
+.agp .agp-body p .bi { flex: none; color: #388456; }
+.agp .agp-body .agp-note { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; margin-top: 8px; color: #78847b; font-size: 13px; }
+.agp .agp-empty-state { padding: 30px 20px; border: 1px dashed #c8ddce; border-radius: 18px; background: #f7fbf7; color: #45614d; }
+@media (max-width: 767px) { .agp-calendar-content { gap: 18px; } .myschool-page .agp .agp-cards { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 480px) { .myschool-page section.agp { padding: 24px 16px 40px !important; } .agp-page-heading { min-height: 190px; margin-bottom: 20px; padding: 25px 21px; border-radius: 21px; } .agp-page-heading::after { right: -145px; } .myschool-page .agp .agp-page-heading h1 { font-size: 32px; } .agp-page-heading p { max-width: 290px; font-size: 14px; } .myschool-page .agp .agp-calendar { padding: 16px; border-radius: 17px; } .agp-calendar-topline { align-items: flex-start; } .myschool-page .agp .agp-calendar-topline h3 { font-size: 20px; } .agp-calendar-controls { gap: 5px; } .agp-calendar-controls button { min-width: 36px; height: 38px; padding-inline: 10px; font-size: 12px; } .agp .calendar-day { height: 40px; border-radius: 10px; font-size: 13px; } .agp-calendar-legend { font-size: 11px; } .agp .agp-calendar-detail { padding: 18px; } .agp .agp-card { align-items: flex-start; gap: 12px; padding: 14px; } .agp .agp-date { width: 60px; height: 68px; } .myschool-page .agp .agp-body h3 { font-size: 16px; } }
 `;
 
 const HARI = ["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"];
@@ -321,5 +379,5 @@ function Bagian({ judul, waktu }) {
 
 export default function Agenda() {
   useTitle("Agenda", "Agenda kegiatan panti asuhan, mendatang dan yang sudah terlaksana.");
-  return (<section className="agp"><style>{GAYA}</style><h1>Agenda Kegiatan</h1><KalenderAgenda /><Bagian judul="Kegiatan terlaksana" waktu="selesai" /></section>);
+  return (<section className="agp"><style>{GAYA}</style><header className="agp-page-heading"><span className="agp-page-kicker"><i className="bi bi-calendar2-heart" aria-hidden="true" /> Catatan kegiatan panti</span><h1>Agenda Kegiatan</h1><p>Lihat jadwal, pilih tanggal, dan temukan kegiatan yang akan berlangsung bersama anak-anak.</p></header><KalenderAgenda /><Bagian judul="Kegiatan terlaksana" waktu="selesai" /></section>);
 }

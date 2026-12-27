@@ -12635,8 +12635,8 @@ body:has(main.myschool-page) header.sprout-header .logo-mark-image { width: 58px
 body:has(main.myschool-page) header.sprout-header .logo .sitename-full { display: block !important; max-width: 470px; font-size: clamp(15px, 1.25vw, 18px); }
 body:has(main.myschool-page) header.sprout-header .logo .sitename-short { display: none !important; }
 @media (max-width: 760px) { body:has(main.myschool-page) header.sprout-header .header-container { min-height: 62px; padding-inline: 10px; } body:has(main.myschool-page) header.sprout-header .logo-mark-image { width: 46px; height: 46px; flex-basis: 46px; } body:has(main.myschool-page) header.sprout-header .logo .sitename-full { display: none !important; } body:has(main.myschool-page) header.sprout-header .logo .sitename-short { display: inline !important; } }
-/* Chevron marker for every footer navigation item. */
-body:has(main.myschool-page) .site-footer .footer-main-links a::before { content: ">"; display: inline-block; margin-right: 9px; color: #f3d56b; font-weight: 800; }
+/* Sparkle marker for every footer navigation item. */
+body:has(main.myschool-page) .site-footer .footer-main-links a::before { content: "✧" !important; display: inline-block; margin-right: 9px; color: #f3d56b; font-weight: 800; }
 
 /* Site-wide typography: Raleway headings, Plus Jakarta Sans for all other text. */
 body:has(main.myschool-page) #root *:not(.bi):not([class*="bi-"]) {
@@ -16366,23 +16366,37 @@ body:has(main.myschool-page) #root main.myschool-page .home-page > .home-news .n
 }
 /* Reliable mobile navigation panel placement and interaction layers. */
 @media (max-width: 1199px) {
+  body:has(main.myschool-page) #root header.sprout-header {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 2000 !important;
+    overflow: visible !important;
+    isolation: isolate;
+  }
+
+  body:has(main.myschool-page) #root header.sprout-header.mobile-nav-active {
+    position: fixed !important;
+    inset: 0 0 auto !important;
+    width: 100% !important;
+    overflow: visible !important;
+  }
+
   body:has(main.myschool-page) #root header.sprout-header.mobile-nav-active .navmenu {
     position: fixed !important;
-    inset: 0 !important;
-    z-index: 1101 !important;
+    inset: 68px 0 0 !important;
+    z-index: 2001 !important;
     overflow: visible !important;
     background: rgba(13, 31, 52, .58) !important;
   }
 
   body:has(main.myschool-page) #root header.sprout-header.mobile-nav-active .navmenu > ul {
     position: fixed !important;
-    inset: 76px 12px auto auto !important;
-    z-index: 1102 !important;
+    inset: 78px 12px 12px !important;
+    z-index: 2002 !important;
     display: flex !important;
-    width: min(180px, calc(100vw - 24px)) !important;
+    width: auto !important;
     height: auto !important;
-    max-height: calc(100vh - 92px) !important;
-    max-height: calc(100dvh - 92px) !important;
+    max-height: none !important;
     flex-direction: column !important;
     align-items: stretch !important;
     gap: 2px !important;
@@ -16427,7 +16441,7 @@ body:has(main.myschool-page) #root main.myschool-page .home-page > .home-news .n
     position: fixed !important;
     top: 12px !important;
     right: 12px !important;
-    z-index: 1103 !important;
+    z-index: 2003 !important;
     width: 46px !important;
     height: 46px !important;
     border: 1px solid rgba(255, 255, 255, .55) !important;
@@ -16439,5 +16453,1593 @@ body:has(main.myschool-page) #root main.myschool-page .home-page > .home-news .n
 
   body:has(main.myschool-page) #root header.sprout-header.mobile-nav-active .mobile-nav-toggle i {
     color: #fff !important;
+  }
+
+  body:has(main.myschool-page) #root header.sprout-header.mobile-nav-active .btn-getstarted {
+    margin-right: 0 !important;
+  }
+}
+
+@media (max-width: 360px) {
+  body:has(main.myschool-page) #root header.sprout-header.mobile-nav-active .btn-getstarted {
+    margin-right: 0 !important;
+    padding-inline: 10px !important;
+    font-size: 13px !important;
+  }
+}
+
+/* Render the mobile links in a body-level portal to escape header/hero stacking contexts. */
+@media (max-width: 1199px) {
+  #root > header.sprout-header.mobile-nav-active .navmenu > ul {
+    display: none !important;
+  }
+
+  body > .mobile-menu-portal {
+    position: fixed !important;
+    inset: 92px 0 0 !important;
+    z-index: 10000 !important;
+    display: block !important;
+    overflow-y: auto !important;
+    padding: 8px 12px max(12px, env(safe-area-inset-bottom)) !important;
+    background: rgba(13, 31, 52, .58) !important;
+    overscroll-behavior: contain;
+  }
+
+  body > .mobile-menu-portal > ul {
+    display: flex !important;
+    width: 100% !important;
+    max-height: none !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 2px !important;
+    margin: 0 !important;
+    padding: 8px !important;
+    border: 1px solid #dce7e3 !important;
+    border-radius: 16px !important;
+    background: #fff !important;
+    box-shadow: 0 18px 42px rgba(11, 31, 53, .24) !important;
+    list-style: none !important;
+  }
+
+  body > .mobile-menu-portal > ul > li > a {
+    display: flex !important;
+    min-height: 44px !important;
+    align-items: center !important;
+    padding: 9px 12px !important;
+    border-radius: 10px !important;
+    color: #17366b !important;
+    text-decoration: none !important;
+  }
+
+  body > .mobile-menu-portal > ul > li > a:hover,
+  body > .mobile-menu-portal > ul > li > a.active {
+    background: #e8f3ec !important;
+    color: #087b5c !important;
+  }
+}
+
+/* Remove the blank strip above the footer wave so the curve meets the content naturally. */
+@media (max-width: 760px) {
+  body:has(main.myschool-page) #root .site-footer.footer {
+    margin-top: 0 !important;
+    padding-top: 34px !important;
+  }
+
+  body:has(main.myschool-page) #root .site-footer.footer .footer-grid {
+    gap: 20px !important;
+    padding-bottom: 18px !important;
+  }
+
+  body:has(main.myschool-page) #root .site-footer.footer .footer-col {
+    margin-bottom: 0 !important;
+  }
+
+  body:has(main.myschool-page) #root .site-footer.footer .footer-heading {
+    margin-top: 18px !important;
+    margin-bottom: 10px !important;
+  }
+
+  body:has(main.myschool-page) #root .site-footer.footer .footer-disclaimer {
+    margin-top: 16px !important;
+    margin-bottom: 12px !important;
+  }
+
+  body:has(main.myschool-page) #root .site-footer.footer .footer-bottom {
+    padding-top: 12px !important;
+  }
+}
+
+/* Center donation account details while keeping the bank badge at the left. */
+body:has(main.myschool-page) #root main.myschool-page .donation-transfer-card {
+  text-align: center !important;
+}
+
+body:has(main.myschool-page) #root main.myschool-page .donation-transfer-card .donation-bank-name {
+  display: table !important;
+  margin: 0 0 12px !important;
+  text-align: left !important;
+}
+
+body:has(main.myschool-page) #root main.myschool-page .donation-transfer-card h3,
+body:has(main.myschool-page) #root main.myschool-page .donation-transfer-card .donation-account-number,
+body:has(main.myschool-page) #root main.myschool-page .donation-transfer-card .donation-account-owner,
+body:has(main.myschool-page) #root main.myschool-page .donation-transfer-card .donation-account-note {
+  text-align: center !important;
+}
+
+body:has(main.myschool-page) #root main.myschool-page .donation-transfer-card .donation-account-number {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 360px) {
+  #root > header.sprout-header.mobile-nav-active .btn-getstarted {
+    margin-right: 54px !important;
+    padding-inline: 10px !important;
+    font-size: 13px !important;
+  }
+}
+
+/* Final mobile navigation override, after legacy menu styles. */
+@media (max-width: 1199px) {
+  #root > header.sprout-header.mobile-nav-active .navmenu > ul {
+    display: none !important;
+  }
+
+  body > .mobile-menu-portal {
+    position: fixed !important;
+    inset: 66px 0 0 !important;
+    z-index: 10000 !important;
+    display: flex !important;
+    justify-content: flex-end !important;
+    align-items: flex-start !important;
+    overflow-y: auto !important;
+    padding: 4px 12px max(12px, env(safe-area-inset-bottom)) !important;
+    background: rgba(13, 31, 52, .58) !important;
+    overscroll-behavior: contain;
+  }
+
+  body > .mobile-menu-portal > ul {
+    display: flex !important;
+    width: min(180px, calc(100vw - 24px)) !important;
+    max-height: calc(100vh - 82px) !important;
+    max-height: calc(100dvh - 82px) !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 1px !important;
+    margin: 0 !important;
+    padding: 6px !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    border: 1px solid #dce7e3 !important;
+    border-radius: 14px !important;
+    background: #fff !important;
+    box-shadow: 0 12px 32px rgba(11, 31, 53, .24) !important;
+    list-style: none !important;
+    overscroll-behavior: contain;
+  }
+
+  body > .mobile-menu-portal > ul > li > a {
+    display: flex !important;
+    min-height: 40px !important;
+    align-items: center !important;
+    padding: 7px 10px !important;
+    border-radius: 8px !important;
+    color: #17366b !important;
+    font-size: 14px !important;
+    line-height: 1.25 !important;
+    text-decoration: none !important;
+  }
+
+  body > .mobile-menu-portal > ul > li > a:hover,
+  body > .mobile-menu-portal > ul > li > a.active {
+    background: #e8f3ec !important;
+    color: #087b5c !important;
+  }
+}
+
+/* Remove the blank strip above the footer wave so the curve meets the content naturally. */
+@media (max-width: 760px) {
+  body:has(main.myschool-page) #root .site-footer.footer {
+    margin-top: 40px !important;
+  }
+}
+
+/* Mobile menu overlay: keep the panel above the hero and inside the viewport. */
+@media (max-width: 1199px) {
+  #root > header.sprout-header {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 3000 !important;
+    overflow: visible !important;
+    isolation: isolate;
+  }
+
+  #root > header.sprout-header.mobile-nav-active {
+    position: sticky !important;
+    inset: auto !important;
+    width: 100% !important;
+  }
+
+  #root > header.sprout-header.mobile-nav-active .navmenu {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 3001 !important;
+    display: block !important;
+    overflow: auto !important;
+    padding: 76px 12px 12px !important;
+    background: rgba(13, 31, 52, .58) !important;
+  }
+
+  #root > header.sprout-header.mobile-nav-active .navmenu > ul {
+    position: relative !important;
+    inset: auto !important;
+    display: flex !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: calc(100dvh - 88px) !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 2px !important;
+    margin: 0 !important;
+    padding: 8px !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    border: 1px solid #dce7e3 !important;
+    border-radius: 16px !important;
+    background: #fff !important;
+    box-shadow: 0 18px 42px rgba(11, 31, 53, .24) !important;
+    overscroll-behavior: contain;
+  }
+
+  #root > header.sprout-header.mobile-nav-active .navmenu > ul > li > a {
+    display: flex !important;
+    min-height: 44px !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    padding: 9px 12px !important;
+    border-radius: 10px !important;
+    color: #17366b !important;
+    white-space: normal !important;
+  }
+
+  #root > header.sprout-header.mobile-nav-active .nav-active-indicator {
+    display: none !important;
+  }
+
+  #root > header.sprout-header.mobile-nav-active .mobile-nav-toggle {
+    position: absolute !important;
+    top: 50% !important;
+    right: 12px !important;
+    z-index: 3004 !important;
+    flex: 0 0 42px !important;
+    width: 42px !important;
+    height: 42px !important;
+    margin: 0 !important;
+    transform: translateY(-50%) !important;
+  }
+
+  #root > header.sprout-header.mobile-nav-active .btn-getstarted {
+    flex: 0 0 auto !important;
+    margin-right: 58px !important;
+  }
+}
+
+@media (max-width: 360px) {
+  #root > header.sprout-header.mobile-nav-active .btn-getstarted {
+    margin-right: 54px !important;
+    padding-inline: 10px !important;
+    font-size: 13px !important;
+  }
+
+  #root > header.sprout-header.mobile-nav-active > .header-container {
+    gap: 8px !important;
+    padding-inline: 8px !important;
+  }
+
+  #root > header.sprout-header.mobile-nav-active .logo {
+    min-width: 0 !important;
+    margin-right: auto !important;
+  }
+}
+
+/* Final mobile navigation override, after legacy menu styles. */
+@media (max-width: 1199px) {
+  #root > header.sprout-header.mobile-nav-active .navmenu > ul {
+    display: none !important;
+  }
+
+  body > .mobile-menu-portal {
+    position: fixed !important;
+    inset: 66px 0 0 !important;
+    z-index: 10000 !important;
+    display: flex !important;
+    justify-content: flex-end !important;
+    align-items: flex-start !important;
+    overflow-y: auto !important;
+    padding: 4px 12px max(12px, env(safe-area-inset-bottom)) !important;
+    background: rgba(13, 31, 52, .58) !important;
+    overscroll-behavior: contain;
+  }
+
+  body > .mobile-menu-portal > ul {
+    display: flex !important;
+    width: min(180px, calc(100vw - 24px)) !important;
+    max-height: calc(100vh - 82px) !important;
+    max-height: calc(100dvh - 82px) !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 1px !important;
+    margin: 0 !important;
+    padding: 6px !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    border: 1px solid #dce7e3 !important;
+    border-radius: 14px !important;
+    background: #fff !important;
+    box-shadow: 0 12px 32px rgba(11, 31, 53, .24) !important;
+    list-style: none !important;
+    overscroll-behavior: contain;
+  }
+
+  body > .mobile-menu-portal > ul > li > a {
+    display: flex !important;
+    min-height: 40px !important;
+    align-items: center !important;
+    padding: 7px 10px !important;
+    border-radius: 8px !important;
+    color: #17366b !important;
+    font-size: 14px !important;
+    line-height: 1.25 !important;
+    text-decoration: none !important;
+  }
+
+  body > .mobile-menu-portal > ul > li > a:hover,
+  body > .mobile-menu-portal > ul > li > a.active {
+    background: #e8f3ec !important;
+    color: #087b5c !important;
+  }
+}
+
+/* Remove the blank strip above the footer wave so the curve meets the content naturally. */
+@media (max-width: 760px) {
+  body:has(main.myschool-page) #root .site-footer.footer {
+    margin-top: 40px !important;
+  }
+}
+
+@media (max-width: 760px) {
+  body:has(main.myschool-page) #root .site-footer.footer {
+    margin-top: -48px !important;
+  }
+}
+
+/* Compact mobile footer spacing. */
+@media (max-width: 760px) {
+  body:has(main.myschool-page) #root .site-footer.footer {
+    margin-top: 0 !important;
+    padding-top: 34px !important;
+  }
+  body:has(main.myschool-page) #root .site-footer.footer .footer-grid {
+    gap: 20px !important;
+    padding-bottom: 18px !important;
+  }
+  body:has(main.myschool-page) #root .site-footer.footer .footer-col {
+    margin-bottom: 0 !important;
+  }
+  body:has(main.myschool-page) #root .site-footer.footer .footer-heading {
+    margin-top: 18px !important;
+    margin-bottom: 10px !important;
+  }
+  body:has(main.myschool-page) #root .site-footer.footer .footer-disclaimer {
+    margin: 16px 0 12px !important;
+  }
+  body:has(main.myschool-page) #root .site-footer.footer .footer-bottom {
+    padding-top: 12px !important;
+  }
+}
+
+@media (max-width: 600px) {
+  body:has(main.myschool-page) #root .site-footer.footer .footer-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
+@media (max-width: 600px) {
+  body:has(main.myschool-page) #root .site-footer.footer .footer-address {
+    display: grid !important;
+    gap: 7px !important;
+  }
+  body:has(main.myschool-page) #root .site-footer.footer .footer-contact-line {
+    grid-template-columns: 28px minmax(0, 1fr) !important;
+    align-items: center !important;
+    column-gap: 9px !important;
+    margin: 0 !important;
+    line-height: 1.4 !important;
+  }
+  body:has(main.myschool-page) #root .site-footer.footer .footer-contact-line > i {
+    width: 28px !important;
+    height: 28px !important;
+    font-size: 12px !important;
+  }
+  body:has(main.myschool-page) #root .site-footer.footer .footer-contact-line > :not(i) {
+    padding-top: 0 !important;
+    overflow-wrap: anywhere !important;
+    font-size: 13px !important;
+    line-height: 1.4 !important;
+  }
+}
+
+@media (max-width: 760px) {
+  body:has(main.myschool-page) #root .site-footer.footer .footer-grid {
+    row-gap: 12px !important;
+  }
+  body:has(main.myschool-page) #root .site-footer.footer .footer-related-heading {
+    margin-top: 10px !important;
+    margin-bottom: 7px !important;
+    padding-top: 8px !important;
+  }
+  body:has(main.myschool-page) #root .site-footer.footer .footer-col:nth-child(2) > .footer-links:not(.footer-main-links) {
+    margin-bottom: 0 !important;
+  }
+  body:has(main.myschool-page) #root .site-footer.footer .footer-col:nth-child(3) > .footer-heading {
+    margin-top: 0 !important;
+  }
+}
+
+/* A clearer, more inviting document library. */
+body:has(main.myschool-page) #root main.myschool-page > .downloads-page {
+  padding: 42px 0 64px !important;
+}
+body:has(main.myschool-page) #root main.myschool-page > .downloads-page > .container {
+  width: min(calc(100% - 40px), 1080px) !important;
+}
+body:has(main.myschool-page) #root main.myschool-page > .downloads-page .section-title {
+  position: relative;
+  margin: 0 0 28px;
+  padding: 34px 28px 32px !important;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 24px;
+  background: radial-gradient(circle at 88% 15%, rgba(255,221,87,.2), transparent 20%), linear-gradient(118deg, #142f61, #104f5d 58%, #0d654e);
+  box-shadow: 0 16px 36px rgba(20,47,97,.16);
+}
+body:has(main.myschool-page) #root main.myschool-page > .downloads-page .section-title::after {
+  position: absolute;
+  top: -100px;
+  right: 5%;
+  width: 270px;
+  height: 270px;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 50%;
+  box-shadow: 0 0 0 28px rgba(255,255,255,.04), 0 0 0 58px rgba(255,255,255,.025);
+  content: "";
+  pointer-events: none;
+}
+body:has(main.myschool-page) #root main.myschool-page > .downloads-page .section-title h1,
+body:has(main.myschool-page) #root main.myschool-page > .downloads-page .section-title > p {
+  position: relative;
+  z-index: 1;
+  color: #fff !important;
+}
+body:has(main.myschool-page) #root main.myschool-page > .downloads-page .section-title h1 {
+  margin: 0 0 10px !important;
+  font-size: clamp(2rem, 4vw, 2.8rem) !important;
+  letter-spacing: -.035em;
+}
+body:has(main.myschool-page) #root main.myschool-page > .downloads-page .section-title > p {
+  max-width: 620px;
+  margin: 0 auto !important;
+  color: rgba(255,255,255,.82) !important;
+  font-size: 15px !important;
+}
+body:has(main.myschool-page) #root main.myschool-page > .downloads-page .agenda-documents {
+  margin: 0 auto;
+  padding: 22px;
+  border: 1px solid #e0e9e3;
+  border-radius: 22px;
+  background: rgba(255,255,255,.92);
+  box-shadow: 0 14px 34px rgba(20,47,97,.075);
+}
+body:has(main.myschool-page) #root main.myschool-page > .downloads-page .agenda-document-list {
+  gap: 12px;
+}
+body:has(main.myschool-page) #root main.myschool-page > .downloads-page .agenda-document-item {
+  gap: 14px;
+  padding: 14px 16px;
+  border: 1px solid #e4ebe6;
+  border-radius: 15px;
+  background: linear-gradient(110deg, #fbfdfb, #fff);
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+body:has(main.myschool-page) #root main.myschool-page > .downloads-page .agenda-document-item:hover {
+  transform: translateY(-2px);
+  border-color: #bcd9c5;
+  box-shadow: 0 9px 20px rgba(20,71,42,.08);
+}
+body:has(main.myschool-page) #root main.myschool-page > .downloads-page .agenda-document-item > i {
+  display: grid;
+  width: 44px;
+  height: 48px;
+  flex: 0 0 44px;
+  place-items: center;
+  border: 1px solid #f1d2d0;
+  border-radius: 12px;
+  background: #fff2f0;
+  color: #c9473d;
+  font-size: 21px;
+}
+body:has(main.myschool-page) #root main.myschool-page > .downloads-page .agenda-document-item > span {
+  color: #17366b;
+  font-weight: 700;
+  line-height: 1.45;
+}
+body:has(main.myschool-page) #root main.myschool-page > .downloads-page .agenda-document-item a {
+  min-height: 40px;
+  padding: 10px 15px;
+  border-radius: 999px;
+  background: #147348;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 750;
+  text-decoration: none;
+  transition: transform .18s ease, background .18s ease;
+}
+body:has(main.myschool-page) #root main.myschool-page > .downloads-page .agenda-document-item a:hover {
+  transform: translateY(-1px);
+  background: #105b39;
+}
+body:has(main.myschool-page) #root main.myschool-page > .downloads-page .agenda-documents-empty {
+  padding: 26px 18px;
+  border: 1px dashed #cbded0;
+  border-radius: 15px;
+  background: #f6faf6;
+  text-align: center;
+}
+@media (max-width: 600px) {
+  body:has(main.myschool-page) #root main.myschool-page > .downloads-page {
+    padding: 24px 0 42px !important;
+  }
+  body:has(main.myschool-page) #root main.myschool-page > .downloads-page > .container {
+    width: calc(100% - 28px) !important;
+  }
+  body:has(main.myschool-page) #root main.myschool-page > .downloads-page .section-title {
+    margin-bottom: 18px;
+    padding: 26px 18px !important;
+    border-radius: 19px;
+  }
+  body:has(main.myschool-page) #root main.myschool-page > .downloads-page .agenda-documents {
+    padding: 13px;
+    border-radius: 17px;
+  }
+  body:has(main.myschool-page) #root main.myschool-page > .downloads-page .agenda-document-item {
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr);
+    gap: 8px 11px;
+    padding: 12px;
+  }
+  body:has(main.myschool-page) #root main.myschool-page > .downloads-page .agenda-document-item > i {
+    width: 42px;
+    height: 44px;
+    grid-row: 1;
+  }
+  body:has(main.myschool-page) #root main.myschool-page > .downloads-page .agenda-document-item > span {
+    align-self: center;
+    grid-column: 2;
+    grid-row: 1;
+    font-size: 14px;
+  }
+  body:has(main.myschool-page) #root main.myschool-page > .downloads-page .agenda-document-item a {
+    grid-column: 1 / -1;
+    justify-content: center;
+    margin: 2px 0 0;
+  }
+}
+
+/* Shared page banners for Contact, Donation, Agenda, and News. */
+body:has(main.myschool-page) #root main.myschool-page :is(
+  .contact-page-heading,
+  .needs-page > .needs-hero,
+  .agp-page-heading,
+  .berita-page-heading
+) {
+  position: relative !important;
+  display: flex !important;
+  min-height: 166px;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0 !important;
+  margin: 0 0 28px !important;
+  padding: 32px 24px !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(255,255,255,.15) !important;
+  border-radius: 24px !important;
+  background: radial-gradient(circle at 87% 18%, rgba(255,221,87,.2), transparent 22%), linear-gradient(118deg, #142f61 0%, #104f5d 58%, #0d654e 100%) !important;
+  box-shadow: 0 16px 36px rgba(20,47,97,.14) !important;
+  text-align: center !important;
+}
+body:has(main.myschool-page) #root main.myschool-page :is(
+  .contact-page-heading::after,
+  .needs-page > .needs-hero::after,
+  .agp-page-heading::after,
+  .berita-page-heading::after
+) {
+  position: absolute !important;
+  top: -112px !important;
+  right: 5% !important;
+  width: 290px !important;
+  height: 290px !important;
+  border: 1px solid rgba(255,255,255,.2) !important;
+  border-radius: 50% !important;
+  box-shadow: 0 0 0 30px rgba(255,255,255,.045), 0 0 0 62px rgba(255,255,255,.025) !important;
+  content: "" !important;
+  pointer-events: none !important;
+}
+body:has(main.myschool-page) #root main.myschool-page :is(
+  .contact-page-heading > *,
+  .needs-page > .needs-hero > *,
+  .agp-page-heading > *,
+  .berita-page-heading > *
+) {
+  position: relative;
+  z-index: 1;
+}
+body:has(main.myschool-page) #root main.myschool-page :is(
+  .contact-page-heading h1,
+  .needs-page > .needs-hero h1,
+  .agp-page-heading h1,
+  .berita-page-heading h1
+) {
+  margin: 0 0 10px !important;
+  color: #fff !important;
+  font-size: clamp(2rem, 4vw, 2.8rem) !important;
+  font-weight: 800 !important;
+  letter-spacing: -.035em !important;
+  line-height: 1.15 !important;
+}
+body:has(main.myschool-page) #root main.myschool-page :is(
+  .contact-page-heading p,
+  .needs-page > .needs-hero > p,
+  .agp-page-heading p,
+  .berita-page-heading p
+) {
+  max-width: 640px !important;
+  margin: 0 auto !important;
+  color: rgba(255,255,255,.84) !important;
+  font-size: 15px !important;
+  font-weight: 400 !important;
+  line-height: 1.6 !important;
+  text-align: center !important;
+}
+body:has(main.myschool-page) #root main.myschool-page :is(
+  .contact-page-heading > span,
+  .needs-page > .needs-hero > .needs-eyebrow,
+  .agp-page-kicker,
+  .berita-page-heading > span
+) {
+  margin-bottom: 8px !important;
+  color: #ffdd57 !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  letter-spacing: .14em !important;
+  line-height: 1.4 !important;
+  text-transform: uppercase !important;
+}
+body:has(main.myschool-page) #root main.myschool-page .agp-page-kicker i {
+  display: none !important;
+}
+body:has(main.myschool-page) #root main.myschool-page .needs-page > .needs-hero .needs-whatsapp-primary {
+  margin-top: 18px !important;
+  border: 1px solid #ffdd57 !important;
+  border-radius: 999px !important;
+  background: #ffdd57 !important;
+  color: #17366b !important;
+}
+body:has(main.myschool-page) #root main.myschool-page .berita-page-heading {
+  margin-bottom: 22px !important;
+}
+@media (max-width: 600px) {
+  body:has(main.myschool-page) #root main.myschool-page :is(
+    .contact-page-heading,
+    .needs-page > .needs-hero,
+    .agp-page-heading,
+    .berita-page-heading
+  ) {
+    min-height: 150px;
+    margin-bottom: 20px !important;
+    padding: 26px 18px !important;
+    border-radius: 20px !important;
+  }
+  body:has(main.myschool-page) #root main.myschool-page :is(
+    .contact-page-heading h1,
+    .needs-page > .needs-hero h1,
+    .agp-page-heading h1,
+    .berita-page-heading h1
+  ) {
+    font-size: clamp(1.85rem, 8vw, 2.35rem) !important;
+  }
+  body:has(main.myschool-page) #root main.myschool-page :is(
+    .contact-page-heading p,
+    .needs-page > .needs-hero > p,
+    .agp-page-heading p,
+    .berita-page-heading p
+  ) {
+    font-size: 14px !important;
+  }
+}
+
+/* Agenda calendar and events aligned with the navy-to-teal page banner. */
+body:has(main.myschool-page) #root main.myschool-page .agp .agp-calendar {
+  border-color: #dce6e9 !important;
+  border-radius: 22px !important;
+  background: linear-gradient(145deg, #fff 0%, #fbfcfd 100%) !important;
+  box-shadow: 0 16px 38px rgba(20,47,97,.09) !important;
+}
+body:has(main.myschool-page) #root main.myschool-page .agp .agp-calendar-topline h3 {
+  color: #17366b !important;
+  font-size: 24px !important;
+  font-weight: 800 !important;
+}
+body:has(main.myschool-page) #root main.myschool-page .agp .agp-calendar-controls button {
+  border-color: #d7e2e6 !important;
+  border-radius: 12px !important;
+  background: #f6f9fa !important;
+  color: #17366b !important;
+}
+body:has(main.myschool-page) #root main.myschool-page .agp .agp-calendar-controls .agp-calendar-today {
+  border-color: #176b61 !important;
+  background: #176b61 !important;
+  color: #fff !important;
+}
+body:has(main.myschool-page) #root main.myschool-page .agp .agp-calendar-controls button:hover:not(:disabled) {
+  border-color: #176b61 !important;
+  background: #e9f3f2 !important;
+}
+body:has(main.myschool-page) #root main.myschool-page .agp .agp-calendar-controls .agp-calendar-today:hover:not(:disabled) {
+  background: #10594f !important;
+  color: #fff !important;
+}
+body:has(main.myschool-page) #root main.myschool-page .agp .agp-calendar-weekday {
+  color: #617483 !important;
+  font-size: 11px !important;
+  letter-spacing: .08em !important;
+}
+body:has(main.myschool-page) #root main.myschool-page .agp .calendar-day {
+  border-radius: 13px !important;
+  background: #f3f6f8 !important;
+  color: #28415b !important;
+}
+body:has(main.myschool-page) #root main.myschool-page .agp .calendar-day.has-events {
+  border-color: #b9dcd4 !important;
+  background: #e1f1ed !important;
+  color: #125e54 !important;
+}
+body:has(main.myschool-page) #root main.myschool-page .agp .calendar-day.is-today {
+  border-color: #d7a82b !important;
+  box-shadow: inset 0 0 0 1px #d7a82b !important;
+}
+body:has(main.myschool-page) #root main.myschool-page .agp .calendar-day.selected,
+body:has(main.myschool-page) #root main.myschool-page .agp .calendar-day.selected:hover {
+  border-color: #17366b !important;
+  background: #17366b !important;
+  color: #ffdd57 !important;
+}
+body:has(main.myschool-page) #root main.myschool-page .agp .agp-calendar-legend i {
+  background: #27a189 !important;
+}
+body:has(main.myschool-page) #root main.myschool-page .agp .agp-calendar-detail {
+  border: 1px solid rgba(255,255,255,.15) !important;
+  border-radius: 18px !important;
+  background: radial-gradient(circle at 95% 0%, rgba(255,221,87,.16), transparent 32%), linear-gradient(145deg, #17366b, #105b62 72%, #146c5a) !important;
+  color: rgba(255,255,255,.86) !important;
+  box-shadow: 0 12px 24px rgba(20,47,97,.13) !important;
+}
+body:has(main.myschool-page) #root main.myschool-page .agp .agp-calendar-detail-label {
+  color: #ffdd57 !important;
+  font-size: 11px !important;
+  letter-spacing: .12em !important;
+}
+body:has(main.myschool-page) #root main.myschool-page .agp .agp-calendar-detail h4 {
+  color: #fff !important;
+}
+body:has(main.myschool-page) #root main.myschool-page .agp .agp-calendar-detail :is(.agp-calendar-next-date, .agp-calendar-next-place, .agp-calendar-no-event) {
+  color: rgba(255,255,255,.83) !important;
+}
+body:has(main.myschool-page) #root main.myschool-page .agp .agp-calendar-event-list li {
+  border-color: rgba(255,255,255,.2) !important;
+}
+body:has(main.myschool-page) #root main.myschool-page .agp .agp-calendar-event-list .agp-jam {
+  color: #ffdd57 !important;
+}
+body:has(main.myschool-page) #root main.myschool-page .agp .agp-calendar-event-list p {
+  color: rgba(255,255,255,.72) !important;
+}
+body:has(main.myschool-page) #root main.myschool-page .agp .agp-calendar-show-date {
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: #ffdd57 !important;
+  color: #17366b !important;
+}
+body:has(main.myschool-page) #root main.myschool-page .agp .agp-list-heading {
+  padding-bottom: 14px;
+  border-bottom: 1px solid #dce6e9;
+}
+body:has(main.myschool-page) #root main.myschool-page .agp .agp-list-heading h3,
+body:has(main.myschool-page) #root main.myschool-page .agp .agp-past h2 {
+  color: #17366b !important;
+}
+body:has(main.myschool-page) #root main.myschool-page .agp .agp-count {
+  border: 1px solid #c9e3df !important;
+  background: #eaf5f3 !important;
+  color: #145f56 !important;
+}
+body:has(main.myschool-page) #root main.myschool-page .agp .agp-card {
+  border-color: #dce6e9 !important;
+  border-radius: 18px !important;
+  background: linear-gradient(145deg, #fff, #f9fbfc) !important;
+  box-shadow: 0 8px 22px rgba(20,47,97,.06) !important;
+}
+body:has(main.myschool-page) #root main.myschool-page .agp .agp-date {
+  border-radius: 15px !important;
+  background: linear-gradient(145deg, #17366b, #105f63) !important;
+}
+body:has(main.myschool-page) #root main.myschool-page .agp .agp-date strong {
+  color: #ffdd57 !important;
+}
+body:has(main.myschool-page) #root main.myschool-page .agp .agp-body h3 {
+  color: #17366b !important;
+}
+body:has(main.myschool-page) #root main.myschool-page .agp .agp-body p .bi {
+  color: #168472 !important;
+}
+@media (max-width: 600px) {
+  body:has(main.myschool-page) #root main.myschool-page .agp .agp-calendar {
+    padding: 16px !important;
+  }
+  body:has(main.myschool-page) #root main.myschool-page .agp .agp-calendar-detail {
+    padding: 18px !important;
+  }
+}
+
+/* Polish the Berita listing beneath its shared gradient banner. */
+body:has(main.myschool-page) #root main.myschool-page > .berita-page {
+  padding: 42px 0 64px !important;
+}
+body:has(main.myschool-page) #root main.myschool-page > .berita-page > .container {
+  width: min(calc(100% - 40px), 1080px) !important;
+  max-width: 1080px !important;
+}
+body:has(main.myschool-page) #root main.myschool-page > .berita-page .search {
+  display: flex !important;
+  width: min(100%, 620px) !important;
+  align-items: center !important;
+  gap: 8px !important;
+  margin: 0 auto 30px !important;
+  padding: 7px !important;
+  border: 1px solid #dbe5e8 !important;
+  border-radius: 16px !important;
+  background: #fff !important;
+  box-shadow: 0 9px 24px rgba(20,47,97,.075) !important;
+}
+body:has(main.myschool-page) #root main.myschool-page > .berita-page .search input {
+  min-width: 0 !important;
+  min-height: 44px !important;
+  flex: 1 1 auto !important;
+  padding: 10px 14px !important;
+  border: 0 !important;
+  border-radius: 11px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #17366b !important;
+  font-size: 15px !important;
+}
+body:has(main.myschool-page) #root main.myschool-page > .berita-page .search input:focus {
+  outline: 2px solid #a7d7cd !important;
+  outline-offset: 1px !important;
+}
+body:has(main.myschool-page) #root main.myschool-page > .berita-page .search button {
+  min-height: 44px !important;
+  padding: 0 20px !important;
+  border: 0 !important;
+  border-radius: 11px !important;
+  background: #176b61 !important;
+  color: #fff !important;
+  font-size: 14px !important;
+  font-weight: 750 !important;
+  box-shadow: none !important;
+}
+body:has(main.myschool-page) #root main.myschool-page > .berita-page .search button:hover {
+  background: #10594f !important;
+}
+body:has(main.myschool-page) #root main.myschool-page > .berita-page .row {
+  row-gap: 22px !important;
+}
+body:has(main.myschool-page) #root main.myschool-page > .berita-page .post-box {
+  display: flex !important;
+  height: 100% !important;
+  overflow: hidden !important;
+  border: 1px solid #dce6e9 !important;
+  border-radius: 20px !important;
+  background: #fff !important;
+  box-shadow: 0 10px 26px rgba(20,47,97,.065) !important;
+  color: inherit !important;
+  text-decoration: none !important;
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease !important;
+}
+body:has(main.myschool-page) #root main.myschool-page > .berita-page .post-box:hover {
+  transform: translateY(-4px) !important;
+  border-color: #b9d8d2 !important;
+  box-shadow: 0 16px 34px rgba(20,47,97,.12) !important;
+}
+body:has(main.myschool-page) #root main.myschool-page > .berita-page .post-img {
+  height: 220px !important;
+  flex: 0 0 220px !important;
+  overflow: hidden !important;
+  background: linear-gradient(135deg, #dfe9ed, #eaf4ef) !important;
+}
+body:has(main.myschool-page) #root main.myschool-page > .berita-page .post-img img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  transition: transform .4s ease !important;
+}
+body:has(main.myschool-page) #root main.myschool-page > .berita-page .post-box:hover .post-img img {
+  transform: scale(1.045) !important;
+}
+body:has(main.myschool-page) #root main.myschool-page > .berita-page .post-box > .meta,
+body:has(main.myschool-page) #root main.myschool-page > .berita-page .post-box > .post-title,
+body:has(main.myschool-page) #root main.myschool-page > .berita-page .post-box > p {
+  margin-right: 20px !important;
+  margin-left: 20px !important;
+}
+body:has(main.myschool-page) #root main.myschool-page > .berita-page .post-box > .meta {
+  margin-top: 18px !important;
+  margin-bottom: 8px !important;
+}
+body:has(main.myschool-page) #root main.myschool-page > .berita-page .post-date {
+  display: inline-flex !important;
+  padding: 5px 10px !important;
+  border: 1px solid #cde4df !important;
+  border-radius: 999px !important;
+  background: #edf7f5 !important;
+  color: #176b61 !important;
+  font-size: 11px !important;
+  font-weight: 750 !important;
+}
+body:has(main.myschool-page) #root main.myschool-page > .berita-page .post-title {
+  margin-top: 4px !important;
+  margin-bottom: 0 !important;
+  color: #17366b !important;
+  font-size: 18px !important;
+  font-weight: 800 !important;
+  line-height: 1.4 !important;
+  letter-spacing: -.015em;
+}
+body:has(main.myschool-page) #root main.myschool-page > .berita-page .post-box > p {
+  display: -webkit-box !important;
+  margin-top: 10px !important;
+  margin-bottom: 20px !important;
+  overflow: hidden !important;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  color: #687786 !important;
+  font-size: 14px !important;
+  line-height: 1.6 !important;
+}
+body:has(main.myschool-page) #root main.myschool-page > .berita-page .pager {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 12px !important;
+  margin-top: 30px !important;
+}
+body:has(main.myschool-page) #root main.myschool-page > .berita-page .pager button {
+  min-height: 42px !important;
+  padding: 0 15px !important;
+  border: 1px solid #d8e3e6 !important;
+  border-radius: 12px !important;
+  background: #fff !important;
+  color: #17366b !important;
+  font-weight: 700 !important;
+  box-shadow: none !important;
+}
+body:has(main.myschool-page) #root main.myschool-page > .berita-page .pager button:not(:disabled):hover {
+  border-color: #176b61 !important;
+  background: #edf7f5 !important;
+}
+body:has(main.myschool-page) #root main.myschool-page > .berita-page .pager span {
+  color: #637381;
+  font-size: 13px;
+  font-weight: 700;
+}
+body:has(main.myschool-page) #root main.myschool-page > .berita-page .state {
+  padding: 26px 18px;
+  border: 1px dashed #cbded8;
+  border-radius: 16px;
+  background: #f7fbfa;
+  color: #536a63;
+  text-align: center;
+}
+@media (max-width: 600px) {
+  body:has(main.myschool-page) #root main.myschool-page > .berita-page {
+    padding: 24px 0 42px !important;
+  }
+  body:has(main.myschool-page) #root main.myschool-page > .berita-page > .container {
+    width: calc(100% - 28px) !important;
+  }
+  body:has(main.myschool-page) #root main.myschool-page > .berita-page .search {
+    margin-bottom: 22px !important;
+  }
+  body:has(main.myschool-page) #root main.myschool-page > .berita-page .post-img {
+    height: 205px !important;
+    flex-basis: 205px !important;
+  }
+  body:has(main.myschool-page) #root main.myschool-page > .berita-page .post-box > :is(.meta, .post-title, p) {
+    margin-right: 15px !important;
+    margin-left: 15px !important;
+  }
+  body:has(main.myschool-page) #root main.myschool-page > .berita-page .pager {
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+  }
+  body:has(main.myschool-page) #root main.myschool-page > .berita-page .pager button {
+    min-height: 40px !important;
+    padding-inline: 12px !important;
+    font-size: 12px !important;
+  }
+}
+
+/* Match the Berita banner to the larger Agenda reference. */
+body:has(main.myschool-page) #root main.myschool-page .berita-page-heading {
+  min-height: 238px !important;
+  margin-bottom: 28px !important;
+  padding: 38px 28px !important;
+  border-radius: 27px !important;
+}
+body:has(main.myschool-page) #root main.myschool-page .berita-page-heading::after {
+  top: -96px !important;
+  right: 4% !important;
+  width: 290px !important;
+  height: 290px !important;
+  border-color: rgba(255,255,255,.2) !important;
+  box-shadow: 0 0 0 32px rgba(255,255,255,.045), 0 0 0 68px rgba(255,255,255,.025) !important;
+}
+body:has(main.myschool-page) #root main.myschool-page .berita-page-heading::before {
+  position: absolute;
+  right: 12%;
+  bottom: -74px;
+  z-index: 0;
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  background: rgba(255,221,87,.14);
+  content: "";
+  filter: blur(1px);
+  pointer-events: none;
+}
+body:has(main.myschool-page) #root main.myschool-page .berita-page-heading > span {
+  margin-bottom: 12px !important;
+  color: #ffdd57 !important;
+  font-size: 12px !important;
+  font-weight: 850 !important;
+  letter-spacing: .15em !important;
+}
+body:has(main.myschool-page) #root main.myschool-page .berita-page-heading h1 {
+  margin-bottom: 12px !important;
+  font-size: clamp(2.8rem, 5vw, 3.4rem) !important;
+  letter-spacing: -.045em !important;
+}
+body:has(main.myschool-page) #root main.myschool-page .berita-page-heading p {
+  max-width: 680px !important;
+  font-size: 16px !important;
+  line-height: 1.7 !important;
+}
+@media (max-width: 600px) {
+  body:has(main.myschool-page) #root main.myschool-page .berita-page-heading {
+    min-height: 195px !important;
+    padding: 30px 18px !important;
+    border-radius: 21px !important;
+  }
+  body:has(main.myschool-page) #root main.myschool-page .berita-page-heading::after {
+    top: -112px !important;
+    right: -125px !important;
+  }
+  body:has(main.myschool-page) #root main.myschool-page .berita-page-heading::before {
+    right: -8px;
+    bottom: -82px;
+    width: 140px;
+    height: 140px;
+  }
+  body:has(main.myschool-page) #root main.myschool-page .berita-page-heading h1 {
+    font-size: clamp(2.25rem, 10vw, 2.8rem) !important;
+  }
+  body:has(main.myschool-page) #root main.myschool-page .berita-page-heading p {
+    font-size: 14px !important;
+  }
+}
+
+/* Keep the Berita banner the same width and height as the Agenda banner. */
+body:has(main.myschool-page) #root main.myschool-page > .berita-page > .container {
+  width: min(calc(100% - 48px), 1120px) !important;
+  max-width: 1120px !important;
+}
+body:has(main.myschool-page) #root main.myschool-page .berita-page-heading {
+  width: 100% !important;
+  min-height: 238px !important;
+}
+@media (max-width: 600px) {
+  body:has(main.myschool-page) #root main.myschool-page > .berita-page > .container {
+    width: calc(100% - 32px) !important;
+  }
+  body:has(main.myschool-page) #root main.myschool-page .berita-page-heading {
+    min-height: 195px !important;
+  }
+}
+
+/* Let the Berita banner span the same near-full width as the Agenda banner. */
+body:has(main.myschool-page) #root main.myschool-page .berita-page-heading {
+  position: relative !important;
+  left: 50% !important;
+  width: calc(100vw - 48px) !important;
+  max-width: none !important;
+  transform: translateX(-50%) !important;
+}
+@media (max-width: 600px) {
+  body:has(main.myschool-page) #root main.myschool-page .berita-page-heading {
+    width: calc(100vw - 32px) !important;
+  }
+}
+
+/* Exact Agenda-sized banner bounds for Berita. */
+body:has(main.myschool-page) #root main.myschool-page > .berita-page > .container {
+  width: min(calc(100% - 48px), 1120px) !important;
+  max-width: 1120px !important;
+}
+body:has(main.myschool-page) #root main.myschool-page .berita-page-heading {
+  left: auto !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  transform: none !important;
+}
+@media (max-width: 600px) {
+  body:has(main.myschool-page) #root main.myschool-page > .berita-page > .container {
+    width: calc(100% - 32px) !important;
+  }
+}
+
+/* Compact the Berita banner while leaving the article cards full size. */
+body:has(main.myschool-page) #root main.myschool-page .berita-page-heading {
+  width: min(100%, 980px) !important;
+  min-height: 190px !important;
+  margin: 0 auto 26px !important;
+  padding: 30px 24px !important;
+  border-radius: 28px !important;
+}
+body:has(main.myschool-page) #root main.myschool-page .berita-page-heading h1 {
+  margin-bottom: 8px !important;
+  font-size: clamp(2.2rem, 4vw, 2.8rem) !important;
+}
+body:has(main.myschool-page) #root main.myschool-page .berita-page-heading p {
+  max-width: 600px !important;
+  font-size: 15px !important;
+  line-height: 1.55 !important;
+}
+body:has(main.myschool-page) #root main.myschool-page .berita-page-heading::after {
+  top: -120px !important;
+  right: 2% !important;
+  width: 260px !important;
+  height: 260px !important;
+}
+@media (max-width: 600px) {
+  body:has(main.myschool-page) #root main.myschool-page .berita-page-heading {
+    width: 100% !important;
+    min-height: 160px !important;
+    margin-bottom: 20px !important;
+    padding: 24px 17px !important;
+    border-radius: 22px !important;
+  }
+  body:has(main.myschool-page) #root main.myschool-page .berita-page-heading h1 {
+    font-size: 2.2rem !important;
+  }
+  body:has(main.myschool-page) #root main.myschool-page .berita-page-heading p {
+    font-size: 14px !important;
+  }
+}
+
+/* Match the Agenda banner measurements exactly on Berita. */
+body:has(main.myschool-page) #root main.myschool-page > .berita-page > .container {
+  width: min(calc(100% - 48px), 1120px) !important;
+  max-width: 1120px !important;
+}
+body:has(main.myschool-page) #root main.myschool-page .berita-page-heading {
+  position: relative !important;
+  left: auto !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-height: 210px !important;
+  margin: 0 0 30px !important;
+  padding: 36px 42px !important;
+  border-radius: 26px !important;
+  transform: none !important;
+}
+body:has(main.myschool-page) #root main.myschool-page .berita-page-heading h1 {
+  font-size: clamp(34px, 5vw, 52px) !important;
+  margin: 8px 0 9px !important;
+}
+body:has(main.myschool-page) #root main.myschool-page .berita-page-heading p {
+  max-width: 590px !important;
+  font-size: 16px !important;
+}
+@media (max-width: 480px) {
+  body:has(main.myschool-page) #root main.myschool-page > .berita-page > .container {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-right: 16px !important;
+    padding-left: 16px !important;
+  }
+  body:has(main.myschool-page) #root main.myschool-page .berita-page-heading {
+    min-height: 190px !important;
+    margin-bottom: 20px !important;
+    padding: 25px 21px !important;
+    border-radius: 21px !important;
+  }
+  body:has(main.myschool-page) #root main.myschool-page .berita-page-heading h1 {
+    font-size: 32px !important;
+  }
+  body:has(main.myschool-page) #root main.myschool-page .berita-page-heading p {
+    max-width: 290px !important;
+    font-size: 14px !important;
+  }
+}
+
+/* Reduce the visual scale of the Berita banner. */
+body:has(main.myschool-page) #root main.myschool-page > .berita-page > .container {
+  width: min(calc(100% - 48px), 960px) !important;
+  max-width: 960px !important;
+}
+body:has(main.myschool-page) #root main.myschool-page .berita-page-heading {
+  min-height: 178px !important;
+  margin-bottom: 24px !important;
+  padding: 26px 28px !important;
+  border-radius: 24px !important;
+}
+body:has(main.myschool-page) #root main.myschool-page .berita-page-heading > .news-banner-kicker {
+  margin-bottom: 8px !important;
+  font-size: 10px !important;
+  letter-spacing: .13em !important;
+}
+body:has(main.myschool-page) #root main.myschool-page .berita-page-heading h1 {
+  margin: 4px 0 7px !important;
+  font-size: clamp(2rem, 4vw, 2.4rem) !important;
+}
+body:has(main.myschool-page) #root main.myschool-page .berita-page-heading p {
+  max-width: 520px !important;
+  font-size: 14px !important;
+  line-height: 1.5 !important;
+}
+body:has(main.myschool-page) #root main.myschool-page .berita-page-heading > .news-banner-orbit {
+  top: -80px !important;
+  right: 3% !important;
+  width: 220px !important;
+  height: 220px !important;
+  box-shadow: 0 0 0 24px rgba(255,255,255,.04), 0 0 0 48px rgba(255,255,255,.025) !important;
+}
+body:has(main.myschool-page) #root main.myschool-page .berita-page-heading > .news-banner-glow {
+  right: 12% !important;
+  bottom: -62px !important;
+  width: 125px !important;
+  height: 125px !important;
+}
+@media (max-width: 480px) {
+  body:has(main.myschool-page) #root main.myschool-page > .berita-page > .container {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-right: 16px !important;
+    padding-left: 16px !important;
+  }
+  body:has(main.myschool-page) #root main.myschool-page .berita-page-heading {
+    min-height: 148px !important;
+    margin-bottom: 18px !important;
+    padding: 21px 17px !important;
+    border-radius: 20px !important;
+  }
+  body:has(main.myschool-page) #root main.myschool-page .berita-page-heading h1 {
+    font-size: 27px !important;
+  }
+  body:has(main.myschool-page) #root main.myschool-page .berita-page-heading p {
+    max-width: 300px !important;
+    font-size: 13px !important;
+  }
+  body:has(main.myschool-page) #root main.myschool-page .berita-page-heading > .news-banner-orbit {
+    top: -92px !important;
+    right: -70px !important;
+    width: 190px !important;
+    height: 190px !important;
+  }
+}
+
+/* Align the Berita banner edges to the same Bootstrap columns as the photos. */
+body:has(main.myschool-page) #root main.myschool-page > .berita-page .news-banner-row {
+  margin-bottom: 6px !important;
+}
+body:has(main.myschool-page) #root main.myschool-page > .berita-page .news-banner-row > .col-12 {
+  min-width: 0 !important;
+}
+body:has(main.myschool-page) #root main.myschool-page .berita-page-heading {
+  position: relative !important;
+  left: auto !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  transform: none !important;
+}
+
+/* Layanan page polish */
+body:has(main.myschool-page) #root main.myschool-page > .services-page,
+body:has(main.myschool-page) #root main.myschool-page > .services-page :where(p, a, span, strong, em, small, li, dt, dd, button) {
+  font-family: "Inter", "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif !important;
+}
+
+body:has(main.myschool-page) #root main.myschool-page > .services-page :where(h1, h2, h3, h4, h5, h6) {
+  font-family: "Plus Jakarta Sans", "Inter", "Segoe UI", Arial, sans-serif !important;
+}
+
+body:has(main.myschool-page) #root main.myschool-page > .services-page :where(.featured-programs-wrapper, .programs-showcase, .programs-list, .program-card, .program-card *, .program-item, .program-item *) {
+  font-family: "Inter", "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif !important;
+}
+
+body:has(main.myschool-page) #root main.myschool-page > .services-page :where(.program-card h1, .program-card h2, .program-card h3, .program-card h4, .program-card h5, .program-card h6, .program-item h1, .program-item h2, .program-item h3, .program-item h4, .program-item h5, .program-item h6) {
+  font-family: "Plus Jakarta Sans", "Inter", "Segoe UI", Arial, sans-serif !important;
+}
+
+body:has(main.myschool-page) #root main.myschool-page > .services-page .services-intro {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(calc(100% - 48px), 1140px);
+  min-height: 238px;
+  margin: 0 auto 44px;
+  padding: 42px clamp(24px, 6vw, 76px);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .16);
+  border-radius: 28px;
+  background: linear-gradient(112deg, #17366b 0%, #125b68 52%, #13765f 100%);
+  box-shadow: 0 18px 38px rgba(23, 54, 107, .16);
+  text-align: center;
+}
+
+body:has(main.myschool-page) #root main.myschool-page > .services-page .services-intro::before {
+  position: absolute;
+  top: -176px;
+  right: 7%;
+  width: 350px;
+  height: 350px;
+  border: 1px solid rgba(255, 255, 255, .18);
+  border-radius: 50%;
+  box-shadow: 0 0 0 30px rgba(255, 255, 255, .035), 0 0 0 62px rgba(255, 255, 255, .025);
+  content: "";
+  pointer-events: none;
+}
+
+body:has(main.myschool-page) #root main.myschool-page > .services-page .services-intro::after {
+  z-index: 0;
+}
+
+body:has(main.myschool-page) #root main.myschool-page > .services-page .services-intro-copy {
+  z-index: 1;
+  max-width: 760px;
+}
+
+body:has(main.myschool-page) #root main.myschool-page > .services-page .services-intro .services-eyebrow {
+  color: #ffd64f;
+  font-weight: 800;
+  letter-spacing: .14em;
+}
+
+body:has(main.myschool-page) #root main.myschool-page > .services-page .services-intro h1 {
+  margin: 10px 0 12px;
+  font-size: clamp(2.1rem, 4.5vw, 3.2rem);
+  font-weight: 750;
+  letter-spacing: -.035em;
+}
+
+body:has(main.myschool-page) #root main.myschool-page > .services-page .services-intro p {
+  max-width: 680px;
+  margin: 0 auto;
+  color: rgba(255,255,255,.9);
+  line-height: 1.65;
+}
+
+body:has(main.myschool-page) #root main.myschool-page > .services-page .services-intro-mark {
+  display: none;
+}
+
+body:has(main.myschool-page) #root .services-page .services-section-heading {
+  width: min(calc(100% - 48px), 1140px);
+  margin: 0 auto 24px;
+  padding: 0 0 18px;
+}
+
+body:has(main.myschool-page) #root .services-page .services-section-heading h2 {
+  margin: 7px 0 0;
+  font-size: clamp(1.55rem, 3vw, 2rem);
+}
+
+body:has(main.myschool-page) #root .services-page .services-section-heading > p {
+  max-width: 390px;
+  color: var(--site-muted);
+}
+
+body:has(main.myschool-page) #root .services-page .program-card,
+body:has(main.myschool-page) #root .services-page .program-item {
+  border: 1px solid var(--site-line);
+  border-radius: 18px;
+  box-shadow: 0 10px 26px rgba(23,54,107,.07);
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+
+body:has(main.myschool-page) #root .services-page .program-card:hover,
+body:has(main.myschool-page) #root .services-page .program-item:hover {
+  transform: translateY(-4px);
+  border-color: #b7d6c8;
+  box-shadow: 0 16px 32px rgba(23,54,107,.12);
+}
+
+body:has(main.myschool-page) #root .services-page .program-card .card-image,
+body:has(main.myschool-page) #root .services-page .program-item .item-visual {
+  background: linear-gradient(135deg, #e2f0e9, #dbe8f1);
+}
+
+body:has(main.myschool-page) #root .services-page .program-card .card-content .program-category,
+body:has(main.myschool-page) #root .services-page .program-item .item-category {
+  color: var(--site-green-strong);
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+body:has(main.myschool-page) #root .services-page .program-card .card-content h3 {
+  color: var(--site-navy);
+  line-height: 1.3;
+}
+
+/* Service cards: centered copy with a quiet footer and round arrow, as requested. */
+body:has(main.myschool-page) #root .services-page .program-card .card-content,
+body:has(main.myschool-page) #root .services-page .program-item .item-details {
+  box-sizing: border-box;
+  min-height: 265px;
+  align-items: center;
+  padding: 20px 28px 18px;
+  text-align: center;
+}
+
+body:has(main.myschool-page) #root .services-page .program-card .card-content .program-category,
+body:has(main.myschool-page) #root .services-page .program-item .item-details .item-category {
+  margin: 0 0 8px;
+  color: #087c70;
+  font-size: .78rem;
+  font-weight: 750;
+  letter-spacing: .09em;
+}
+
+body:has(main.myschool-page) #root .services-page .program-card .card-content h3,
+body:has(main.myschool-page) #root .services-page .program-item .item-details h4 {
+  min-height: 0;
+  margin: 0 0 14px;
+  color: #17366b;
+  font-size: clamp(1.08rem, 2vw, 1.3rem);
+  font-weight: 400 !important;
+  line-height: 1.45;
+  text-align: center;
+  text-wrap: balance;
+}
+
+body:has(main.myschool-page) #root .services-page .program-card .card-content > p,
+body:has(main.myschool-page) #root .services-page .program-item .item-details > p {
+  display: block;
+  width: 100%;
+  min-height: 0;
+  margin: 0 auto;
+  color: #617181;
+  font-size: 1rem;
+  line-height: 1.6;
+  text-align: center;
+  -webkit-line-clamp: unset;
+}
+
+body:has(main.myschool-page) #root .services-page .program-card .card-content .card-footer,
+body:has(main.myschool-page) #root .services-page .program-item .item-details .item-info {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: flex-start;
+  margin-top: auto;
+  padding: 20px 0 0;
+  color: #687887;
+  font-size: .92rem;
+  font-weight: 450;
+  text-align: left;
+}
+
+body:has(main.myschool-page) #root .services-page .program-card .card-content .learn-more,
+body:has(main.myschool-page) #root .services-page .program-item .item-details .item-info span {
+  color: #687887;
+  font-weight: 450;
+}
+
+body:has(main.myschool-page) #root .services-page .program-card .card-content .card-footer::after {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  place-items: center;
+  margin-left: auto;
+  border: 1.5px solid #0b927e;
+  border-radius: 50%;
+  color: #078977;
+  content: "→";
+  font-family: Arial, sans-serif;
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+body:has(main.myschool-page) #root .services-page .program-item .item-details {
+  padding-bottom: 18px;
+}
+
+body:has(main.myschool-page) #root .services-page .program-item .item-action {
+  right: 16px;
+  bottom: 18px;
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 1.5px solid #0b927e;
+  border-radius: 50%;
+  background: #fff;
+}
+
+body:has(main.myschool-page) #root .services-page .program-item .item-action i {
+  color: #078977;
+  font-size: 1.2rem;
+}
+
+@media (max-width: 767px) {
+  body:has(main.myschool-page) #root main.myschool-page > .services-page .services-intro {
+    width: calc(100% - 32px);
+    min-height: 0;
+    margin-bottom: 34px;
+    padding: 30px 21px;
+    border-radius: 22px;
+  }
+
+  body:has(main.myschool-page) #root main.myschool-page > .services-page .services-intro h1 {
+    font-size: clamp(1.85rem, 8vw, 2.45rem);
+  }
+
+  body:has(main.myschool-page) #root main.myschool-page > .services-page .services-intro p {
+    font-size: .92rem;
+  }
+
+  body:has(main.myschool-page) #root .services-page .services-section-heading {
+    width: calc(100% - 32px);
+    display: block;
+    margin-bottom: 19px;
+  }
+
+  body:has(main.myschool-page) #root .services-page .services-section-heading > p {
+    margin: 9px 0 0;
+  }
+
+  body:has(main.myschool-page) #root .services-page .programs-showcase {
+    gap: 14px;
+  }
+
+  body:has(main.myschool-page) #root .services-page .program-card .card-image,
+  body:has(main.myschool-page) #root .services-page .program-item .item-visual {
+    height: 176px;
+    flex-basis: 176px;
   }
 }

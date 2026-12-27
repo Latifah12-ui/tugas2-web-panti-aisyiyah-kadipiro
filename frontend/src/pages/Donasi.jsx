@@ -85,7 +85,7 @@ export default function Donasi() {
         </div>
       </section>}
 
-      <section className="needs-list" aria-labelledby="needs-list-title">
+      {(needsState.loading || needsState.error || needs.length > 0) && <section className="needs-list" aria-labelledby="needs-list-title">
         <div className="needs-list-heading">
           <div>
             <span className="needs-eyebrow">Daftar saat ini</span>
@@ -96,18 +96,6 @@ export default function Donasi() {
 
         {needsState.loading && <p className="needs-status">Memuat kebutuhan panti…</p>}
         {needsState.error && <p className="needs-status needs-error">Daftar kebutuhan belum dapat dimuat.</p>}
-        {!needsState.loading && !needsState.error && !needs.length && (
-          <aside className="needs-empty" aria-label="Catatan bantuan panti">
-            <span className="needs-empty-icon" aria-hidden="true">♡</span>
-            <div>
-              <strong>Terima kasih atas kepedulian Anda.</strong>
-              <p>Saat ini belum ada kebutuhan khusus yang diumumkan. Anda tetap dapat menghubungi pengurus panti untuk menanyakan bantuan yang paling dibutuhkan.</p>
-            </div>
-            <button className="needs-empty-contact" type="button" onClick={() => openWhatsApp(null)}>
-              Tanya kebutuhan panti
-            </button>
-          </aside>
-        )}
 
         {needs.length > 0 && (
           <div className="needs-grid">
@@ -144,7 +132,7 @@ export default function Donasi() {
             })}
           </div>
         )}
-      </section>
+      </section>}
     </div>
   );
 }

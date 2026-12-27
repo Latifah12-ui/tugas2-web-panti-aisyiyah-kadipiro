@@ -87,7 +87,15 @@ export function Berita() {
   return (
     <section className="recent-news section berita-page">
       <div className="container">
-        <h1>Berita</h1>
+        <div className="row g-4 news-banner-row"><div className="col-12">
+        <header className="news-page-heading" style={{ position: "relative", display: "flex", width: "100%", maxWidth: "100%", minHeight: 238, flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 0, margin: "0 0 28px", padding: "38px 28px", overflow: "hidden", border: "1px solid rgba(255,255,255,.15)", borderRadius: 34, background: "radial-gradient(circle at 87% 18%, rgba(255,221,87,.2), transparent 22%), linear-gradient(118deg, #142f61 0%, #104f5d 58%, #0d654e 100%)", boxShadow: "0 16px 36px rgba(20,47,97,.14)", textAlign: "center" }}>
+          <span className="news-banner-glow" aria-hidden="true" style={{ position: "absolute", right: "12%", bottom: -74, zIndex: 0, width: 170, height: 170, borderRadius: "50%", background: "rgba(255,221,87,.14)", filter: "blur(1px)", pointerEvents: "none" }} />
+          <span className="news-banner-orbit" aria-hidden="true" style={{ position: "absolute", top: -96, right: "4%", width: 290, height: 290, border: "1px solid rgba(255,255,255,.2)", borderRadius: "50%", boxShadow: "0 0 0 32px rgba(255,255,255,.045), 0 0 0 68px rgba(255,255,255,.025)", pointerEvents: "none" }} />
+          <span className="news-banner-kicker" style={{ position: "relative", zIndex: 1, marginBottom: 12, color: "#ffdd57", fontSize: 12, fontWeight: 850, letterSpacing: ".15em", lineHeight: 1.4, textTransform: "uppercase" }}>Informasi dan cerita kegiatan</span>
+          <h1 style={{ color: "#fff", fontSize: "clamp(2.8rem, 5vw, 3.4rem)", fontWeight: 800, letterSpacing: "-.045em", lineHeight: 1.15, margin: "0 0 12px", position: "relative", zIndex: 1 }}>Berita</h1>
+          <p style={{ maxWidth: 680, margin: 0, color: "rgba(255,255,255,.84)", fontSize: 16, lineHeight: 1.7, position: "relative", zIndex: 1 }}>Kabar terbaru tentang kegiatan dan keseharian anak-anak di panti.</p>
+        </header>
+        </div></div>
         <form className="search" onSubmit={(e) => { e.preventDefault(); go({ q: input.trim(), page: 1 }); }}>
           <input value={input} onChange={(e) => setInput(e.target.value)} placeholder="Cari berita…" aria-label="Cari berita" />
           <button>Cari</button>

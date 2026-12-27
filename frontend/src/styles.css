@@ -5614,6 +5614,11 @@ main.container > section.news-related { margin: 0 auto 2rem; padding: 1rem 0; bo
   column-gap: 16px;
   row-gap: 5px;
 }
+/* Use a sparkle marker for links in the shared footer on every page. */
+.site-footer.footer .footer-main-links a::before {
+  content: none !important;
+}
+.site-footer.footer .footer-main-links .footer-link-sparkle { margin-right: 9px; color: #f3d56b; }
 .site-footer.footer .footer-brand-name {
   font-family: "Cute Dino", "Alte Haas Grotesk", sans-serif !important;
 }
@@ -5913,6 +5918,7 @@ main.container:has(.contact-page) {
 .contact-page .contact-form-panel .form { gap: .9rem; padding-top: 1rem; }
 .contact-page .contact-field { display: grid; gap: .4rem; color: #183844; font-size: .9rem; font-weight: 700; }
 .contact-page .contact-field .form-control { box-sizing: border-box; width: 100%; min-width: 0; min-height: 46px; padding: .7rem .8rem; border: 1px solid #d2e0e3; border-radius: 10px; background: #fbfdfd; color: #183844; font: inherit; font-weight: 450; }
+.contact-page .contact-field .form-control { font-size: 16px; }
 .contact-page .contact-field textarea.form-control { min-height: 138px; resize: vertical; }
 .contact-page .contact-field .form-control:focus { border-color: #198166; outline: 3px solid rgba(25, 129, 102, .12); }
 .contact-page .contact-form-panel button { min-height: 46px; justify-self: start; padding-inline: 1.2rem; border-radius: 11px; }
@@ -5924,8 +5930,9 @@ main.container:has(.contact-page) {
   .contact-page .map-frame { height: clamp(280px, 48vw, 380px); }
 }
 @media (max-width: 560px) {
-  main.container:has(.contact-page) { padding: 1rem .65rem 2rem; }
-  .contact-page { padding: 1.1rem !important; border-radius: 19px !important; }
+  main.container:has(.contact-page) { width: 100%; max-width: 100%; padding: .75rem .5rem 1.5rem; }
+  .contact-page { width: 100%; max-width: 100%; padding: .85rem !important; border-radius: 16px !important; }
+  .contact-page > .container { width: 100% !important; max-width: 100% !important; }
   .contact-page .contact-info-grid, .contact-page .contact-whatsapp-grid { grid-template-columns: minmax(0, 1fr); }
   .contact-page .contact-whatsapp-card { align-items: center; flex-direction: row; }
   .contact-page .contact-info-card { padding: .9rem; }
