@@ -2,6 +2,7 @@ import { useLayoutEffect } from "react";
 import { Link } from "react-router-dom";
 import { useFetch, useTitle } from "../hooks.js";
 import { fmtTanggal } from "../components/Status.jsx";
+import { isRealProgram } from "../programs.js";
 
 const PENGANTAR_PARAGRAF_1 = "PAYPA II Kadipiro Surakarta merupakan amal usaha sosial Pimpinan Daerah 'Aisyiyah Kota Surakarta yang menyediakan layanan pengasuhan bagi anak perempuan Muslim yang berstatus yatim, piatu, yatim piatu, maupun berasal dari keluarga dhuafa.";
 const PENGANTAR_PARAGRAF_2 = "Dengan mengedepankan kasih sayang dan kepedulian, panti berkomitmen mendampingi tumbuh kembang anak melalui pemenuhan kebutuhan pendidikan, kesehatan, perlindungan, serta pembekalan keterampilan untuk mempersiapkan mereka menjadi pribadi yang mandiri dan berdaya.";
@@ -45,7 +46,10 @@ function BerandaSection({ path, judul, eyebrow, itemName, tautan, className = ""
         {state.loading ? <p className="state">Memuat {itemName}…</p>
           : state.error ? <p className="state error">Data {itemName} belum dapat dimuat.</p>
         : (() => {
-          const items = (state.data.results ?? state.data).slice(0, 3);
+          const result = state.data.results ?? state.data;
+          const items = (Array.isArray(result) ? result : [])
+            .filter((item) => itemName !== "layanan" || isRealProgram(item))
+            .slice(0, 3);
           return items.length ? children(items) : <p className="empty-state">Belum ada {itemName}.</p>;
         })()}
       </div>

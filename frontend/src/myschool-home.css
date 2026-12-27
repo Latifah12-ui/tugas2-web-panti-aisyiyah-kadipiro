@@ -16364,3 +16364,80 @@ body:has(main.myschool-page) #root main.myschool-page .home-page > .home-news .n
     min-height: 260px !important;
   }
 }
+/* Reliable mobile navigation panel placement and interaction layers. */
+@media (max-width: 1199px) {
+  body:has(main.myschool-page) #root header.sprout-header.mobile-nav-active .navmenu {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 1101 !important;
+    overflow: visible !important;
+    background: rgba(13, 31, 52, .58) !important;
+  }
+
+  body:has(main.myschool-page) #root header.sprout-header.mobile-nav-active .navmenu > ul {
+    position: fixed !important;
+    inset: 76px 12px auto !important;
+    z-index: 1102 !important;
+    display: flex !important;
+    width: auto !important;
+    height: auto !important;
+    max-height: calc(100vh - 92px) !important;
+    max-height: calc(100dvh - 92px) !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 2px !important;
+    margin: 0 !important;
+    padding: 8px !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    border: 1px solid #dce7e3 !important;
+    border-radius: 16px !important;
+    background: #fff !important;
+    box-shadow: 0 18px 42px rgba(11, 31, 53, .24) !important;
+    overscroll-behavior: contain;
+  }
+
+  body:has(main.myschool-page) #root header.sprout-header.mobile-nav-active .navmenu > ul > li {
+    width: 100%;
+  }
+
+  body:has(main.myschool-page) #root header.sprout-header.mobile-nav-active .navmenu > ul > li > a {
+    display: flex !important;
+    min-height: 46px !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    padding: 10px 14px !important;
+    border-radius: 10px !important;
+    color: #17366b !important;
+    font-size: 1rem !important;
+    text-align: left !important;
+  }
+
+  body:has(main.myschool-page) #root header.sprout-header.mobile-nav-active .navmenu > ul > li > a:hover,
+  body:has(main.myschool-page) #root header.sprout-header.mobile-nav-active .navmenu > ul > li > a.active {
+    background: #e8f3ec !important;
+    color: #087b5c !important;
+  }
+
+  body:has(main.myschool-page) #root header.sprout-header.mobile-nav-active .navmenu > ul > .nav-active-indicator {
+    display: none !important;
+  }
+
+  body:has(main.myschool-page) #root header.sprout-header.mobile-nav-active .mobile-nav-toggle {
+    position: fixed !important;
+    top: 12px !important;
+    right: 12px !important;
+    z-index: 1103 !important;
+    width: 46px !important;
+    height: 46px !important;
+    border: 1px solid rgba(255, 255, 255, .55) !important;
+    border-radius: 12px !important;
+    background: rgba(255, 255, 255, .14) !important;
+    color: #fff !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .16) !important;
+  }
+
+  body:has(main.myschool-page) #root header.sprout-header.mobile-nav-active .mobile-nav-toggle i {
+    color: #fff !important;
+  }
+}

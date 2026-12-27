@@ -1,6 +1,7 @@
 import { Link, useParams } from "react-router-dom";
 import { useFetch, useTitle } from "../hooks.js";
 import Status from "../components/Status.jsx";
+import { isRealProgram } from "../programs.js";
 
 const GALERI_TAPAK_SUCI = [
   { src: "/layanan/tapak-suci/latihan-2.jpeg", alt: "Peserta bersiap mengikuti latihan Tapak Suci", caption: "Persiapan latihan di aula panti." },
@@ -90,9 +91,12 @@ export function Layanan() {
         <p>Setiap program mendukung tumbuh kembang, pendidikan, dan kemandirian.</p>
       </div>
 
-      <Status state={s}>{(list) => list.length
-        ? <ServiceProgramShowcase list={list} />
-        : <p className="state">Belum ada data layanan.</p>}</Status>
+      <Status state={s}>{(list) => {
+        const realPrograms = list.filter(isRealProgram);
+        return realPrograms.length
+          ? <ServiceProgramShowcase list={realPrograms} />
+          : <p className="state">Belum ada data layanan.</p>;
+      }}</Status>
     </section>
   );
 }
@@ -184,5 +188,7 @@ function Isi({ l }) {
 export function LayananDetail() {
   const { slug } = useParams();
   const s = useFetch(`/layanan/${slug}/`);
-  return <Status state={s}>{(l) => <Isi l={l} />}</Status>;
+  return <Status state={s}>{(l) => isRealProgram(l)
+    ? <Isi l={l} />
+    : <p className="state">Data program ini belum tersedia.</p>}</Status>;
 }

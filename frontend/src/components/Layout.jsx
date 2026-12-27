@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 
 const NAMA_PANTI = "Panti Asuhan Yatim Putri 'Aisyiyah II Kadipiro";
@@ -13,6 +13,26 @@ export default function Layout() {
   const navListRef = useRef(null);
   const location = useLocation();
   const [indicatorLeft, setIndicatorLeft] = useState(0);
+
+  useEffect(() => {
+    if (!open) return undefined;
+
+    const closeOnEscape = (event) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", closeOnEscape);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [open]);
+
+  useEffect(() => {
+    setOpen(false);
+  }, [location.pathname]);
 
   useLayoutEffect(() => {
     const navList = navListRef.current;
@@ -45,12 +65,18 @@ export default function Layout() {
             <h1 className="sitename sitename-full">{NAMA_PANTI}</h1>
             <h1 className="sitename sitename-short">PAYPA II</h1>
           </Link>
-          <nav className="navmenu" aria-label="Navigasi utama">
-            <ul ref={navListRef} onClick={() => setOpen(false)}>
+          <nav
+            className="navmenu"
+            aria-label="Navigasi utama"
+            onClick={(event) => {
+              if (open && event.target === event.currentTarget) setOpen(false);
+            }}
+          >
+            <ul id="primary-navigation" ref={navListRef} onClick={() => setOpen(false)}>
               {HEADER_MENU.map(([to, label]) => <li key={to}><NavLink to={to} end={to === "/"}>{label}</NavLink></li>)}
               <span className="nav-active-indicator" style={{ left: `${indicatorLeft}px` }} aria-hidden="true" />
             </ul>
-            <button className="mobile-nav-toggle d-xl-none" onClick={() => setOpen(!open)} aria-label={open ? "Tutup menu" : "Buka menu"} aria-expanded={open}>
+            <button className="mobile-nav-toggle d-xl-none" onClick={() => setOpen(!open)} aria-label={open ? "Tutup menu" : "Buka menu"} aria-expanded={open} aria-controls="primary-navigation">
               <i className={`bi ${open ? "bi-x" : "bi-list"}`} aria-hidden="true" />
             </button>
           </nav>
