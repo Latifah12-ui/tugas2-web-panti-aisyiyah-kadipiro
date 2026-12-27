@@ -10,6 +10,7 @@ export default defineConfig(({ mode }) => {
     server: {
       port: 5173,
       proxy: {
+        "/api": { target: apiOrigin },
         "/admin": { target: apiOrigin },
         "/static": { target: apiOrigin },
         "/media": { target: apiOrigin },

@@ -78,10 +78,10 @@ class KebutuhanDonasiSerializer(serializers.ModelSerializer):
         fields = ["id", "nama", "deskripsi", "jumlah_dibutuhkan", "jumlah_terpenuhi",
                   "satuan", "prioritas", "prioritas_label", "persentase", "status", "diperbarui"]
 
-    def get_persentase(self, obj):
+    def get_persentase(self, obj) -> int:
         return min(100, int(obj.jumlah_terpenuhi / obj.jumlah_dibutuhkan * 100))
 
-    def get_status(self, obj):
+    def get_status(self, obj) -> str:
         return "terpenuhi" if obj.jumlah_terpenuhi >= obj.jumlah_dibutuhkan else "dibutuhkan"
 
 
