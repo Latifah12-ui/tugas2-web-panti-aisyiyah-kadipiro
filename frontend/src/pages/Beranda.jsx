@@ -93,7 +93,7 @@ function HomeAffiliations() {
     { name: "SMK Muhammadiyah 4 Surakarta", logo: "https://smkmuh4ska.sch.id/wp-content/uploads/2020/05/logobaru_kecil-1.png" },
     { name: "SMK Muhammadiyah 5 Surakarta", logo: "https://smkmuh5surakarta.sch.id/assets/img/logosmk.png" },
     { name: "SMK Negeri 7 Surakarta", logo: "https://smkn7surakarta.sch.id/wp-content/uploads/2026/01/Logo-SMKN-7.png" },
-    { name: "Universitas Muhammadiyah Surakarta (Prodi PGSD)", logo: "https://www.ums.ac.id/__gambars__/uploads/logo/logo-with-text.png" },
+    { name: "Universitas Muhammadiyah Surakarta (Prodi PGSD)", logo: "https://storage.googleapis.com/web_ums_object_storage/uploads/logo/hJSfcX9ZYUoft9d4Jp8n2nKiKlhHkUXskMz8vSq1.png" },
     { name: "Universitas Muhammadiyah PKU Surakarta", logo: "https://sistem.lldikti6.id/data/logo/061081.jpg" },
     { name: "Universitas 'Aisyiyah Kota Surakarta", logo: "https://sistem.lldikti6.id/data/logo/061057.jpg" },
     { name: "Lembaga Koordinasi Kesejahteraan Sosial Kota Surakarta" },

@@ -16295,3 +16295,72 @@ body:has(main.myschool-page) #root main.myschool-page .home-page .home-affiliati
   line-height: 1.65 !important;
   text-align: center !important;
 }
+/* Compact outlined action buttons for homepage sections. */
+body:has(main.myschool-page) #root main.myschool-page .home-page .home-section-action .section-link {
+  display: inline-flex !important;
+  min-height: 38px !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  padding: 7px 14px !important;
+  border: 1px solid #a8d1b6 !important;
+  border-radius: 999px !important;
+  background: #fff !important;
+  color: #087b5c !important;
+  font-size: .88rem !important;
+  font-weight: 650 !important;
+  line-height: 1.2 !important;
+  text-decoration: none !important;
+  box-shadow: none !important;
+}
+
+body:has(main.myschool-page) #root main.myschool-page .home-page .home-section-action .section-link:hover,
+body:has(main.myschool-page) #root main.myschool-page .home-page .home-section-action .section-link:focus-visible {
+  border-color: #087b5c !important;
+  background: #f2faf5 !important;
+  color: #075b43 !important;
+}
+
+body:has(main.myschool-page) #root main.myschool-page .home-page .home-section-action .section-link > span {
+  color: inherit !important;
+  font-size: 1rem !important;
+}
+/* Refine the featured news image crop and blend its text overlay smoothly. */
+body:has(main.myschool-page) #root main.myschool-page .home-page > .home-news .news-featured-image {
+  position: relative !important;
+  min-height: 420px !important;
+  overflow: hidden !important;
+  border-radius: inherit !important;
+  isolation: isolate;
+  background: #dce9e1;
+}
+
+body:has(main.myschool-page) #root main.myschool-page .home-page > .home-news .news-featured-image > img {
+  object-fit: cover !important;
+  object-position: center 46% !important;
+  filter: brightness(.96) saturate(1.04);
+}
+
+body:has(main.myschool-page) #root main.myschool-page .home-page > .home-news .news-featured-image::after {
+  position: absolute !important;
+  inset: 0 !important;
+  background: linear-gradient(
+    180deg,
+    rgba(12, 31, 61, 0) 18%,
+    rgba(12, 31, 61, .08) 42%,
+    rgba(12, 31, 61, .42) 68%,
+    rgba(12, 31, 61, .9) 100%
+  ) !important;
+  content: "" !important;
+  pointer-events: none;
+}
+
+body:has(main.myschool-page) #root main.myschool-page .home-page > .home-news .news-featured-overlay {
+  padding: clamp(18px, 2.5vw, 28px) !important;
+}
+
+@media (max-width: 600px) {
+  body:has(main.myschool-page) #root main.myschool-page .home-page > .home-news .news-featured-image {
+    min-height: 260px !important;
+  }
+}
