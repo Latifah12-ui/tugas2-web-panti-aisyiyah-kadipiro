@@ -5854,3 +5854,123 @@ main.container > section.news-related { margin: 0 auto 2rem; padding: 1rem 0; bo
 .sprout-header .logo-mark-image { width: 88px; height: 88px; flex-basis: 88px; }
 .sprout-header .sitename { display: block !important; max-width: 470px; color: #173A22; white-space: normal; }
 @media (max-width: 760px) { .sprout-header .logo-mark-image { width: 62px; height: 62px; flex-basis: 62px; } .sprout-header .sitename-full { display: none !important; } .sprout-header .sitename-short { display: inline !important; } }
+
+/* Kontak: ruang baca yang lega dengan lebar halaman yang terjaga. */
+main.container:has(.contact-page) {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  max-width: none;
+  padding: clamp(1.25rem, 3vw, 2.5rem) 1rem 3rem;
+}
+.contact-page {
+  position: relative;
+  left: auto;
+  right: auto;
+  display: block;
+  box-sizing: border-box;
+  width: min(100%, 1180px);
+  margin-right: auto !important;
+  margin-left: auto !important;
+  transform: none;
+  padding: clamp(1.25rem, 3vw, 2.4rem) !important;
+  border: 1px solid #dce8e9 !important;
+  border-radius: 26px !important;
+  background: rgba(255, 255, 255, .94) !important;
+  box-shadow: 0 18px 48px rgba(11, 35, 66, .075) !important;
+}
+.contact-page > .container {
+  box-sizing: border-box;
+  width: min(100%, 1120px) !important;
+  max-width: 1120px !important;
+  margin-right: auto !important;
+  margin-left: auto !important;
+  padding: 0;
+}
+.contact-page-heading { max-width: 720px; margin: 0 auto clamp(1.6rem, 3vw, 2.4rem); text-align: center; }
+.contact-page-eyebrow { color: #198166; font-size: .76rem; font-weight: 850; letter-spacing: .14em; text-transform: uppercase; }
+.contact-page-heading h1 { margin: .35rem 0 .55rem; font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.035em; line-height: 1.12; }
+.contact-page-heading p { max-width: 620px; margin: 0 auto; color: #637780; font-size: clamp(.98rem, 1.5vw, 1.1rem); line-height: 1.7; }
+.contact-page .contact-info-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .85rem; margin: 0; }
+.contact-page .contact-info-card { display: flex; min-width: 0; align-items: flex-start; gap: .8rem; padding: 1.05rem; border: 1px solid #dce8e9; border-radius: 16px; background: linear-gradient(145deg, #fff, #f7fbfa); }
+.contact-page .contact-info-icon { display: grid; width: 42px; height: 42px; flex: 0 0 42px; place-items: center; border-radius: 13px; background: #e5f0ef; color: #12606a; font-size: 1.1rem; }
+.contact-page .contact-info-card > div { min-width: 0; }
+.contact-page .contact-info-label { display: block; margin: .05rem 0 .25rem; color: #637780; font-size: .76rem; font-weight: 750; letter-spacing: .04em; text-transform: uppercase; }
+.contact-page .contact-info-card p { margin: 0; color: #183844; font-size: .91rem; font-weight: 650; line-height: 1.55; overflow-wrap: anywhere; }
+.contact-page .contact-info-card a { color: #12606a; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.contact-page .contact-whatsapp { margin: clamp(1.8rem, 4vw, 2.8rem) 0; padding: clamp(1rem, 2.5vw, 1.5rem); border: 1px solid #dce8e9; border-radius: 20px; background: linear-gradient(115deg, #f4faf8, #fff 72%); }
+.contact-page .contact-whatsapp-heading { margin-bottom: 1rem; }
+.contact-page .contact-whatsapp-heading h2 { margin: .3rem 0 0; font-size: clamp(1.2rem, 2vw, 1.5rem); }
+.contact-page .contact-whatsapp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; }
+.contact-page .contact-whatsapp-card { padding: 1rem; border-color: #dce8e9; border-radius: 15px; box-shadow: none; }
+.contact-page .contact-whatsapp-card strong { color: #183844; font-size: 1rem; }
+.contact-page .contact-whatsapp-card span, .contact-page .contact-whatsapp-card small { color: #637780; }
+.contact-page .contact-whatsapp-card a { min-height: 42px; justify-content: center; padding: .65rem .9rem; background: #168458; transition: background .18s ease, transform .18s ease; }
+.contact-page .contact-whatsapp-card a:hover { transform: translateY(-1px); background: #106c47; color: #fff; }
+.contact-page .contact-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; gap: clamp(1.2rem, 3vw, 2rem); }
+.contact-page .contact-form-panel, .contact-page .map-section { min-width: 0; padding: clamp(1rem, 2.4vw, 1.5rem); border: 1px solid #dce8e9; border-radius: 20px; background: #fff; }
+.contact-page .contact-form-panel h2, .contact-page .map-section h2 { margin: 0 0 .3rem; font-size: clamp(1.25rem, 2vw, 1.55rem); }
+.contact-page .contact-form-panel .form { gap: .9rem; padding-top: 1rem; }
+.contact-page .contact-field { display: grid; gap: .4rem; color: #183844; font-size: .9rem; font-weight: 700; }
+.contact-page .contact-field .form-control { box-sizing: border-box; width: 100%; min-width: 0; min-height: 46px; padding: .7rem .8rem; border: 1px solid #d2e0e3; border-radius: 10px; background: #fbfdfd; color: #183844; font: inherit; font-weight: 450; }
+.contact-page .contact-field textarea.form-control { min-height: 138px; resize: vertical; }
+.contact-page .contact-field .form-control:focus { border-color: #198166; outline: 3px solid rgba(25, 129, 102, .12); }
+.contact-page .contact-form-panel button { min-height: 46px; justify-self: start; padding-inline: 1.2rem; border-radius: 11px; }
+.contact-page .map-frame { height: clamp(300px, 31vw, 390px); margin-top: 1rem; border-radius: 14px; box-shadow: none; }
+.contact-page .map-link { display: inline-flex; align-items: center; gap: .4rem; margin-top: .9rem; font-size: .92rem; }
+@media (max-width: 900px) {
+  .contact-page .contact-info-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .contact-page .contact-layout { grid-template-columns: minmax(0, 1fr); }
+  .contact-page .map-frame { height: clamp(280px, 48vw, 380px); }
+}
+@media (max-width: 560px) {
+  main.container:has(.contact-page) { padding: 1rem .65rem 2rem; }
+  .contact-page { padding: 1.1rem !important; border-radius: 19px !important; }
+  .contact-page .contact-info-grid, .contact-page .contact-whatsapp-grid { grid-template-columns: minmax(0, 1fr); }
+  .contact-page .contact-whatsapp-card { align-items: center; flex-direction: row; }
+  .contact-page .contact-info-card { padding: .9rem; }
+  .contact-page .map-frame { height: 280px; }
+}
+.contact-page > .container { margin-inline: auto !important; }
+.contact-page-heading {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  max-width: none;
+  padding: clamp(1.5rem, 4vw, 2.7rem) 1.25rem;
+  border: 1px solid #dcebe8;
+  border-radius: 22px;
+  background: radial-gradient(circle at 90% 10%, rgba(82, 171, 152, .15), transparent 15rem), linear-gradient(120deg, #f2faf7, #ffffff 68%);
+}
+.contact-page-heading::after {
+  position: absolute;
+  z-index: -1;
+  right: -1.5rem;
+  bottom: -4.5rem;
+  width: 12rem;
+  height: 12rem;
+  border: 1px solid rgba(18, 96, 106, .12);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1.5rem rgba(18, 96, 106, .025), 0 0 0 3rem rgba(18, 96, 106, .02);
+  content: "";
+}
+.contact-page-heading h1 { position: relative; }
+.contact-page .contact-info-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
+.contact-page .contact-info-card { min-height: 118px; align-items: center; box-shadow: 0 7px 18px rgba(11, 35, 66, .035); transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease; }
+.contact-page .contact-info-card:hover { transform: translateY(-2px); border-color: rgba(25, 129, 102, .35); box-shadow: 0 12px 24px rgba(11, 35, 66, .075); }
+.contact-page .contact-info-icon { background: linear-gradient(145deg, #e5f0ef, #d8eee7); }
+.contact-page .contact-whatsapp { box-shadow: 0 10px 26px rgba(11, 35, 66, .035); }
+.contact-page .contact-whatsapp-card { min-height: 94px; }
+.contact-page .contact-form-panel, .contact-page .map-section { box-shadow: 0 10px 25px rgba(11, 35, 66, .045); }
+.contact-page .contact-form-panel h2, .contact-page .map-section h2 { display: flex; align-items: center; gap: .6rem; }
+.contact-page .contact-form-panel h2::before, .contact-page .map-section h2::before { display: inline-block; width: 4px; height: 1.25em; border-radius: 99px; background: #52ab98; content: ""; }
+.contact-page .contact-form-panel .form { margin-top: .7rem; }
+.contact-page .contact-form-panel button { min-width: 132px; }
+.contact-page .map-frame { overflow: hidden; border-color: #dce8e9; }
+.contact-page .map-link { min-height: 42px; padding: .65rem .9rem; border: 1px solid #dce8e9; border-radius: 999px; background: #f4faf8; text-decoration: none; transition: background .18s ease, border-color .18s ease; }
+.contact-page .map-link:hover { border-color: #52ab98; background: #e5f0ef; }
+@media (max-width: 560px) {
+  .contact-page-heading { padding-inline: 1rem; }
+  .contact-page .contact-info-card { min-height: 90px; }
+  .contact-page .contact-whatsapp-card { min-height: 90px; }
+}
