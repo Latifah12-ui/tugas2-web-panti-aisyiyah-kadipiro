@@ -20,6 +20,8 @@ from .throttles import DonasiThrottle, PesanThrottle
 
 
 class ProfilView(APIView):
+    serializer_class = ProfilSerializer
+
     def get(self, request):
         obj = Profil.objects.first()
         if obj is None:
