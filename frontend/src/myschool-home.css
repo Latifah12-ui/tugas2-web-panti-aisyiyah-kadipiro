@@ -16376,10 +16376,10 @@ body:has(main.myschool-page) #root main.myschool-page .home-page > .home-news .n
 
   body:has(main.myschool-page) #root header.sprout-header.mobile-nav-active .navmenu > ul {
     position: fixed !important;
-    inset: 76px 12px auto !important;
+    inset: 76px 12px auto auto !important;
     z-index: 1102 !important;
     display: flex !important;
-    width: auto !important;
+    width: min(180px, calc(100vw - 24px)) !important;
     height: auto !important;
     max-height: calc(100vh - 92px) !important;
     max-height: calc(100dvh - 92px) !important;
@@ -16387,7 +16387,7 @@ body:has(main.myschool-page) #root main.myschool-page .home-page > .home-news .n
     align-items: stretch !important;
     gap: 2px !important;
     margin: 0 !important;
-    padding: 8px !important;
+    padding: 6px !important;
     overflow-x: hidden !important;
     overflow-y: auto !important;
     border: 1px solid #dce7e3 !important;
@@ -16403,13 +16403,13 @@ body:has(main.myschool-page) #root main.myschool-page .home-page > .home-news .n
 
   body:has(main.myschool-page) #root header.sprout-header.mobile-nav-active .navmenu > ul > li > a {
     display: flex !important;
-    min-height: 46px !important;
+    min-height: 40px !important;
     align-items: center !important;
     justify-content: flex-start !important;
-    padding: 10px 14px !important;
+    padding: 8px 10px !important;
     border-radius: 10px !important;
     color: #17366b !important;
-    font-size: 1rem !important;
+    font-size: 14px !important;
     text-align: left !important;
   }
 
