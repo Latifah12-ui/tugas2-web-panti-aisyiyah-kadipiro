@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link, NavLink, Outlet } from "react-router-dom";
+import { useFetch } from "../hooks.js";
 
 const NAMA_PANTI = "Panti Asuhan Yatim Putri 'Aisyiyah II Kadipiro";
 
@@ -10,6 +11,10 @@ const FOOTER_MENU = MENU.filter(([to]) => to !== "/");
 export default function Layout() {
   const [open, setOpen] = useState(false);
   const [logoAvailable, setLogoAvailable] = useState(true);
+  const profilState = useFetch("/profil/");
+  const tautanState = useFetch("/tautan/");
+  const profil = profilState.data;
+  const telepon = profil?.telepon?.split(/[\/,]/).map((item) => item.trim()).filter(Boolean) || [];
 
   return (
     <>
@@ -44,15 +49,35 @@ export default function Layout() {
               </ul>
             </section>
             <section className="footer-col">
-              <h2 className="footer-heading">Persyarikatan</h2>
+              <h2 className="footer-heading">Tautan Terkait</h2>
               <ul className="footer-links">
-                <li><a href="https://muhammadiyah.or.id/" target="_blank" rel="noreferrer">Persyarikatan Muhammadiyah</a></li>
-                <li><a href="https://aisyiyah-surakarta.or.id/" target="_blank" rel="noreferrer">PDA Kota Surakarta</a></li>
+                {tautanState.loading && <li className="footer-description" role="status">Memuat tautan…</li>}
+                {tautanState.error && <li className="footer-description" role="status">Tautan terkait belum dapat dimuat.</li>}
+                {tautanState.data?.map((item) => (
+                  <li key={item.id}>
+                    <a href={item.url} target="_blank" rel="noreferrer">{item.nama}</a>
+                  </li>
+                ))}
+                {!tautanState.loading && !tautanState.error && !tautanState.data?.length && (
+                  <li className="footer-description">Belum ada tautan terkait.</li>
+                )}
               </ul>
             </section>
             <section className="footer-col">
               <h2 className="footer-heading">Hubungi Kami</h2>
-              <address className="footer-address">Jalan Tulang Bawang Utara No. 41, Kadipiro, Banjarsari, Surakarta</address>
+              {profilState.loading && <p className="footer-description" role="status">Memuat kontak…</p>}
+              {profilState.error && <p className="footer-description" role="status">Kontak belum dapat dimuat.</p>}
+              {profil && (
+                <>
+                  {profil.alamat && <address className="footer-address">{profil.alamat}</address>}
+                  <ul className="footer-links footer-contact-links">
+                    {telepon.map((nomor) => (
+                      <li key={nomor}><a href={`tel:${nomor.replace(/[^\d+]/g, "")}`}>{nomor}</a></li>
+                    ))}
+                    {profil.email && <li><a href={`mailto:${profil.email}`}>{profil.email}</a></li>}
+                  </ul>
+                </>
+              )}
             </section>
           </div>
           <p className="footer-disclaimer">Situs ini dibuat untuk tugas kuliah Informatika Universitas Muhammadiyah Surakarta dan bukan situs resmi Panti Asuhan Yatim Putri 'Aisyiyah II Kadipiro.</p>
