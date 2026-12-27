@@ -5,7 +5,7 @@ WORKDIR /app
 COPY pyproject.toml uv.lock ./
 RUN uv sync --frozen --no-dev --no-install-project
 COPY . .
-RUN SECRET_KEY= DEBUG=False python manage.py collectstatic --noinput
+RUN SECRET_KEY="$(python -c 'import secrets; print(secrets.token_urlsafe(48))')" DEBUG=False python manage.py collectstatic --noinput
 RUN useradd --create-home app && mkdir -p /app/media && chown -R app:app /app/media
 USER app
 EXPOSE 8000

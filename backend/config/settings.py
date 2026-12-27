@@ -15,7 +15,7 @@ def env_list(name, default=""):
 
 
 DEBUG = os.environ.get("DEBUG", "False").lower() == "true"
-SECRET_KEY = os.environ.get("SECRET_KEY") or ("" if DEBUG else None)
+SECRET_KEY = os.environ.get("SECRET_KEY")
 if not SECRET_KEY:
     raise ImproperlyConfigured("SECRET_KEY wajib diatur di produksi.")
 
