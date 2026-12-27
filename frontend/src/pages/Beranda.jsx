@@ -1,4 +1,4 @@
-﻿import { useLayoutEffect } from "react";
+import { useLayoutEffect } from "react";
 import { Link } from "react-router-dom";
 import { useFetch, useTitle } from "../hooks.js";
 import { fmtTanggal } from "../components/Status.jsx";
@@ -39,7 +39,7 @@ function BerandaSection({ path, judul, eyebrow, itemName, tautan, className = ""
       <div className="container">
         <div className="home-section-action">
           <Link className="section-link" to={tautan}>
-            Semua {itemName} <span className={itemName === "layanan" ? "section-link-arrow" : undefined} aria-hidden="true">{itemName === "layanan" ? ">" : "→"}</span>
+            Semua {itemName} <span className={itemName === "layanan" ? "section-link-arrow" : undefined} aria-hidden="true">&rarr;</span>
           </Link>
         </div>
         {state.loading ? <p className="state">Memuat {itemName}…</p>
@@ -129,14 +129,32 @@ function HomeStory() {
 
 function HighlightStats() {
   const items = [
-    { value: "27+", label: "Anak Asuh Dibina", detail: "Anak-anak yatim dan dhuafa yang kami bina", icon: "bi-people" },
-    { value: "11+", label: "Pengurus Aktif", detail: "Pengurus dan relawan yang berdedikasi", icon: "bi-award" },
-    { value: "5+", label: "Program & Kegiatan", detail: "Program pendidikan, keagamaan dan sosial", icon: "bi-calendar-event" },
-    { value: "14+", label: "Donatur & Sahabat", detail: "Sahabat baik yang telah percaya dan mendukung", icon: "bi-heart" },
-    { value: "4054", label: "Total Pengunjung", detail: "Orang yang mengunjungi website ini", icon: "bi-globe" },
+    { value: "1996", label: "Tahun Berdiri", detail: "Berdiri sejak 25 Desember 1996.", icon: "bi-calendar-heart" },
+    { value: "A", label: "Akreditasi LKSA", detail: "Memperoleh predikat akreditasi Sangat Baik.", icon: "bi-patch-check" },
+    { value: "10", label: "Mitra Kerja Sama", detail: "Terhubung dengan berbagai lembaga pendidikan dan sosial.", icon: "bi-people" },
+    { value: "3", label: "Program Kerja", detail: "Program jangka pendek, menengah, dan panjang.", icon: "bi-list-check" },
+    { value: "9+", label: "Fokus Pelayanan", detail: "Pengasuhan, pendidikan, kesehatan, perlindungan, dan pengembangan anak.", icon: "bi-heart-pulse" },
+  ];
+  const partners = [
+    "SD Muhammadiyah 22 Sruni Surakarta",
+    "SMP Muhammadiyah 2 Surakarta",
+    "SMK Muhammadiyah 4 Surakarta",
+    "SMK Muhammadiyah 5 Surakarta",
+    "SMK Negeri 7 Surakarta",
+    "Universitas Muhammadiyah Surakarta (Prodi PGSD)",
+    "Universitas Muhammadiyah PKU Surakarta",
+    "Universitas ‘Aisyiyah Kota Surakarta",
+    "Lembaga Koordinasi Kesejahteraan Sosial Kota Surakarta",
+    "Forum Lembaga Kesejahteraan Sosial Anak",
+  ];
+  const activityPartners = [
+    "LazisMu",
+    "BPVP Surakarta",
+    "UNISRI Surakarta",
+    "Majelis Ekonomi dan Ketenagakerjaan PDA Kota Surakarta",
   ];
   return (
-    <section className="home-overview-card" aria-label="Informasi dan afiliasi panti">
+    <section className="home-overview-card" aria-label="Statistik panti dan mitra kerja sama">
       <div className="home-impact-stats" aria-label="Informasi penting tentang panti">
         {items.map((item) => (
           <div className="home-impact-stat" key={item.label}>
@@ -148,11 +166,26 @@ function HighlightStats() {
         ))}
       </div>
       <div className="home-affiliations" aria-labelledby="home-affiliations-title">
-        <h2 id="home-affiliations-title">Didukung &amp; berafiliasi dengan</h2>
-        <div className="home-affiliation-grid">
-          {["Muhammadiyah", "Lazismu", "Universitas Negeri Padang"].map((organization) => (
-            <div className="home-affiliation-card" key={organization}>{organization}</div>
+        <h2 id="home-affiliations-title">Mitra dan Jejaring Kolaborasi</h2>
+        <p className="home-affiliations-intro">Bersama berbagai lembaga pendidikan dan sosial, kami membangun kolaborasi untuk mendukung pengasuhan serta masa depan anak.</p>
+        <ul className="home-affiliation-grid" aria-label="Mitra kerja sama">
+          {partners.map((organization) => (
+            <li className="home-affiliation-card" key={organization}>
+              <i className="bi bi-building" aria-hidden="true" />
+              <span>{organization}</span>
+            </li>
           ))}
+        </ul>
+        <div className="home-activity-partners">
+          <h3>Mitra Kegiatan</h3>
+          <ul className="home-affiliation-grid home-activity-partner-grid" aria-label="Mitra kegiatan">
+            {activityPartners.map((organization) => (
+              <li className="home-affiliation-card" key={organization}>
+                <i className="bi bi-people" aria-hidden="true" />
+                <span>{organization}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>
@@ -302,10 +335,10 @@ export default function Beranda() {
                 <Link className="program-card featured-program" to={`/layanan/${featured.slug}`}>
                   <div className="card-image"><img src={programImage(featured)} alt={featured.nama} loading="lazy" /></div>
                   <div className="card-content">
-                    <div className="program-category">Program</div>
+                    <div className="program-category">Program Layanan</div>
                     <h3>{featured.nama}</h3>
                     <p>{featured.ringkasan}</p>
-                    <div className="card-footer"><span className="learn-more">Lihat program</span></div>
+                    <div className="card-footer"><span className="learn-more">Lihat program layanan</span></div>
                   </div>
                 </Link>
                   {rest.length > 0 && <div className="programs-list">
@@ -313,10 +346,10 @@ export default function Beranda() {
                     <Link className="program-card program-item" to={`/layanan/${item.slug}`} key={item.id}>
                       <div className="card-image"><img src={programImage(item)} alt={item.nama} loading="lazy" /></div>
                       <div className="card-content">
-                        <div className="program-category">Program</div>
+                        <div className="program-category">Program Layanan</div>
                         <h3>{item.nama}</h3>
                         <p>{item.ringkasan}</p>
-                        <div className="card-footer"><span className="learn-more">Lihat program</span></div>
+                        <div className="card-footer"><span className="learn-more">Lihat program layanan</span></div>
                       </div>
                     </Link>
                   ))}
