@@ -9296,6 +9296,808 @@ body:has(main.myschool-page) #root .home-page .home-affiliation-card {
   }
 }
 
+/* Final overrides: compact, consistent service cards. */
+body:has(main.myschool-page) #root .home-page > .home-layanan .programs-showcase {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 18px !important;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan .programs-list {
+  display: contents !important;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan .featured-program,
+body:has(main.myschool-page) #root .home-page > .home-layanan .program-item {
+  min-height: 0;
+  padding: 0 !important;
+  box-sizing: border-box;
+  border-radius: 16px;
+  box-shadow: 0 8px 22px rgba(17, 37, 47, .11);
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan .featured-program .card-image,
+body:has(main.myschool-page) #root .home-page > .home-layanan .program-item .card-image {
+  width: 100% !important;
+  height: 145px !important;
+  flex-basis: 145px !important;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan .featured-program .card-content,
+body:has(main.myschool-page) #root .home-page > .home-layanan .program-item .card-content {
+  padding: 14px 16px 16px !important;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan .featured-program .program-category,
+body:has(main.myschool-page) #root .home-page > .home-layanan .program-item .program-category {
+  margin-bottom: 5px;
+  font-size: .7rem;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan .featured-program h3,
+body:has(main.myschool-page) #root .home-page > .home-layanan .program-item h3 {
+  margin-bottom: 7px;
+  font-size: 1rem !important;
+  line-height: 1.3;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan .featured-program p,
+body:has(main.myschool-page) #root .home-page > .home-layanan .program-item p {
+  font-size: .86rem;
+  line-height: 1.45;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan .featured-program .card-footer,
+body:has(main.myschool-page) #root .home-page > .home-layanan .program-item .card-footer {
+  padding-top: 10px;
+  font-size: .86rem;
+}
+
+@media (max-width: 900px) {
+  body:has(main.myschool-page) #root .home-page > .home-layanan .programs-showcase {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 600px) {
+  body:has(main.myschool-page) #root .home-page > .home-layanan .programs-showcase {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  body:has(main.myschool-page) #root .home-page > .home-layanan .featured-program .card-image,
+  body:has(main.myschool-page) #root .home-page > .home-layanan .program-item .card-image {
+    height: 160px !important;
+    flex-basis: 160px !important;
+  }
+}
+
+/* Match the Cerita keseharian heading to Layanan dan pembinaan. */
+body:has(main.myschool-page) #root .home-page > .home-moments .section-title {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  text-align: center !important;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-moments .section-title h2 {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto 12px !important;
+  text-align: center;
+  color: #075b43 !important;
+  background: none !important;
+  -webkit-text-fill-color: #075b43 !important;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-moments .section-title h2::before {
+  display: none !important;
+  content: none !important;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-moments .section-title h2::after {
+  width: 78px !important;
+  height: 3px !important;
+  left: 50% !important;
+  right: auto !important;
+  margin: 0 !important;
+  background: #f4c943 !important;
+  transform: translateX(-50%) !important;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-moments .section-title.moments-heading {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  margin-bottom: 34px;
+  padding: 0 0 4px;
+  text-align: center !important;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-moments .moments-heading-icon {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 10px;
+  place-items: center;
+  border-radius: 50%;
+  background: #e2f1e8;
+  color: #07865d;
+  font-size: 18px;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-moments .moments-heading-label {
+  margin-bottom: 8px;
+  color: #07865d;
+  font-size: .76rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-moments .moments-heading h2 {
+  margin: 0 0 7px !important;
+  color: #075b43 !important;
+  font-size: clamp(1.7rem, 3vw, 2.2rem);
+  font-weight: 700;
+  letter-spacing: -.025em;
+  line-height: 1.2;
+  text-align: center !important;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-moments .moments-heading h2::before {
+  display: none !important;
+  content: none !important;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-moments .moments-heading p {
+  margin: 0 !important;
+  color: #718078;
+  font-size: 1rem;
+  line-height: 1.5;
+  text-align: center !important;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-moments .moments-heading p::after {
+  display: none;
+  content: none;
+}
+
+/* Compact, consistent service cards. */
+body:has(main.myschool-page) #root .home-page > .home-layanan .programs-showcase {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 18px !important;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan .programs-list {
+  display: contents !important;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan .featured-program,
+body:has(main.myschool-page) #root .home-page > .home-layanan .program-item {
+  min-height: 0;
+  border-radius: 16px;
+  box-shadow: 0 8px 22px rgba(17, 37, 47, .11);
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan .featured-program .card-image,
+body:has(main.myschool-page) #root .home-page > .home-layanan .program-item .card-image {
+  height: 145px;
+  flex-basis: 145px;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan .featured-program .card-content,
+body:has(main.myschool-page) #root .home-page > .home-layanan .program-item .card-content {
+  padding: 14px 16px 16px;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan .featured-program .program-category,
+body:has(main.myschool-page) #root .home-page > .home-layanan .program-item .program-category {
+  margin-bottom: 5px;
+  font-size: .7rem;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan .featured-program h3,
+body:has(main.myschool-page) #root .home-page > .home-layanan .program-item h3 {
+  margin-bottom: 7px;
+  font-size: 1rem;
+  line-height: 1.3;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan .featured-program p,
+body:has(main.myschool-page) #root .home-page > .home-layanan .program-item p {
+  font-size: .86rem;
+  line-height: 1.45;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan .featured-program .card-footer,
+body:has(main.myschool-page) #root .home-page > .home-layanan .program-item .card-footer {
+  padding-top: 10px;
+  font-size: .86rem;
+}
+
+@media (max-width: 900px) {
+  body:has(main.myschool-page) #root .home-page > .home-layanan .programs-showcase {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 600px) {
+  body:has(main.myschool-page) #root .home-page > .home-layanan .programs-showcase {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  body:has(main.myschool-page) #root .home-page > .home-layanan .featured-program .card-image,
+  body:has(main.myschool-page) #root .home-page > .home-layanan .program-item .card-image {
+    height: 160px;
+    flex-basis: 160px;
+  }
+}
+
+/* Keep every service card aligned with the same image and content layout. */
+body:has(main.myschool-page) #root .home-page > .home-layanan .programs-showcase {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 22px;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan .programs-list {
+  display: contents;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan .featured-program,
+body:has(main.myschool-page) #root .home-page > .home-layanan .program-item {
+  display: flex;
+  min-width: 0;
+  height: 100%;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #d5e0da;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .14);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan .featured-program:hover,
+body:has(main.myschool-page) #root .home-page > .home-layanan .program-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 38px rgba(0, 0, 0, .22);
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan .featured-program .card-image,
+body:has(main.myschool-page) #root .home-page > .home-layanan .program-item .card-image {
+  width: 100%;
+  height: 190px;
+  flex: 0 0 190px;
+  overflow: hidden;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan .featured-program .card-image img,
+body:has(main.myschool-page) #root .home-page > .home-layanan .program-item .card-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .35s ease;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan .featured-program:hover .card-image img,
+body:has(main.myschool-page) #root .home-page > .home-layanan .program-item:hover .card-image img {
+  transform: scale(1.045);
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan .featured-program .card-content,
+body:has(main.myschool-page) #root .home-page > .home-layanan .program-item .card-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 20px 22px 22px;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan .featured-program .program-category,
+body:has(main.myschool-page) #root .home-page > .home-layanan .program-item .program-category {
+  margin-bottom: 8px;
+  color: #159568;
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan .featured-program h3,
+body:has(main.myschool-page) #root .home-page > .home-layanan .program-item h3 {
+  margin: 0 0 10px;
+  color: #173f78;
+  font-size: clamp(1.05rem, 1.3vw, 1.25rem);
+  font-weight: 750 !important;
+  line-height: 1.35;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan .featured-program p,
+body:has(main.myschool-page) #root .home-page > .home-layanan .program-item p {
+  margin: 0;
+  color: #64748b;
+  font-size: .95rem;
+  line-height: 1.55;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan .featured-program .card-footer,
+body:has(main.myschool-page) #root .home-page > .home-layanan .program-item .card-footer {
+  margin-top: auto;
+  padding-top: 16px;
+  color: #07865d;
+  font-weight: 650;
+}
+
+@media (max-width: 900px) {
+  body:has(main.myschool-page) #root .home-page > .home-layanan .programs-showcase {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  body:has(main.myschool-page) #root .home-page > .home-layanan .programs-showcase {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  body:has(main.myschool-page) #root .home-page > .home-layanan .featured-program .card-image,
+  body:has(main.myschool-page) #root .home-page > .home-layanan .program-item .card-image {
+    height: 175px;
+    flex-basis: 175px;
+  }
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan > .container:last-child {
+  display: flex;
+  flex-direction: column;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan > .container:last-child > .home-section-action {
+  order: 2;
+  justify-content: center;
+  margin: 26px 0 0;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan > .container:last-child > .featured-programs-wrapper {
+  order: 1;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan {
+  background: #fff !important;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan .featured-programs-wrapper {
+  width: min(calc(100% - 48px), 1160px);
+  margin-inline: auto;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan .programs-showcase {
+  display: grid;
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+  align-items: stretch;
+  gap: 24px;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan .featured-program {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #d5e0da;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .16);
+  text-decoration: none;
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan .featured-program .card-image {
+  height: 230px;
+  overflow: hidden;
+  background: #eef4ef;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan .featured-program .card-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .4s ease;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan .featured-program .card-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 22px 24px 24px;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan .featured-program .card-content h3 {
+  margin: 4px 0 10px;
+  color: #17366b;
+  font-size: 1.25rem;
+  font-weight: 750;
+  line-height: 1.35;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan .featured-program .card-content p {
+  margin: 0 0 18px;
+  color: #63706a;
+  line-height: 1.6;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan .programs-list {
+  display: grid;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan .program-item {
+  min-width: 0;
+  min-height: 0;
+  padding: 18px;
+  gap: 16px;
+  border: 1px solid #d5e0da;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .16);
+  text-decoration: none;
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan .program-item .item-visual {
+  width: 104px;
+  height: 104px;
+  flex: 0 0 104px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #eef4ef;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan .program-item .item-visual img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .4s ease;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan .program-item .item-details h4 {
+  margin: 2px 0 7px;
+  color: #17366b;
+  font-size: 1.02rem;
+  font-weight: 750;
+  line-height: 1.35;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan .program-item .item-details p {
+  margin: 0 0 9px;
+  color: #68746e;
+  font-size: .88rem;
+  line-height: 1.5;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan .featured-program:hover,
+body:has(main.myschool-page) #root .home-page > .home-layanan .program-item:hover {
+  transform: translateY(-5px);
+  border-color: rgba(21, 149, 104, .48);
+  box-shadow: 0 20px 38px rgba(0, 0, 0, .22);
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan .featured-program:hover .card-image img,
+body:has(main.myschool-page) #root .home-page > .home-layanan .program-item:hover .item-visual img {
+  transform: scale(1.045);
+}
+
+@media (max-width: 900px) {
+  body:has(main.myschool-page) #root .home-page > .home-layanan .programs-showcase {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body:has(main.myschool-page) #root .home-page > .home-layanan .programs-list {
+    grid-template-rows: none;
+  }
+}
+
+@media (max-width: 600px) {
+  body:has(main.myschool-page) #root .home-page > .home-layanan .featured-programs-wrapper {
+    width: min(calc(100% - 32px), 520px);
+  }
+
+  body:has(main.myschool-page) #root .home-page > .home-layanan .featured-program .card-image {
+    height: 190px;
+  }
+
+  body:has(main.myschool-page) #root .home-page > .home-layanan .featured-program .card-content {
+    padding: 18px;
+  }
+
+  body:has(main.myschool-page) #root .home-page > .home-layanan .program-item {
+    gap: 12px;
+    padding: 14px;
+  }
+
+  body:has(main.myschool-page) #root .home-page > .home-layanan .program-item .item-visual {
+    width: 76px;
+    height: 76px;
+    flex-basis: 76px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body:has(main.myschool-page) #root .home-page > .home-layanan .featured-program,
+  body:has(main.myschool-page) #root .home-page > .home-layanan .featured-program .card-image img,
+  body:has(main.myschool-page) #root .home-page > .home-layanan .program-item,
+  body:has(main.myschool-page) #root .home-page > .home-layanan .program-item .item-visual img {
+    transition: none;
+  }
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan .section-title {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  text-align: center !important;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan .section-title h2 {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto 12px !important;
+  text-align: center;
+  color: #075b43 !important;
+  background: none !important;
+  -webkit-text-fill-color: #075b43 !important;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan .section-title h2::before {
+  display: none !important;
+  content: none !important;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan .section-title h2::after {
+  width: 78px !important;
+  height: 3px !important;
+  left: 50% !important;
+  right: auto !important;
+  margin: 0 !important;
+  background: #f4c943 !important;
+  transform: translateX(-50%) !important;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan .section-title p {
+  margin: 0 !important;
+  text-align: center !important;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan .section-title h2 {
+  margin-bottom: 4px !important;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan .section-title h2::after {
+  display: none !important;
+  content: none !important;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan .section-title p {
+  position: relative;
+  padding-bottom: 15px;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan .section-title p::after {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 98px;
+  height: 3px;
+  background: #f4c943;
+  content: "";
+  transform: translateX(-50%);
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan .section-title {
+  position: relative;
+  align-items: flex-start !important;
+  padding-left: 16px !important;
+  text-align: left !important;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan .section-title h2 {
+  position: relative;
+  margin: 0 0 4px !important;
+  padding-left: 0;
+  text-align: left !important;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan .section-title h2::before {
+  display: none !important;
+  content: none !important;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan .section-title h2::after,
+body:has(main.myschool-page) #root .home-page > .home-layanan .section-title p::after {
+  display: none !important;
+  content: none !important;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan .section-title p {
+  margin: 0 !important;
+  padding: 0 !important;
+  text-align: left !important;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan .section-title::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 4px;
+  min-height: 100%;
+  border-radius: 3px;
+  background: #f4c943;
+  content: "";
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan .section-title {
+  align-items: center !important;
+  padding-left: 0 !important;
+  text-align: center !important;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan .section-title::before {
+  display: none !important;
+  content: none !important;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan .section-title .section-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 14px;
+  color: #087b5c;
+  font-size: .88rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan .section-title .section-kicker-icon {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 50%;
+  background: #e0f0e7;
+  color: #087b5c;
+  font-size: 16px;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan .section-title h2 {
+  margin: 0 0 10px !important;
+  padding: 0 !important;
+  color: #075b43 !important;
+  font-size: clamp(1.7rem, 3vw, 2.2rem);
+  font-weight: 600;
+  letter-spacing: -.025em;
+  line-height: 1.2;
+  text-align: center !important;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan .section-title h2::before,
+body:has(main.myschool-page) #root .home-page > .home-layanan .section-title h2::after,
+body:has(main.myschool-page) #root .home-page > .home-layanan .section-title p::after {
+  display: none !important;
+  content: none !important;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan .section-title p {
+  margin: 0 !important;
+  padding: 0 !important;
+  color: #738091;
+  font-size: 1.02rem;
+  line-height: 1.5;
+  text-align: center !important;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan > .container:last-child > .home-section-action {
+  order: 0 !important;
+  justify-content: flex-end !important;
+  margin: 0 0 18px !important;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan .home-section-action .section-link {
+  min-height: 54px !important;
+  gap: 14px !important;
+  padding: 6px 8px 6px 22px !important;
+  border: 0 !important;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #075b43, #159568) !important;
+  color: #fff !important;
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+  box-shadow: 0 8px 20px rgba(7, 91, 67, .2);
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan .home-section-action .section-link-arrow {
+  width: 40px !important;
+  height: 40px !important;
+  background: rgba(255, 255, 255, .2);
+  font-weight: 700;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan .home-section-action .section-link {
+  min-height: 0 !important;
+  gap: 8px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: #087b5c !important;
+  font-size: 1rem !important;
+  font-weight: 650 !important;
+  box-shadow: none !important;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan .home-section-action .section-link-arrow {
+  display: inline !important;
+  width: auto !important;
+  height: auto !important;
+  padding: 0;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: inherit !important;
+  font-size: 1.15rem !important;
+  line-height: 1;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan .home-section-action .section-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: 0 !important;
+  border-radius: 0;
+  background: transparent !important;
+  color: #087b5c !important;
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.2;
+  text-decoration: none;
+  box-shadow: none;
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan .home-section-action .section-link-arrow {
+  display: inline;
+  width: auto;
+  height: auto;
+  place-items: unset;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 1.15rem;
+  transition: transform .2s ease, background-color .2s ease;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan .home-section-action .section-link:hover,
+body:has(main.myschool-page) #root .home-page > .home-layanan .home-section-action .section-link:focus-visible {
+  transform: translateY(-1px);
+  border-color: transparent !important;
+  background: transparent !important;
+  color: #075b43 !important;
+  box-shadow: none;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan .home-section-action .section-link:hover .section-link-arrow,
+body:has(main.myschool-page) #root .home-page > .home-layanan .home-section-action .section-link:focus-visible .section-link-arrow {
+  transform: translateX(3px);
+  background: rgba(255, 255, 255, .26);
+}
+
 body:has(main.myschool-page) #root .home-page section.cerita .cerita-grid {
   grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr) !important;
   align-items: center;
@@ -9357,7 +10159,7 @@ body:has(main.myschool-page) #root .home-page section.cerita .cerita-foto-card i
 }
 
 body:has(main.myschool-page) #root .home-page section.cerita {
-  background: rgba(21, 149, 104, .08) !important;
+  background: rgba(23, 54, 107, .08) !important;
 }
 
 /* Center and narrow the overview card on wide screens. */
@@ -10214,9 +11016,264 @@ body:has(main.myschool-page) main.myschool-page > .home-page > .home-agenda {
   background: #edf4ef !important;
 }
 
+body:has(main.myschool-page) #root .home-page > .home-agenda {
+  background: #fff !important;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-agenda > .section-title.agenda-heading {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 28px;
+  padding: 0 0 8px;
+  text-align: center !important;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-agenda > .section-title.agenda-heading .section-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 12px;
+  color: #087b5c;
+  font-size: .82rem;
+  font-weight: 650;
+  letter-spacing: .09em;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-agenda > .section-title.agenda-heading .section-kicker-icon {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 50%;
+  background: #e2f1e8;
+  color: #087b5c;
+  font-size: 16px;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-agenda > .section-title.agenda-heading h2 {
+  margin: 0 0 8px;
+  padding: 0 0 12px;
+  color: #075b43 !important;
+  font-size: clamp(1.7rem, 3vw, 2.2rem);
+  font-weight: 750;
+  letter-spacing: -.025em;
+  line-height: 1.2;
+  text-align: center !important;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-agenda > .section-title.agenda-heading h2::before {
+  display: none !important;
+  content: none !important;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-agenda > .section-title.agenda-heading h2::after {
+  bottom: 0;
+  width: 54px;
+  height: 3px;
+  border-radius: 3px;
+  background: #f4c943 !important;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-agenda > .section-title.agenda-heading p {
+  margin: 0;
+  color: #718078;
+  font-size: 1rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-agenda .event-card {
+  min-height: 166px;
+  padding: 0 !important;
+  border: 1px solid #e2e9e5;
+  border-radius: 14px;
+  box-shadow: 0 8px 22px rgba(17, 37, 47, .08);
+}
+
+body:has(main.myschool-page) #root .home-page > .home-agenda .event-date {
+  flex: 0 0 82px;
+  min-width: 82px;
+  padding: 14px 9px;
+  background: #148257;
+  color: #fff;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-agenda .row > [class*="col"]:nth-child(3n + 2) .event-date {
+  background: #245b9a;
+  color: #fff;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-agenda .row > [class*="col"]:nth-child(3n) .event-date {
+  background: #f3cf58;
+  color: #173f78;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-agenda .event-date .month {
+  font-family: inherit !important;
+  font-size: .78rem !important;
+  font-style: normal !important;
+  font-weight: 700;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-agenda .event-date .day {
+  margin: 4px 0;
+  font-size: 1.65rem;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-agenda .event-date .year {
+  font-size: .75rem;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-agenda .event-content {
+  min-width: 0;
+  padding: 16px 18px !important;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-agenda .agenda-title-italic {
+  margin: 0 0 6px;
+  color: #173f78 !important;
+  font-family: inherit !important;
+  font-size: 1.08rem !important;
+  font-style: normal !important;
+  font-weight: 700 !important;
+  line-height: 1.32 !important;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-agenda .agenda-description-italic {
+  margin: 0 0 10px;
+  color: #64748b !important;
+  font-family: inherit !important;
+  font-size: .86rem;
+  font-style: normal !important;
+  line-height: 1.45;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-agenda .event-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px 14px;
+  color: #68768a;
+  font-size: .8rem;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-agenda .agenda-meta-italic {
+  font-family: inherit !important;
+  font-size: inherit;
+  font-style: normal !important;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-agenda > .section-title {
+  position: relative;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-agenda > .section-title > .section-link {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  margin: 0;
+  padding: 8px 9px 8px 20px;
+  border: 0 !important;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #075b43, #159568) !important;
+  color: #fff !important;
+  font-size: .94rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  box-shadow: 0 8px 20px rgba(7, 91, 67, .2);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-agenda > .section-title > .section-link .section-link-arrow {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .18);
+  color: #fff;
+  font-size: 1.1rem;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-agenda > .section-title > .section-link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 13px 26px rgba(7, 91, 67, .28);
+}
+
 body:has(main.myschool-page) main.myschool-page > .home-page > .home-moments,
 body:has(main.myschool-page) main.myschool-page > .home-page > .home-news {
   background: #fff !important;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-news > .section-title {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 28px;
+  padding: 0 0 8px;
+  text-align: center !important;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-news > .section-title .section-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 12px;
+  color: #087b5c;
+  font-size: .82rem;
+  font-weight: 650;
+  letter-spacing: .09em;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-news > .section-title .section-kicker-icon {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 50%;
+  background: #e2f1e8;
+  color: #087b5c;
+  font-size: 16px;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-news > .section-title h2 {
+  margin: 0 0 8px;
+  padding: 0 0 12px;
+  color: #075b43 !important;
+  font-size: clamp(1.7rem, 3vw, 2.2rem);
+  font-weight: 750;
+  letter-spacing: -.025em;
+  line-height: 1.2;
+  text-align: center !important;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-news > .section-title h2::before {
+  display: none !important;
+  content: none !important;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-news > .section-title h2::after {
+  bottom: 0;
+  width: 54px;
+  height: 3px;
+  border-radius: 3px;
+  background: #f4c943 !important;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-news > .section-title p {
+  margin: 0;
+  color: #718078;
+  font-size: 1rem;
+  line-height: 1.5;
+  text-align: center;
 }
 
 body:has(main.myschool-page) main.myschool-page > .home-page .section-title {
@@ -10388,6 +11445,166 @@ body:has(main.myschool-page) main.myschool-page > .home-page .home-moments .desc
   line-height: 1.65;
 }
 
+body:has(main.myschool-page) #root .home-page > .home-moments > .container:not(.section-title) > .row {
+  align-items: center;
+  --bs-gutter-x: 42px;
+  --bs-gutter-y: 32px;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-moments .content-wrapper {
+  max-width: 460px;
+  margin: 0 auto;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-moments .content-wrapper .section-tag {
+  margin-bottom: 14px;
+  color: #07865d;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-moments .content-wrapper h2 {
+  margin: 0 0 12px;
+  color: #075b43;
+  font-size: clamp(1.8rem, 3vw, 2.35rem);
+  font-weight: 750;
+  letter-spacing: -.035em;
+  line-height: 1.18;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-moments .description {
+  margin: 0;
+  color: #66766d;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-moments .visual-grid {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, .9fr);
+  grid-template-rows: repeat(2, minmax(150px, 190px));
+  gap: 14px;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-moments .visual-grid .main-visual {
+  grid-row: 1 / 3;
+  min-height: 0;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-moments .visual-grid .secondary-visuals {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr) !important;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  grid-auto-flow: row;
+  gap: 14px;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-moments .visual-grid .overlay-badge {
+  top: auto !important;
+  right: auto !important;
+  bottom: 12px !important;
+  left: 12px !important;
+  width: fit-content !important;
+  height: auto !important;
+  padding: 10px 14px;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-moments .visual-grid :is(.main-visual, .small-visual) {
+  min-width: 0;
+  min-height: 0;
+  border-radius: 16px;
+  box-shadow: 0 10px 26px rgba(17, 57, 37, .12);
+}
+
+body:has(main.myschool-page) #root .home-page > .home-moments .visual-grid :is(.main-visual img, .small-visual img) {
+  min-height: 0;
+  height: 100%;
+  object-fit: cover;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-moments .highlights-section {
+  margin-top: 42px;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-moments .highlight-card {
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid #e2e9e5;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 8px 22px rgba(17, 37, 47, .08);
+  transition: transform .22s ease, box-shadow .22s ease;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-moments .highlight-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px rgba(17, 37, 47, .14);
+}
+
+body:has(main.myschool-page) #root .home-page > .home-moments .highlight-image {
+  height: 180px;
+  overflow: hidden;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-moments .highlight-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .3s ease;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-moments .highlight-card:hover .highlight-image img {
+  transform: scale(1.035);
+}
+
+body:has(main.myschool-page) #root .home-page > .home-moments .highlight-content {
+  padding: 16px 18px;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-moments .highlight-content h5 {
+  margin: 0;
+  color: #173f78;
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.45;
+}
+
+@media (max-width: 767px) {
+  body:has(main.myschool-page) #root .home-page > .home-moments .visual-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, .8fr);
+    grid-template-rows: repeat(2, minmax(125px, 160px));
+  }
+
+  body:has(main.myschool-page) #root .home-page > .home-moments .highlights-section {
+    margin-top: 28px;
+  }
+
+  body:has(main.myschool-page) #root .home-page > .home-moments .highlight-image {
+    height: 160px;
+  }
+}
+
+@media (max-width: 520px) {
+  body:has(main.myschool-page) #root .home-page > .home-moments .visual-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 260px auto;
+  }
+
+  body:has(main.myschool-page) #root .home-page > .home-moments .visual-grid .main-visual {
+    grid-row: auto;
+  }
+
+  body:has(main.myschool-page) #root .home-page > .home-moments .visual-grid .secondary-visuals {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: 150px;
+  }
+}
+
 body:has(main.myschool-page) main.myschool-page > .home-page .visual-grid :is(.main-visual, .small-visual) {
   position: relative;
   overflow: hidden;
@@ -10493,6 +11710,246 @@ body:has(main.myschool-page) main.myschool-page > .home-page .post-box .post-tit
 body:has(main.myschool-page) main.myschool-page > .home-page .post-box p {
   color: #5d6c62;
   line-height: 1.6;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-news .news-magazine-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(300px, .8fr);
+  align-items: stretch;
+  gap: 18px;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-news .news-featured {
+  display: block;
+  height: 100%;
+  min-height: 400px;
+  padding: 0;
+  border-radius: 16px;
+  background: #e5ede8;
+  box-shadow: 0 10px 28px rgba(17, 57, 37, .09);
+}
+
+body:has(main.myschool-page) #root .home-page > .home-news .news-featured-image {
+  position: relative;
+  height: 100%;
+  min-height: 400px;
+  min-height: 0;
+  aspect-ratio: auto;
+  overflow: hidden;
+  border-radius: inherit;
+  background: linear-gradient(135deg, #dce9e1, #eef3ef);
+}
+
+body:has(main.myschool-page) #root .home-page > .home-news .news-featured-image::after {
+  position: absolute;
+  inset: 25% 0 0;
+  background: linear-gradient(180deg, transparent, rgba(6, 34, 24, .82));
+  content: "";
+}
+
+body:has(main.myschool-page) #root .home-page > .home-news .news-featured-image > img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform .35s ease;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-news .news-featured:hover .news-featured-image > img {
+  transform: scale(1.035);
+}
+
+body:has(main.myschool-page) #root .home-page > .home-news .news-featured-overlay {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 18px 24px;
+  color: #fff;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-news .news-featured-label {
+  margin-bottom: 8px;
+  color: #f4d45f;
+  font-size: .72rem;
+  font-weight: 750;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-news .news-featured-overlay .meta {
+  margin: 0 0 6px;
+  color: rgba(255, 255, 255, .82);
+  font-size: .82rem;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-news .news-featured-overlay .meta .post-date {
+  color: rgba(255, 255, 255, .92) !important;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-news .news-featured-overlay .post-title {
+  max-width: 820px;
+  margin: 0 0 4px;
+  color: #fff;
+  font-size: clamp(1.2rem, 1.8vw, 1.55rem);
+  font-weight: 700;
+  line-height: 1.25;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, .38);
+}
+
+body:has(main.myschool-page) #root .home-page > .home-news .news-featured-overlay p {
+  max-width: 820px;
+  margin: 0;
+  color: rgba(255, 255, 255, .9);
+  font-size: .86rem;
+  line-height: 1.4;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, .32);
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-news .news-support-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-news .news-support-card {
+  display: grid;
+  min-height: 190px;
+  grid-template-columns: minmax(118px, .72fr) minmax(0, 1.3fr);
+  grid-template-rows: auto auto 1fr;
+  align-content: center;
+  align-items: center;
+  column-gap: 14px;
+  row-gap: 5px;
+  height: 100%;
+  padding: 12px;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(17, 57, 37, .08);
+  transition: transform .22s ease, box-shadow .22s ease;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-news .news-support-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(17, 57, 37, .14);
+}
+
+body:has(main.myschool-page) #root .home-page > .home-news .news-support-card .post-img {
+  height: 100%;
+  min-height: 160px;
+  grid-column: 1;
+  grid-row: 1 / 4;
+  aspect-ratio: auto;
+  border-radius: 10px;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-news .news-support-card .post-img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-news .news-support-card .post-title {
+  margin: 0 !important;
+  color: #173f78;
+  font-size: .98rem;
+  font-weight: 700;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-news .news-support-card > :not(.post-img) {
+  grid-column: 2;
+  margin-right: 0 !important;
+  margin-left: 0 !important;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-news .news-support-card .meta {
+  grid-row: 1;
+  align-self: end;
+  font-size: .78rem;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-news .news-support-card .post-title {
+  grid-row: 2;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-news .news-support-card p {
+  grid-row: 3;
+  margin-bottom: 0;
+  font-size: .84rem;
+  line-height: 1.45;
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+@media (max-width: 900px) {
+  body:has(main.myschool-page) #root .home-page > .home-news .news-magazine-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body:has(main.myschool-page) #root .home-page > .home-news .news-featured,
+  body:has(main.myschool-page) #root .home-page > .home-news .news-featured-image {
+    min-height: 300px;
+  }
+
+  body:has(main.myschool-page) #root .home-page > .home-news .news-support-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
+  }
+
+  body:has(main.myschool-page) #root .home-page > .home-news .news-support-card {
+    display: block;
+    min-height: 0;
+    padding: 0 0 14px;
+  }
+
+  body:has(main.myschool-page) #root .home-page > .home-news .news-support-card .post-img {
+    height: 150px;
+    min-height: 0;
+  }
+
+  body:has(main.myschool-page) #root .home-page > .home-news .news-support-card > :not(.post-img) {
+    margin-right: 16px !important;
+    margin-left: 16px !important;
+  }
+}
+
+@media (max-width: 600px) {
+  body:has(main.myschool-page) #root .home-page > .home-news .news-featured-image {
+    height: 240px;
+    min-height: 240px;
+    aspect-ratio: auto;
+  }
+
+  body:has(main.myschool-page) #root .home-page > .home-news .news-featured-overlay {
+    padding: 18px;
+  }
+
+  body:has(main.myschool-page) #root .home-page > .home-news .news-featured-overlay p {
+    display: none;
+  }
+
+  body:has(main.myschool-page) #root .home-page > .home-news .news-support-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body:has(main.myschool-page) #root .home-page > .home-news .news-support-card .post-img {
+    height: 125px;
+  }
 }
 
 body:has(main.myschool-page) main.myschool-page > .home-page .event-card {
@@ -11227,5 +12684,79 @@ body:has(main.myschool-page) #root .home-page .home-affiliation-card {
   body:has(main.myschool-page) #root .home-page .home-impact-stats {
     gap: 22px 12px;
     padding-bottom: 14px;
+  }
+}
+
+/* Service cards: compact and uniform. */
+body:has(main.myschool-page) #root .home-page > .home-layanan .programs-showcase {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 18px !important;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan .programs-list {
+  display: contents !important;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan .featured-program,
+body:has(main.myschool-page) #root .home-page > .home-layanan .program-item {
+  min-height: 0;
+  padding: 0 !important;
+  box-sizing: border-box;
+  border-radius: 16px;
+  box-shadow: 0 8px 22px rgba(17, 37, 47, .11);
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan .featured-program .card-image,
+body:has(main.myschool-page) #root .home-page > .home-layanan .program-item .card-image {
+  width: 100% !important;
+  height: 145px !important;
+  flex-basis: 145px !important;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan .featured-program .card-content,
+body:has(main.myschool-page) #root .home-page > .home-layanan .program-item .card-content {
+  padding: 14px 16px 16px !important;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan .featured-program .program-category,
+body:has(main.myschool-page) #root .home-page > .home-layanan .program-item .program-category {
+  margin-bottom: 5px;
+  font-size: .7rem;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan .featured-program h3,
+body:has(main.myschool-page) #root .home-page > .home-layanan .program-item h3 {
+  margin-bottom: 7px;
+  font-size: 1rem !important;
+  line-height: 1.3;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan .featured-program p,
+body:has(main.myschool-page) #root .home-page > .home-layanan .program-item p {
+  font-size: .86rem;
+  line-height: 1.45;
+}
+
+body:has(main.myschool-page) #root .home-page > .home-layanan .featured-program .card-footer,
+body:has(main.myschool-page) #root .home-page > .home-layanan .program-item .card-footer {
+  padding-top: 10px;
+  font-size: .86rem;
+}
+
+@media (max-width: 900px) {
+  body:has(main.myschool-page) #root .home-page > .home-layanan .programs-showcase {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 600px) {
+  body:has(main.myschool-page) #root .home-page > .home-layanan .programs-showcase {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  body:has(main.myschool-page) #root .home-page > .home-layanan .featured-program .card-image,
+  body:has(main.myschool-page) #root .home-page > .home-layanan .program-item .card-image {
+    height: 160px !important;
+    flex-basis: 160px !important;
   }
 }
