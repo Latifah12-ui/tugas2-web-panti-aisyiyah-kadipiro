@@ -36,7 +36,11 @@ export default function Kontak() {
     </label>);
 
   return (<section className="contact section contact-page"><div className="container">
-    <h1>Kontak</h1>
+    <header className="contact-page-heading">
+      <span className="contact-page-eyebrow">Kami siap membantu</span>
+      <h1>Hubungi Panti</h1>
+      <p>Silakan hubungi pengurus atau kirim pesan melalui formulir. Kami akan membantu menjawab pertanyaan Anda.</p>
+    </header>
     <Status state={profil}>{(p) => (
       <div className="contact-info-grid" aria-label="Informasi kontak panti">
         <article className="contact-info-card">
