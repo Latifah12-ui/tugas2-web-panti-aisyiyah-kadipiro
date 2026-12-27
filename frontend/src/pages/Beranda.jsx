@@ -11,17 +11,36 @@ const LAYANAN_PHOTOS = [
   { image: "/layanan/logmart/logmart-interior-1.jpeg", alt: "Lorong rak produk di Toko LOGMart", caption: "Rak produk di bagian dalam toko." },
 ];
 
+function programImage(item) {
+  if (item.gambar) return item.gambar;
+  const identity = `${item.slug || ""} ${item.nama || ""}`.toLowerCase();
+  if (identity.includes("keterampilan") || identity.includes("potensi")) {
+    return "/layanan/keterampilan/keterampilan-bros.jpeg";
+  }
+  if (identity.includes("pendidikan") || identity.includes("karakter") || identity.includes("ibadah")) {
+    return "/berita/pembelajaran-ibadah-dan-akhlaq/suasana-belajar-1.jpeg";
+  }
+  if (identity.includes("pengasuhan") || identity.includes("perlindungan")) {
+    return "/berita/shoja-doa-bersama/kebersamaan-1.jpeg";
+  }
+  return "/layanan/tapak-suci/latihan-3.jpeg";
+}
+
 function BerandaSection({ path, judul, eyebrow, itemName, tautan, className = "", children }) {
   const state = useFetch(path);
   return (
     <section className={`section ${className}`}>
       <div className="container section-title">
-        <h2>{judul}</h2>
-        <p>{eyebrow}</p>
+        {itemName === "layanan" && <div className="section-kicker"><span className="section-kicker-icon"><i className="bi bi-heart-pulse" aria-hidden="true" /></span><span>Komitmen Kami</span></div>}
+        {itemName === "berita" && <div className="section-kicker"><span className="section-kicker-icon"><i className="bi bi-newspaper" aria-hidden="true" /></span><span>Kabar Panti</span></div>}
+        <h2>{itemName === "layanan" ? "Layanan dan Pembinaan" : judul}</h2>
+        <p>{itemName === "layanan" ? "Mendukung anak melalui kasih sayang, pendidikan, dan pembinaan berkelanjutan." : itemName === "berita" ? "Kabar dan informasi terbaru seputar kegiatan panti." : eyebrow}</p>
       </div>
       <div className="container">
         <div className="home-section-action">
-          <Link className="section-link" to={tautan}>Semua {itemName} <span aria-hidden="true">&#8594;</span></Link>
+          <Link className="section-link" to={tautan}>
+            Semua {itemName} <span className={itemName === "layanan" ? "section-link-arrow" : undefined} aria-hidden="true">{itemName === "layanan" ? ">" : "→"}</span>
+          </Link>
         </div>
         {state.loading ? <p className="state">Memuat {itemName}…</p>
           : state.error ? <p className="state error">Data {itemName} belum dapat dimuat.</p>
@@ -148,17 +167,14 @@ function HomeMoments() {
   ];
   return (
     <section id="students-life-block" className="students-life-block section home-moments" aria-label="Kegiatan dan keseharian">
-      <div className="container section-title"><h2>Cerita keseharian</h2></div>
+      <div className="container section-title moments-heading">
+        <span className="moments-heading-icon"><i className="bi bi-camera" aria-hidden="true" /></span>
+        <div className="moments-heading-label">Ruang tumbuh dan belajar</div>
+        <h2>Ruang untuk tumbuh, belajar, dan berbagi</h2>
+      </div>
       <div className="container">
-        <div className="row align-items-center g-5">
-          <div className="col-lg-6">
-            <div className="content-wrapper">
-              <div className="section-tag">Ruang tumbuh dan belajar</div>
-              <h2>Ruang untuk tumbuh, belajar, dan berbagi</h2>
-              <p className="description">Tumbuh dengan pendampingan</p>
-            </div>
-          </div>
-          <div className="col-lg-6">
+        <div className="row g-4">
+          <div className="col-12">
             <div className="visual-grid">
               <div className="main-visual">
                 <img src={moments[0].image} alt={moments[0].title} className="img-fluid" loading="lazy" />
@@ -193,18 +209,30 @@ function HomeMoments() {
 }
 
 function HomeNewsCards({ items }) {
+  const [featured, ...supporting] = items;
   return (
-    <div className="row gy-5">
-      {items.map((item) => (
-        <div className="col-xl-4 col-md-6" key={item.id}>
-          <Link className="post-box" to={`/berita/${item.slug}`}>
+    <div className="news-magazine-layout">
+      <Link className="post-box news-featured" to={`/berita/${featured.slug}`}>
+        <div className="news-featured-image">
+          {featured.gambar_sampul && <img src={featured.gambar_sampul} alt={featured.judul} loading="lazy" />}
+          <div className="news-featured-overlay">
+            <span className="news-featured-label">Berita terbaru</span>
+            <div className="meta"><span className="post-date">{fmtTanggal(featured.tanggal_terbit)}</span></div>
+            <h3 className="post-title">{featured.judul}</h3>
+            <p>{featured.ringkasan}</p>
+          </div>
+        </div>
+      </Link>
+      {supporting.length > 0 && <div className="news-support-grid">
+        {supporting.map((item) => (
+          <Link className="post-box news-support-card" to={`/berita/${item.slug}`} key={item.id}>
             {item.gambar_sampul && <div className="post-img"><img src={item.gambar_sampul} className="img-fluid" alt={item.judul} loading="lazy" /></div>}
             <div className="meta"><span className="post-date">{fmtTanggal(item.tanggal_terbit)}</span></div>
             <h3 className="post-title">{item.judul}</h3>
             <p>{item.ringkasan}</p>
           </Link>
-        </div>
-      ))}
+        ))}
+      </div>}
     </div>
   );
 }
@@ -214,10 +242,11 @@ function HomeAgendaSection({ state }) {
   const items = allItems;
   return (
     <section className="section events home-agenda">
-      <div className="container section-title">
-        <h2>Agenda mendatang</h2>
-        <p>Jangan lewatkan</p>
-        {allItems.length === 0 && <Link className="section-link" to="/agenda">Semua agenda <span aria-hidden="true">&#8594;</span></Link>}
+      <div className="container section-title agenda-heading">
+        <div className="section-kicker"><span className="section-kicker-icon"><i className="bi bi-calendar-event" aria-hidden="true" /></span><span>Jadwal Kegiatan</span></div>
+        <h2>Agenda Mendatang</h2>
+        <p>Ikuti berbagai kegiatan dan aktivitas yang akan datang.</p>
+        {allItems.length === 0 && <Link className="section-link" to="/agenda">Semua agenda <span className="section-link-arrow" aria-hidden="true">&gt;</span></Link>}
       </div>
       <div className="container">
         {state.loading ? <p className="state">Memuat agenda…</p>
@@ -264,14 +293,14 @@ export default function Beranda() {
       <HomeHero />
       <HighlightStats />
       <HomeStory />
-      <BerandaSection path="/layanan/" judul="Layanan dan pembinaan" eyebrow="Apa yang kami jalankan" itemName="layanan" tautan="/layanan" className="home-layanan featured-programs">
+      <BerandaSection path="/layanan/" judul="Layanan dan pembinaan" eyebrow="Membangun lingkungan yang mendukung setiap potensi anak." itemName="layanan" tautan="/layanan" className="home-layanan featured-programs">
         {(items) => {
           const [featured, ...rest] = items;
           return (
             <div className="featured-programs-wrapper">
               <div className="programs-showcase">
                 <Link className="program-card featured-program" to={`/layanan/${featured.slug}`}>
-                  <div className="card-image">{featured.gambar ? <img src={featured.gambar} alt={featured.nama} loading="lazy" /> : <div className="service-image-fallback" aria-hidden="true"><i className="bi bi-book-half" /></div>}</div>
+                  <div className="card-image"><img src={programImage(featured)} alt={featured.nama} loading="lazy" /></div>
                   <div className="card-content">
                     <div className="program-category">Program</div>
                     <h3>{featured.nama}</h3>
@@ -279,21 +308,24 @@ export default function Beranda() {
                     <div className="card-footer"><span className="learn-more">Lihat program</span></div>
                   </div>
                 </Link>
-                {rest.length > 0 && <div className="programs-list">
-                {rest.map((item) => (
-                  <Link className="program-item" to={`/layanan/${item.slug}`} key={item.id}>
-                    <div className="item-visual">{item.gambar ? <img src={item.gambar} alt={item.nama} loading="lazy" /> : <div className="service-image-fallback" aria-hidden="true"><i className="bi bi-book-half" /></div>}</div>
-                    <div className="item-details"><div className="item-category">Program</div><h4>{item.nama}</h4><p>{item.ringkasan}</p><div className="item-info"><span>Lihat program</span></div></div>
-                    <div className="item-action"><i className="bi bi-arrow-right-circle" aria-hidden="true" /></div>
-                  </Link>
-                ))}
+                  {rest.length > 0 && <div className="programs-list">
+                  {rest.map((item) => (
+                    <Link className="program-card program-item" to={`/layanan/${item.slug}`} key={item.id}>
+                      <div className="card-image"><img src={programImage(item)} alt={item.nama} loading="lazy" /></div>
+                      <div className="card-content">
+                        <div className="program-category">Program</div>
+                        <h3>{item.nama}</h3>
+                        <p>{item.ringkasan}</p>
+                        <div className="card-footer"><span className="learn-more">Lihat program</span></div>
+                      </div>
+                    </Link>
+                  ))}
                 </div>}
               </div>
             </div>
           );
         }}
       </BerandaSection>
-      <HomeMoments />
       <BerandaSection path="/berita/?page=1" judul="Berita terbaru" eyebrow="Kabar panti" itemName="berita" tautan="/berita" className="home-news recent-news">
         {(items) => <HomeNewsCards items={items} />}
       </BerandaSection>
