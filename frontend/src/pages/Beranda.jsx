@@ -86,6 +86,54 @@ function HomeHero() {
     </section>
   );
 }
+function HomeAffiliations() {
+  const partners = [
+    { name: "SD Muhammadiyah 22 Sruni Surakarta" },
+    { name: "SMP Muhammadiyah 2 Surakarta", logo: "https://smpmuh2ska.sch.id/wp-content/uploads/2022/12/LogoCroped3.png" },
+    { name: "SMK Muhammadiyah 4 Surakarta", logo: "https://smkmuh4ska.sch.id/wp-content/uploads/2020/05/logobaru_kecil-1.png" },
+    { name: "SMK Muhammadiyah 5 Surakarta", logo: "https://smkmuh5surakarta.sch.id/assets/img/logosmk.png" },
+    { name: "SMK Negeri 7 Surakarta", logo: "https://smkn7surakarta.sch.id/wp-content/uploads/2026/01/Logo-SMKN-7.png" },
+    { name: "Universitas Muhammadiyah Surakarta (Prodi PGSD)", logo: "https://www.ums.ac.id/__gambars__/uploads/logo/logo-with-text.png" },
+    { name: "Universitas Muhammadiyah PKU Surakarta", logo: "https://sistem.lldikti6.id/data/logo/061081.jpg" },
+    { name: "Universitas 'Aisyiyah Kota Surakarta", logo: "https://sistem.lldikti6.id/data/logo/061057.jpg" },
+    { name: "Lembaga Koordinasi Kesejahteraan Sosial Kota Surakarta" },
+    { name: "Forum Lembaga Kesejahteraan Sosial Anak" },
+  ];
+  const activityPartners = [
+    { name: "LazisMu", logo: "https://lazismu.org/wp-content/uploads/2025/04/logo-lazismu-300x158.png" },
+    { name: "BPVP Surakarta", logo: "https://bpvpsurakarta.kemnaker.go.id/wp-content/uploads/2026/01/Logo-BPVP-Surakarta-01.svg" },
+    { name: "UNISRI Surakarta", logo: "https://fisip.unisri.ac.id/wp-content/uploads/2025/04/logo-unisri.png" },
+    { name: "Majelis Ekonomi dan Ketenagakerjaan PDA Kota Surakarta" },
+  ];
+  const renderPartner = (organization, fallbackIcon) => (
+    <li className="home-affiliation-item" key={organization.name}>
+      {organization.logo ? (
+        <img src={organization.logo} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" />
+      ) : (
+        <i className={fallbackIcon} aria-hidden="true" />
+      )}
+      <span>{organization.name}</span>
+    </li>
+  );
+
+  return (
+    <section className="home-partners-card" aria-label="Mitra dan jejaring kolaborasi">
+      <div className="home-affiliations" aria-labelledby="home-affiliations-title">
+        <h2 id="home-affiliations-title">Mitra dan Jejaring Kolaborasi</h2>
+        <p className="home-affiliations-intro">Bersama berbagai lembaga pendidikan dan sosial, kami membangun kolaborasi untuk mendukung pengasuhan serta masa depan anak.</p>
+        <ul className="home-affiliation-grid" aria-label="Mitra kerja sama">
+          {partners.map((organization) => renderPartner(organization, "bi bi-building"))}
+        </ul>
+        <div className="home-activity-partners">
+          <h3>Mitra Kegiatan</h3>
+          <ul className="home-affiliation-grid home-activity-partner-grid" aria-label="Mitra kegiatan">
+            {activityPartners.map((organization) => renderPartner(organization, "bi bi-people"))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
 function HomeStory() {
   return (
     <section className="cerita" aria-labelledby="home-story-title">
@@ -135,26 +183,8 @@ function HighlightStats() {
     { value: "3", label: "Program Kerja", detail: "Program jangka pendek, menengah, dan panjang.", icon: "bi-list-check" },
     { value: "9+", label: "Fokus Pelayanan", detail: "Pengasuhan, pendidikan, kesehatan, perlindungan, dan pengembangan anak.", icon: "bi-heart-pulse" },
   ];
-  const partners = [
-    "SD Muhammadiyah 22 Sruni Surakarta",
-    "SMP Muhammadiyah 2 Surakarta",
-    "SMK Muhammadiyah 4 Surakarta",
-    "SMK Muhammadiyah 5 Surakarta",
-    "SMK Negeri 7 Surakarta",
-    "Universitas Muhammadiyah Surakarta (Prodi PGSD)",
-    "Universitas Muhammadiyah PKU Surakarta",
-    "Universitas ‘Aisyiyah Kota Surakarta",
-    "Lembaga Koordinasi Kesejahteraan Sosial Kota Surakarta",
-    "Forum Lembaga Kesejahteraan Sosial Anak",
-  ];
-  const activityPartners = [
-    "LazisMu",
-    "BPVP Surakarta",
-    "UNISRI Surakarta",
-    "Majelis Ekonomi dan Ketenagakerjaan PDA Kota Surakarta",
-  ];
   return (
-    <section className="home-overview-card" aria-label="Statistik panti dan mitra kerja sama">
+    <section className="home-overview-card" aria-label="Statistik panti">
       <div className="home-impact-stats" aria-label="Informasi penting tentang panti">
         {items.map((item) => (
           <div className="home-impact-stat" key={item.label}>
@@ -165,29 +195,7 @@ function HighlightStats() {
           </div>
         ))}
       </div>
-      <div className="home-affiliations" aria-labelledby="home-affiliations-title">
-        <h2 id="home-affiliations-title">Mitra dan Jejaring Kolaborasi</h2>
-        <p className="home-affiliations-intro">Bersama berbagai lembaga pendidikan dan sosial, kami membangun kolaborasi untuk mendukung pengasuhan serta masa depan anak.</p>
-        <ul className="home-affiliation-grid" aria-label="Mitra kerja sama">
-          {partners.map((organization) => (
-            <li className="home-affiliation-card" key={organization}>
-              <i className="bi bi-building" aria-hidden="true" />
-              <span>{organization}</span>
-            </li>
-          ))}
-        </ul>
-        <div className="home-activity-partners">
-          <h3>Mitra Kegiatan</h3>
-          <ul className="home-affiliation-grid home-activity-partner-grid" aria-label="Mitra kegiatan">
-            {activityPartners.map((organization) => (
-              <li className="home-affiliation-card" key={organization}>
-                <i className="bi bi-people" aria-hidden="true" />
-                <span>{organization}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
+
     </section>
   );
 }
@@ -272,7 +280,18 @@ function HomeNewsCards({ items }) {
 
 function HomeAgendaSection({ state }) {
   const allItems = getResults(state);
-  const items = allItems;
+  const groupedItems = allItems.reduce((groups, item) => {
+    const date = new Date(item.waktu_mulai);
+    const key = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+    let group = groups.find((entry) => entry.key === key);
+    if (!group) {
+      group = { key, date: eventDateParts(item.waktu_mulai), items: [] };
+      groups.push(group);
+    }
+    group.items.push(item);
+    return groups;
+  }, []).sort((a, b) => a.key.localeCompare(b.key));
+
   return (
     <section className="section events home-agenda">
       <div className="container section-title agenda-heading">
@@ -284,32 +303,48 @@ function HomeAgendaSection({ state }) {
       <div className="container">
         {state.loading ? <p className="state">Memuat agenda…</p>
           : state.error ? <p className="state error">Data agenda belum dapat dimuat.</p>
-            : allItems.length === 0 ? <p className="empty-state">Belum ada agenda.</p>
+            : groupedItems.length === 0 ? <p className="empty-state">Belum ada agenda.</p>
               : <div className="row g-4">
-                {items.map((item) => {
-                  const date = eventDateParts(item.waktu_mulai);
-                  return (
-                    <div className="col-lg-6" key={item.id}>
-                      <article className="event-card">
-                        <div className="event-date"><span className="month">{date.month}</span><span className="day">{date.day}</span><span className="year">{date.year}</span></div>
-                        <div className="event-content">
-                          <h3 className="agenda-title-italic">{item.nama}</h3>
-                          {item.keterangan && <p className="agenda-description-italic">{item.keterangan}</p>}
-                          <div className="event-meta">
-                            <div className="meta-item"><i className="bi bi-clock" aria-hidden="true" /><span className="agenda-meta-italic">{date.time}</span></div>
-                            <div className="meta-item"><i className="bi bi-geo-alt" aria-hidden="true" /><span className="agenda-meta-italic">{item.tempat}</span></div>
-                          </div>
+                {groupedItems.map((group) => (
+                  <div className="col-lg-6" key={group.key}>
+                    <article className="agenda-preview-card">
+                      <header className="agenda-preview-head">
+                        <time className="agenda-preview-date" dateTime={group.key}>
+                          <span>{group.date.month}</span>
+                          <strong>{group.date.day}</strong>
+                          <small>{group.date.year}</small>
+                        </time>
+                        <span className="agenda-preview-status"><i className="bi bi-calendar-check" aria-hidden="true" /> Agenda mendatang</span>
+                      </header>
+                      <div className="agenda-preview-main">
+                        <div className="agenda-preview-items">
+                          {group.items.map((item) => {
+                          const date = eventDateParts(item.waktu_mulai);
+                          return (
+                            <section className="agenda-preview-item" key={item.id}>
+                              <h3>{item.nama}</h3>
+                              {item.keterangan && <p>{item.keterangan}</p>}
+                              <div className="agenda-preview-meta">
+                                <span><i className="bi bi-clock" aria-hidden="true" />{date.time}</span>
+                                {item.tempat && <span><i className="bi bi-geo-alt" aria-hidden="true" />{item.tempat}</span>}
+                              </div>
+                            </section>
+                          );
+                          })}
                         </div>
-                      </article>
-                    </div>
-                  );
-                })}
+
+                      </div>
+                      <footer className="agenda-preview-footer">
+                        <Link to="/agenda">Lihat agenda <i className="bi bi-arrow-right" aria-hidden="true" /></Link>
+                      </footer>
+                    </article>
+                  </div>
+                ))}
               </div>}
       </div>
     </section>
   );
 }
-
 export default function Beranda() {
   const profil = useFetch("/profil/");
   const agenda = useFetch("/agenda/?waktu=akan-datang");
@@ -326,6 +361,7 @@ export default function Beranda() {
       <HomeHero />
       <HighlightStats />
       <HomeStory />
+      <HomeAffiliations />
       <BerandaSection path="/layanan/" judul="Layanan dan pembinaan" eyebrow="Membangun lingkungan yang mendukung setiap potensi anak." itemName="layanan" tautan="/layanan" className="home-layanan featured-programs">
         {(items) => {
           const [featured, ...rest] = items;

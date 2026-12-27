@@ -43,7 +43,7 @@ export default function Layout() {
           <Link to="/" className="logo d-flex align-items-center me-auto me-xl-0">
             <img className="logo-mark-image" src="/logo-panti-aisyiyah.png" alt="Logo Panti Asuhan Yatim Putri Aisyiyah II Kadipiro" />
             <h1 className="sitename sitename-full">{NAMA_PANTI}</h1>
-            <h1 className="sitename sitename-short">PAY Putri 'Aisyiyah II</h1>
+            <h1 className="sitename sitename-short">PAYPA II</h1>
           </Link>
           <nav className="navmenu" aria-label="Navigasi utama">
             <ul ref={navListRef} onClick={() => setOpen(false)}>
