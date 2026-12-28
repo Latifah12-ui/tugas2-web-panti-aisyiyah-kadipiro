@@ -16,5 +16,9 @@ urlpatterns = [
     path("api/", include("website.urls")),
 ]
 if not settings.USE_S3:
-    # media lokal (dev/Docker). Produksi memakai object storage.
-    urlpatterns += [re_path(r"^media/(?P<path>.*)$", serve, {"document_root": settings.MEDIA_ROOT})]
+    # Layani media yang dibundel bersama source saat object storage belum diatur.
+    urlpatterns += [re_path(
+        r"^media/(?P<path>.*)$",
+        serve,
+        {"document_root": settings.MEDIA_ROOT},
+    )]
