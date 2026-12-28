@@ -1,4 +1,11 @@
-const BASE = (import.meta.env.VITE_API_URL || "/api").replace(/\/$/, "");
+const configuredBase = import.meta.env.VITE_API_URL?.trim();
+const defaultBase = import.meta.env.PROD
+  ? "https://panti-aisyiyah-api.vercel.app/api"
+  : "/api";
+const baseWithoutTrailingSlash = (configuredBase || defaultBase).replace(/\/+$/, "");
+const BASE = baseWithoutTrailingSlash.endsWith("/api")
+  ? baseWithoutTrailingSlash
+  : `${baseWithoutTrailingSlash}/api`;
 
 export class ApiError extends Error {
   constructor(status, data) { super(`HTTP ${status}`); this.status = status; this.data = data; }

@@ -21,7 +21,13 @@ if not SECRET_KEY:
 
 ALLOWED_HOSTS = env_list("ALLOWED_HOSTS", "localhost,127.0.0.1")
 CSRF_TRUSTED_ORIGINS = env_list("CSRF_TRUSTED_ORIGINS")
-CORS_ALLOWED_ORIGINS = env_list("CORS_ALLOWED_ORIGINS", "http://localhost:5173,http://localhost:3000")
+CORS_ALLOWED_ORIGINS = sorted(set(
+    env_list("CORS_ALLOWED_ORIGINS", "http://localhost:5173,http://localhost:3000")
+    + [
+        "https://web.aisyiyah2kadipiro.my.id",
+        "https://aisyiyah2kadipiro.my.id",
+    ]
+))
 
 INSTALLED_APPS = [
     "django.contrib.admin", "django.contrib.auth", "django.contrib.contenttypes",
