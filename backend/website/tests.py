@@ -2,12 +2,13 @@ from datetime import timedelta
 from io import BytesIO
 import os
 import tempfile
+from unittest.mock import Mock
 
 from django.contrib import admin
 from django.contrib.auth import get_user_model
 from django.core.cache import cache
 from django.core.files.uploadedfile import SimpleUploadedFile
-from django.test import RequestFactory, SimpleTestCase, override_settings
+from django.test import RequestFactory, SimpleTestCase, TransactionTestCase, override_settings
 from django.utils import timezone
 from PIL import Image
 from rest_framework.test import APITestCase
@@ -34,14 +35,23 @@ class AdminDeletionPermissionTests(SimpleTestCase):
         self.request = RequestFactory().get("/")
         self.request.user = User(is_active=True, is_staff=True, is_superuser=True)
 
-    def test_profile_and_user_accounts_cannot_be_deleted(self):
-        self.assertFalse(admin.site.get_model_admin(Profil).has_delete_permission(self.request))
+    def test_profile_and_content_can_be_deleted_but_user_accounts_cannot(self):
+        self.assertTrue(admin.site.get_model_admin(Profil).has_delete_permission(self.request))
         self.assertFalse(admin.site.get_model_admin(User).has_delete_permission(self.request))
 
     def test_selected_content_can_be_deleted(self):
-        for model in (Berita, Agenda, Layanan, Pengurus, Tautan, KebutuhanDonasi, CaraDonasi, Pesan):
+        for model in (
+            Profil, Berita, Agenda, Layanan, Pengurus, Tautan,
+            KebutuhanDonasi, CaraDonasi, KonfirmasiDonasi, Pesan,
+        ):
             with self.subTest(model=model.__name__):
                 self.assertTrue(admin.site.get_model_admin(model).has_delete_permission(self.request))
+
+    def test_content_list_views_include_permission_checked_delete_links(self):
+        for model in (Profil, Berita, Layanan, Pengurus, Agenda, Pesan, Tautan):
+            with self.subTest(model=model.__name__):
+                model_admin = admin.site.get_model_admin(model)
+                self.assertEqual(model_admin.get_list_display(self.request)[-1].__name__, "delete_link")
 
 
 def make_profil():
@@ -57,6 +67,67 @@ def make_image_upload(width=2, height=2):
     pixels = os.urandom(width * height * 3)
     Image.frombytes("RGB", (width, height), pixels).save(buffer, format="PNG", compress_level=0)
     return SimpleUploadedFile("bukti.png", buffer.getvalue(), content_type="image/png")
+
+
+class MediaFileCleanupTests(TransactionTestCase):
+    def setUp(self):
+        self.field = Layanan._meta.get_field("gambar")
+        self.original_storage = self.field.storage
+        self.storage = Mock()
+        self.field.storage = self.storage
+
+    def tearDown(self):
+        self.field.storage = self.original_storage
+        super().tearDown()
+
+    def make_layanan_with_image(self, nama, filename):
+        return Layanan.objects.create(
+            nama=nama,
+            ringkasan="uji",
+            deskripsi="uji",
+            gambar=f"layanan/{filename}",
+        )
+
+    def test_deleting_content_removes_image_after_database_delete(self):
+        layanan = self.make_layanan_with_image("Layanan hapus", "hapus.png")
+        filename = layanan.gambar.name
+
+        layanan.delete()
+
+        self.assertFalse(Layanan.objects.filter(pk=layanan.pk).exists())
+        self.storage.delete.assert_called_once_with(filename)
+
+    def test_replacing_image_removes_old_file_after_save(self):
+        layanan = self.make_layanan_with_image("Layanan ganti", "lama.png")
+        old_filename = layanan.gambar.name
+
+        layanan.gambar = "layanan/baru.png"
+        layanan.save(update_fields=("gambar",))
+
+        self.assertNotEqual(layanan.gambar.name, old_filename)
+        self.storage.delete.assert_called_once_with(old_filename)
+
+    def test_shared_image_remains_until_last_record_is_deleted_in_bulk(self):
+        first = self.make_layanan_with_image("Layanan pertama", "bersama.png")
+        filename = first.gambar.name
+        second = Layanan.objects.create(
+            nama="Layanan kedua", ringkasan="uji", deskripsi="uji", gambar=filename
+        )
+
+        Layanan.objects.filter(pk=first.pk).delete()
+        self.storage.delete.assert_not_called()
+
+        Layanan.objects.filter(pk=second.pk).delete()
+        self.storage.delete.assert_called_once_with(filename)
+
+    def test_storage_delete_failure_does_not_fail_record_delete(self):
+        layanan = self.make_layanan_with_image("Layanan FTP gagal", "hilang.png")
+        self.storage.delete.side_effect = OSError("simulated missing or unavailable file")
+
+        with self.assertLogs("website.file_cleanup", level="ERROR"):
+            layanan.delete()
+
+        self.assertFalse(Layanan.objects.filter(pk=layanan.pk).exists())
 
 
 def auth(client, user):
