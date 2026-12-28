@@ -81,7 +81,7 @@ if USE_S3:
 
 FTP_STORAGE_LOCATION = os.environ.get("FTP_STORAGE_LOCATION")
 if FTP_STORAGE_LOCATION:
-    STORAGES["default"] = {"BACKEND": "storages.backends.ftp.FTPStorage"}
+    STORAGES["default"] = {"BACKEND": "website.storage.CpanelFTPStorage"}
     MEDIA_URL = "https://media.aisyiyah2kadipiro.my.id/"
 
 REST_FRAMEWORK = {
