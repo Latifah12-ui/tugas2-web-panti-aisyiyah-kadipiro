@@ -3,6 +3,26 @@ import { useFetch, useTitle } from "../hooks.js";
 import Status from "../components/Status.jsx";
 import "./profil-perbaikan.css";
 
+const LEGALITAS = [
+  { title: "Pengesahan badan hukum", number: "AHU-88.AH.01.07 Tahun 2010", detail: "Menteri Hukum dan HAM Republik Indonesia · 23 Juni 2010" },
+  { title: "Surat keputusan", number: "K/162-IK/71/MS", detail: "7 September 1971 · K.H. Dr. Idham Cholid" },
+  { title: "Tanda daftar LKSA", number: "So.11/624/I/2024", detail: "Dinas Sosial Kota Surakarta · Berlaku sampai 18 Januari 2027" },
+  { title: "Akreditasi panti", number: "Peringkat A · Sangat Baik", detail: "Sertifikat 1290.SA-LKSA.A/2024 · Berlaku sampai 6 September 2029" },
+];
+
+const MITRA = [
+  "SD Muhammadiyah 22 Sruni Surakarta",
+  "SMP Muhammadiyah 2 Surakarta",
+  "SMK Muhammadiyah 4 Surakarta",
+  "SMK Muhammadiyah 5 Surakarta",
+  "SMK Negeri 7 Surakarta",
+  "Universitas Muhammadiyah Surakarta · Prodi PGSD",
+  "Universitas Muhammadiyah PKU Surakarta",
+  "Universitas 'Aisyiyah Kota Surakarta",
+  "Lembaga Koordinasi Kesejahteraan Sosial Kota Surakarta",
+  "Forum Lembaga Kesejahteraan Sosial Anak",
+];
+
 const FASILITAS = [
   { src: "/profil/fasilitas/gedung-panti.jpeg", alt: "Tampak depan gedung panti", caption: "Gedung panti" },
   { src: "/profil/fasilitas/masjid-panti.jpeg", alt: "Ruang masjid panti", caption: "Masjid" },
@@ -138,23 +158,14 @@ export default function Profil() {
         </section>}
         
         <section className="profile-details" aria-label="Visi dan misi">
-          {!available(p.visi) && !p.misi_list?.some(available) && <article className="profile-detail-card"><span className="profile-detail-index" aria-hidden="true"><i className="bi bi-info-circle-fill" /></span><h2>Visi &amp; Misi</h2><p>Informasi visi dan misi belum tersedia.</p></article>}
+          {!available(p.visi) && !p.misi_list?.some(available) && <article className="profile-detail-card"><span className="profile-detail-index" aria-hidden="true">01</span><h2>Visi &amp; Misi</h2><p>Informasi visi dan misi belum tersedia.</p></article>}
           {available(p.visi) && <article className="profile-detail-card profile-vision-card">
-            <div className="profile-card-heading">
-              <span className="profile-detail-index" aria-hidden="true"><i className="bi bi-eye-fill" /></span>
-              <h2>Visi</h2>
-            </div>
-            <p>{p.visi}</p>
+            <span className="profile-detail-index" aria-hidden="true">01</span>
+            <h2>Visi</h2><p>{p.visi}</p>
           </article>}
           {p.misi_list?.some(available) && <article className="profile-detail-card profile-mission-card">
-            <div className="profile-card-heading">
-              <span className="profile-detail-index" aria-hidden="true"><i className="bi bi-list-check" /></span>
-              <h2>Misi</h2>
-            </div>
-            <ol>{p.misi_list.filter(available).map((m, i) => <li key={i}>
-              <span className="mission-number" aria-label={`Misi ${i + 1}`}>{i + 1}</span>
-              <span className="mission-text">{m}</span>
-            </li>)}</ol>
+            <span className="profile-detail-index" aria-hidden="true">02</span>
+            <h2>Misi</h2><ol>{p.misi_list.filter(available).map((m, i) => <li key={i}>{m}</li>)}</ol>
           </article>}
         </section>
         
@@ -186,23 +197,35 @@ export default function Profil() {
             <p>{p.sejarah}</p>
           </details>}
         </section>
+        <section className="profile-legalitas" aria-labelledby="profile-legalitas-title">
+          <div className="profile-section-heading">
+            <span className="profile-eyebrow">Dokumen kelembagaan</span>
+            <h2 id="profile-legalitas-title">Legalitas dan akreditasi</h2>
+          </div>
+          <div className="profile-legalitas-grid">
+            {LEGALITAS.map((item) => <article className="profile-legalitas-card" key={item.title}>
+              <h3>{item.title}</h3><strong>{item.number}</strong><p>{item.detail}</p>
+            </article>)}
+          </div>
+        </section>
         <section className="profile-facilities" aria-labelledby="profile-facilities-title">
           <div className="profile-section-heading">
             <span className="profile-eyebrow">Ruang panti</span>
             <h2 id="profile-facilities-title">Fasilitas</h2>
           </div>
           <div className="profile-facilities-grid">
-            {FASILITAS.map((item, index) => <figure className={`profile-facility-card${index === 0 ? " profile-facility-featured" : ""}`} key={item.src}>
-              <a className="profile-facility-link" href={item.src} target="_blank" rel="noopener noreferrer" aria-label={`Buka foto ${item.caption} di tab baru`}>
-                <img src={item.src} alt={item.alt} loading="lazy" />
-                <figcaption>
-                  <span className="facility-caption-icon" aria-hidden="true"><i className={`bi ${["bi-house-heart-fill", "bi-mortarboard-fill", "bi-people-fill", "bi-house-fill", "bi-book-half"][index]}`} /></span>
-                  <span className="facility-caption-copy"><strong>{item.caption}</strong>{index === 0 && <small>Tempat utama kegiatan dan pembinaan anak-anak.</small>}</span>
-                  <span className="facility-caption-arrow" aria-hidden="true"><i className="bi bi-arrow-right" /></span>
-                </figcaption>
-              </a>
+            {FASILITAS.map((item) => <figure className="profile-facility-card" key={item.src}>
+              <img src={item.src} alt={item.alt} loading="lazy" />
+              <figcaption>{item.caption}</figcaption>
             </figure>)}
           </div>
+        </section>
+        <section className="profile-partners" aria-labelledby="profile-partners-title">
+          <div className="profile-section-heading">
+            <span className="profile-eyebrow">Kolaborasi</span>
+            <h2 id="profile-partners-title">Mitra pendidikan dan sosial</h2>
+          </div>
+          <ul>{MITRA.map((partner) => <li key={partner}>{partner}</li>)}</ul>
         </section>
         <StrukturKepengurusan />
       </>;

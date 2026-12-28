@@ -19,9 +19,6 @@ export default function Layout() {
   const tautanState = useFetch("/tautan/");
   const profil = profilState.data;
   const telepon = profil?.telepon?.split(/[\\/,]/).map((item) => item.trim()).filter(Boolean) || [];
-  const instagramLink = tautanState.data?.find((item) => /instagram/i.test(item.nama) || /instagram\.com/i.test(item.url));
-  const nomorWhatsApp = telepon.find((nomor) => /^08\d{8,}$/.test(nomor.replace(/\D/g, "")));
-  const tautanWhatsApp = nomorWhatsApp ? `https://wa.me/62${nomorWhatsApp.replace(/\D/g, "").slice(1)}` : null;
 
   useEffect(() => {
     if (!open) return undefined;
@@ -115,10 +112,10 @@ export default function Layout() {
                 {FOOTER_MENU.map(([to, label]) => <li key={to}><Link to={to}><i className="bi bi-stars footer-link-sparkle" aria-hidden="true" />{label}</Link></li>)}
               </ul>
               <h2 className="footer-heading footer-related-heading">Tautan Terkait</h2>
-              <ul className="footer-links footer-related-links">
+              <ul className="footer-links">
                 {tautanState.loading && <li className="footer-description" role="status">Memuat tautan...</li>}
                 {tautanState.error && <li className="footer-description" role="status">Tautan terkait belum dapat dimuat.</li>}
-                {tautanState.data?.filter((item) => !/instagram/i.test(item.nama) && !/instagram\.com/i.test(item.url)).map((item) => <li key={item.id}><a href={item.url} target="_blank" rel="noreferrer">{item.nama}</a></li>)}
+                {tautanState.data?.map((item) => <li key={item.id}><a href={item.url} target="_blank" rel="noreferrer">{item.nama}</a></li>)}
                 {!tautanState.loading && !tautanState.error && !tautanState.data?.length && <li className="footer-description">Belum ada tautan terkait.</li>}
               </ul>
             </div>
@@ -128,17 +125,16 @@ export default function Layout() {
               {profilState.error && <p className="footer-description" role="status">Kontak belum dapat dimuat.</p>}
               {profil && (
                 <address className="footer-address">
-                  {profil.alamat && <p className="footer-contact-line"><i className="bi bi-geo-alt-fill" aria-hidden="true" /><a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(profil.alamat)}`} target="_blank" rel="noreferrer">{profil.alamat}</a></p>}
-                  {telepon.length > 0 && <p className="footer-contact-line"><i className={`bi ${tautanWhatsApp ? "bi-whatsapp" : "bi-telephone-fill"}`} aria-hidden="true" />{tautanWhatsApp ? <a href={tautanWhatsApp} target="_blank" rel="noreferrer">{telepon.join("/")}</a> : <span>{telepon.map((nomor, index) => <span key={nomor}>{index > 0 && "/"}<a href={`tel:${nomor.replace(/[^\d+]/g, "")}`}>{nomor}</a></span>)}</span>}</p>}
+                  {profil.alamat && <p className="footer-contact-line"><i className="bi bi-geo-alt-fill" aria-hidden="true" /><span>{profil.alamat}</span></p>}
+                  {telepon.map((nomor) => <p className="footer-contact-line" key={nomor}><i className="bi bi-telephone-fill" aria-hidden="true" /><a href={`tel:${nomor.replace(/[^\d+]/g, "")}`}>{nomor}</a></p>)}
                   {profil.email && <p className="footer-contact-line"><i className="bi bi-envelope-fill" aria-hidden="true" /><a href={`mailto:${profil.email}`}>{profil.email}</a></p>}
-                  {instagramLink && <p className="footer-contact-line"><i className="bi bi-instagram" aria-hidden="true" /><a href={instagramLink.url} target="_blank" rel="noreferrer">@aisyiyah_kadipiro2</a></p>}
                 </address>
               )}
             </div>
           </div>
           <p className="footer-disclaimer">Situs ini dibuat untuk tugas kuliah Informatika Universitas Muhammadiyah Surakarta dan bukan situs resmi Panti Asuhan Yatim Putri 'Aisyiyah II Kadipiro.</p>
           <div className="footer-bottom">
-            <p className="footer-copyright">© {new Date().getFullYear()} Panti Asuhan Yatim Putri 'Aisyiyah II Kadipiro.</p>
+            <p className="footer-copyright">© 2026 Panti Asuhan Yatim Putri 'Aisyiyah II Kadipiro.</p>
           </div>
         </div>
       </footer>
