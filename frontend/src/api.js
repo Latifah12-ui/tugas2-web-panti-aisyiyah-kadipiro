@@ -1,15 +1,8 @@
 const configuredBase = import.meta.env.VITE_API_URL?.trim();
-const hostname = typeof window === "undefined" ? "" : window.location.hostname.toLowerCase();
-const useVercelApiProxy = import.meta.env.PROD && (
-  hostname.endsWith(".vercel.app")
-  || hostname === "web.aisyiyah2kadipiro.my.id"
-  || hostname === "aisyiyah2kadipiro.my.id"
-);
 const defaultBase = import.meta.env.PROD
   ? "https://panti-aisyiyah-api.vercel.app/api"
   : "/api";
-const selectedBase = useVercelApiProxy ? "/api" : (configuredBase || defaultBase);
-const baseWithoutTrailingSlash = selectedBase.replace(/\/+$/, "");
+const baseWithoutTrailingSlash = (configuredBase || defaultBase).replace(/\/+$/, "");
 const BASE = baseWithoutTrailingSlash.endsWith("/api")
   ? baseWithoutTrailingSlash
   : `${baseWithoutTrailingSlash}/api`;
