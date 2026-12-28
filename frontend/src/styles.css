@@ -563,6 +563,142 @@ td button { margin: .15rem; }
     min-height: 78px;
   }
 }
+body:has(main.myschool-page) #root main.myschool-page > .profile-page .profile-details > .profile-vision-card {
+  background-color: #176b75 !important;
+  background-image: linear-gradient(125deg, #1b477b 0%, #176b75 100%) !important;
+}
+body:has(main.myschool-page) #root main.myschool-page .profile-page .history-story {
+  width: min(100%, 1040px) !important;
+  max-width: 1040px !important;
+  margin-right: 0 !important;
+  margin-left: 0 !important;
+}
+body:has(main.myschool-page) #root main.myschool-page .profile-page .history-timeline {
+  gap: 42px !important;
+}
+body:has(main.myschool-page) #root main.myschool-page .profile-page .history-timeline .history-timeline-year,
+body:has(main.myschool-page) #root main.myschool-page .profile-page .history-timeline li:nth-child(2) .history-timeline-year {
+  background: linear-gradient(125deg, #173f75 0%, #08765e 100%) !important;
+  color: #fff !important;
+}
+@media (max-width: 600px) {
+  body:has(main.myschool-page) #root main.myschool-page .profile-page .history-timeline {
+    gap: 30px !important;
+  }
+}
+body:has(main.myschool-page) #root main.myschool-page .profile-details .profile-detail-index > .bi {
+  display: block;
+  color: #173f75 !important;
+  font-size: 1.35rem;
+  line-height: 1;
+}
+body:has(main.myschool-page) #root main.myschool-page .profile-page .history-story {
+  border-color: rgba(255, 255, 255, .22) !important;
+  background: linear-gradient(125deg, #173f75 0%, #08765e 100%) !important;
+  box-shadow: 0 12px 28px rgba(15, 57, 76, .16) !important;
+}
+body:has(main.myschool-page) #root main.myschool-page .profile-page .history-story summary,
+body:has(main.myschool-page) #root main.myschool-page .profile-page .history-story p {
+  color: #fff !important;
+}
+body:has(main.myschool-page) #root main.myschool-page .profile-page .history-story summary::marker {
+  color: #f4ce4e !important;
+}
+body:has(main.myschool-page) #root main.myschool-page .profile-page .history-story {
+  padding: 26px 32px !important;
+}
+body:has(main.myschool-page) #root main.myschool-page .profile-page .history-story summary {
+  margin-bottom: 16px;
+}
+body:has(main.myschool-page) #root main.myschool-page .profile-page .history-story p {
+  margin: 0 !important;
+  line-height: 1.65;
+}
+@media (max-width: 600px) {
+  body:has(main.myschool-page) #root main.myschool-page .profile-page .history-story {
+    padding: 20px !important;
+  }
+}
+body:has(main.myschool-page) #root main.myschool-page .profile-details .profile-detail-index > .bi {
+  color: #f4ce4e !important;
+  font-size: 2.35rem !important;
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, .22));
+}
+body:has(main.myschool-page) #root main.myschool-page .profile-page .history-story {
+  width: min(100%, 1040px) !important;
+  max-width: 1040px !important;
+  margin-right: 0 !important;
+  margin-left: 0 !important;
+}
+body:has(main.myschool-page) #root main.myschool-page > .profile-page .profile-details {
+  align-items: start !important;
+  grid-auto-rows: auto !important;
+}
+body:has(main.myschool-page) #root main.myschool-page > .profile-page .profile-details > .profile-vision-card {
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 28px 42px !important;
+}
+body:has(main.myschool-page) #root main.myschool-page > .profile-page .profile-details > .profile-mission-card {
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 30px 42px !important;
+}
+body:has(main.myschool-page) #root main.myschool-page > .profile-page .profile-details > .profile-mission-card ol {
+  gap: 12px !important;
+  margin-top: 12px !important;
+}
+body:has(main.myschool-page) #root main.myschool-page > .profile-page .profile-details > .profile-mission-card li {
+  font-size: .95rem !important;
+  line-height: 1.58 !important;
+}
+@media (max-width: 760px) {
+  body:has(main.myschool-page) #root main.myschool-page > .profile-page .profile-details > .profile-vision-card,
+  body:has(main.myschool-page) #root main.myschool-page > .profile-page .profile-details > .profile-mission-card {
+    padding: 24px !important;
+  }
+}
+body:has(main.myschool-page) #root main.myschool-page .profile-page .history-story {
+  padding: 12px 24px !important;
+}
+body:has(main.myschool-page) #root main.myschool-page .profile-page .history-story:not([open]) summary {
+  margin-bottom: 0 !important;
+}
+body:has(main.myschool-page) #root main.myschool-page .profile-page .history-story[open] {
+  padding-top: 20px !important;
+  padding-bottom: 20px !important;
+}
+body:has(main.myschool-page) #root main.myschool-page .profile-page .history-story[open] summary {
+  margin-bottom: 12px !important;
+}
+body:has(main.myschool-page) #root main.myschool-page .profile-page .profile-motto h2 {
+  background-image: linear-gradient(105deg, #173f75 0%, #08765e 100%) !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: #173f75 !important;
+  font-size: clamp(2rem, 4vw, 3.1rem) !important;
+  font-weight: 800 !important;
+  line-height: 1.18 !important;
+}
+body:has(main.myschool-page) #root main.myschool-page .profile-page .history-story {
+  width: min(100% - clamp(180px, 16vw, 220px), 780px) !important;
+  max-width: 780px !important;
+  margin-left: clamp(180px, 16vw, 220px) !important;
+}
+body:has(main.myschool-page) #root main.myschool-page .profile-page .profile-facilities {
+  margin-top: 84px !important;
+}
+@media (max-width: 600px) {
+  body:has(main.myschool-page) #root main.myschool-page .profile-page .history-story {
+    width: calc(100% - 48px) !important;
+    max-width: none !important;
+    margin-left: 48px !important;
+  }
+  body:has(main.myschool-page) #root main.myschool-page .profile-page .profile-facilities {
+    margin-top: 56px !important;
+  }
+}
 
 @media (max-width: 480px) {
   .header { gap: .5rem; padding-right: .75rem; padding-left: .75rem; }
@@ -6165,3 +6301,91 @@ main.container > section.services-page { width: min(100%, 1120px); margin-inline
 .service-admission-list li::before { position: absolute; top: .72rem; left: .8rem; display: grid; width: 1.7rem; height: 1.7rem; place-items: center; border-radius: 50%; background: #e6f0e5; color: #1c7a3f; content: counter(admissions); font-size: .8rem; font-weight: 800; }
 .service-admission-note { margin: 1rem 0 0; color: #596b78; font-size: .9rem; line-height: 1.6; text-align: center; }
 @media (max-width: 600px) { .service-program-groups { gap: 2.2rem; } .service-admission { border-radius: 18px; } .service-admission-list li { padding-left: 2.8rem; } }
+
+/* Final matched treatment for the profile vision and mission cards. */
+.profile-page .profile-details {
+  align-items: stretch !important;
+}
+.profile-page .profile-details .profile-vision-card,
+.profile-page .profile-details .profile-mission-card {
+  box-sizing: border-box;
+  height: 100% !important;
+  min-height: 0 !important;
+  padding: 30px clamp(28px, 5vw, 68px) !important;
+  border: 1px solid rgba(255, 255, 255, .2) !important;
+  border-radius: 24px !important;
+  background: linear-gradient(125deg, #173f75 0%, #105b5a 62%, #08765e 100%) !important;
+  color: #fff !important;
+}
+.profile-page .profile-details .profile-vision-card::after,
+.profile-page .profile-details .profile-mission-card::after {
+  border-color: rgba(255, 255, 255, .12) !important;
+}
+.profile-page .profile-details .profile-vision-card h2,
+.profile-page .profile-details .profile-mission-card h2,
+.profile-page .profile-details .profile-vision-card > p,
+.profile-page .profile-details .profile-mission-card li {
+  color: #fff !important;
+}
+.profile-page .profile-details .profile-vision-card > p {
+  text-align: justify;
+  text-justify: inter-word;
+}
+@media (max-width: 760px) {
+  .profile-page .profile-details .profile-vision-card,
+  .profile-page .profile-details .profile-mission-card {
+    height: auto !important;
+    padding: 24px !important;
+  }
+}
+
+.profile-page .history-story {
+  width: 100%;
+  max-width: none !important;
+  min-height: 0;
+  padding: 10px 20px !important;
+  border-radius: 18px;
+}
+.profile-page .history-story summary {
+  line-height: 1.4;
+}
+@media (max-width: 600px) {
+  .profile-page .history-story {
+    padding: 10px 14px !important;
+  }
+}
+
+/* Enforce identical sizing and surface on both vision and mission cards. */
+body:has(main.myschool-page) #root main.myschool-page > .profile-page .profile-details {
+  align-items: stretch !important;
+  grid-auto-rows: 1fr;
+}
+body:has(main.myschool-page) #root main.myschool-page > .profile-page .profile-details > .profile-vision-card,
+body:has(main.myschool-page) #root main.myschool-page > .profile-page .profile-details > .profile-mission-card {
+  height: 100% !important;
+  min-height: 100% !important;
+  padding-inline: clamp(28px, 5vw, 68px) !important;
+  border: 1px solid rgba(255, 255, 255, .2) !important;
+  border-radius: 24px !important;
+  background-color: #105b5a !important;
+  background-image: linear-gradient(125deg, #173f75 0%, #105b5a 62%, #08765e 100%) !important;
+  color: #fff !important;
+}
+body:has(main.myschool-page) #root main.myschool-page > .profile-page .profile-details > .profile-vision-card h2,
+body:has(main.myschool-page) #root main.myschool-page > .profile-page .profile-details > .profile-mission-card h2,
+body:has(main.myschool-page) #root main.myschool-page .profile-vision-card > p,
+body:has(main.myschool-page) #root main.myschool-page .profile-mission-card li {
+  color: #fff !important;
+}
+@media (max-width: 760px) {
+  body:has(main.myschool-page) #root main.myschool-page > .profile-page .profile-details > .profile-vision-card,
+  body:has(main.myschool-page) #root main.myschool-page > .profile-page .profile-details > .profile-mission-card {
+    height: auto !important;
+    min-height: 0 !important;
+    padding-inline: 24px !important;
+  }
+}
+body:has(main.myschool-page) #root main.myschool-page > .profile-page .profile-details > .profile-vision-card {
+  background-color: #176b75 !important;
+  background-image: linear-gradient(125deg, #1b477b 0%, #176b75 100%) !important;
+}
