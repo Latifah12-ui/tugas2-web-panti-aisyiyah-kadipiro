@@ -36,6 +36,7 @@ INSTALLED_APPS = [
 ]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "website.middleware.FTPStorageFailureMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
     "corsheaders.middleware.CorsMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
@@ -85,9 +86,16 @@ if USE_S3:
     AWS_DEFAULT_ACL = None
     AWS_QUERYSTRING_AUTH = False
 
-FTP_STORAGE_LOCATION = os.environ.get("FTP_STORAGE_LOCATION")
+FTP_STORAGE_LOCATION = os.environ.get("FTP_STORAGE_LOCATION", "").strip()
+FTP_STORAGE_TIMEOUT = os.environ.get("FTP_STORAGE_TIMEOUT", "60")
 if FTP_STORAGE_LOCATION:
-    STORAGES["default"] = {"BACKEND": "website.storage.CpanelFTPStorage"}
+    STORAGES["default"] = {
+        "BACKEND": "website.storage.CpanelFTPStorage",
+        "OPTIONS": {
+            "location": FTP_STORAGE_LOCATION,
+            "timeout": FTP_STORAGE_TIMEOUT,
+        },
+    }
     MEDIA_URL = "https://media.aisyiyah2kadipiro.my.id/"
 
 REST_FRAMEWORK = {
