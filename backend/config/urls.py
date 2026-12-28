@@ -15,10 +15,11 @@ urlpatterns = [
     path("api/docs/", SpectacularSwaggerView.as_view(url_name="schema"), name="docs"),
     path("api/", include("website.urls")),
 ]
-if not settings.USE_S3:
-    # Layani media yang dibundel bersama source saat object storage belum diatur.
-    urlpatterns += [re_path(
-        r"^media/(?P<path>.*)$",
-        serve,
-        {"document_root": settings.MEDIA_ROOT},
-    )]
+if not settings.USE_S3 and not getattr(settings, "FTP_STORAGE_LOCATION", None):
+    urlpatterns += [
+        re_path(
+            r"^media/(?P<path>.*)$",
+            serve,
+            {"document_root": settings.MEDIA_ROOT},
+        )
+    ]

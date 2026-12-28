@@ -79,6 +79,11 @@ if USE_S3:
     AWS_DEFAULT_ACL = None
     AWS_QUERYSTRING_AUTH = False
 
+FTP_STORAGE_LOCATION = os.environ.get("FTP_STORAGE_LOCATION")
+if FTP_STORAGE_LOCATION:
+    STORAGES["default"] = {"BACKEND": "storages.backends.ftp.FTPStorage"}
+    MEDIA_URL = "https://media.aisyiyah2kadipiro.my.id/"
+
 REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": ["rest_framework_simplejwt.authentication.JWTAuthentication"],
     "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.AllowAny"],
