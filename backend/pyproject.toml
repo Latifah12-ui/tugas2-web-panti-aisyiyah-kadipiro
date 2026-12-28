@@ -15,4 +15,5 @@ dependencies = [
     "gunicorn>=23",
     "whitenoise>=6.8",
     "django-storages[s3]>=1.14",
+    "cloudinary>=1.41",
 ]

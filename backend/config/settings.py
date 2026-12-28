@@ -36,7 +36,6 @@ INSTALLED_APPS = [
 ]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
-    "website.middleware.FTPStorageFailureMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
     "corsheaders.middleware.CorsMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
@@ -73,6 +72,7 @@ MEDIA_URL = "media/"
 MEDIA_ROOT = BASE_DIR / "media"
 
 USE_S3 = bool(os.environ.get("AWS_STORAGE_BUCKET_NAME"))
+USE_CLOUDINARY = bool(os.environ.get("CLOUDINARY_URL", "").strip())
 STORAGES = {
     "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
     "staticfiles": {"BACKEND": "whitenoise.storage.CompressedStaticFilesStorage"},
@@ -86,15 +86,9 @@ if USE_S3:
     AWS_DEFAULT_ACL = None
     AWS_QUERYSTRING_AUTH = False
 
-FTP_STORAGE_LOCATION = os.environ.get("FTP_STORAGE_LOCATION", "").strip()
-FTP_STORAGE_TIMEOUT = os.environ.get("FTP_STORAGE_TIMEOUT", "60")
-if FTP_STORAGE_LOCATION:
+if USE_CLOUDINARY:
     STORAGES["default"] = {
-        "BACKEND": "website.storage.CpanelFTPStorage",
-        "OPTIONS": {
-            "location": FTP_STORAGE_LOCATION,
-            "timeout": FTP_STORAGE_TIMEOUT,
-        },
+        "BACKEND": "website.storage.CloudinaryMediaStorage",
     }
     MEDIA_URL = "https://media.aisyiyah2kadipiro.my.id/"
 

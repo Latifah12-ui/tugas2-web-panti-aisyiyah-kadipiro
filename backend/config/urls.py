@@ -15,7 +15,7 @@ urlpatterns = [
     path("api/docs/", SpectacularSwaggerView.as_view(url_name="schema"), name="docs"),
     path("api/", include("website.urls")),
 ]
-if not settings.USE_S3 and not getattr(settings, "FTP_STORAGE_LOCATION", None):
+if not settings.USE_S3 and not settings.USE_CLOUDINARY:
     urlpatterns += [
         re_path(
             r"^media/(?P<path>.*)$",

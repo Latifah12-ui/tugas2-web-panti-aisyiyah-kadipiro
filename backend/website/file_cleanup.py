@@ -51,8 +51,8 @@ def _delete_if_unreferenced(name, storage, using):
             return
         storage.delete(name)
     except Exception:
-        # on_commit callbacks run after the DB operation. Storage outages or
-        # missing FTP files must not turn a successful admin delete into a 500.
+        # on_commit callbacks run after the DB operation. Storage outages and
+        # missing remote files must not turn a successful admin delete into a 500.
         logger.exception("Could not remove unreferenced media file %s", name)
 
 

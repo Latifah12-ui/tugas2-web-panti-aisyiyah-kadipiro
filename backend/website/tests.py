@@ -121,7 +121,7 @@ class MediaFileCleanupTests(TransactionTestCase):
         self.storage.delete.assert_called_once_with(filename)
 
     def test_storage_delete_failure_does_not_fail_record_delete(self):
-        layanan = self.make_layanan_with_image("Layanan FTP gagal", "hilang.png")
+        layanan = self.make_layanan_with_image("Layanan storage gagal", "hilang.png")
         self.storage.delete.side_effect = OSError("simulated missing or unavailable file")
 
         with self.assertLogs("website.file_cleanup", level="ERROR"):
