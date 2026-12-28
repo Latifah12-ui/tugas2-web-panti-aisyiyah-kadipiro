@@ -26,42 +26,66 @@ const GALERI_LOGMART = [
 ];
 
 const JADWAL_PEMBINAAN = [
-  { day: "Senin", subuh: "Muroja'ah hafalan ¼ juz (28–30); dzikir pagi", maghrib: "Komunikasi dan kedisiplinan", isya: "Talaqi hafalan (ziyadah); belajar mandiri" },
-  { day: "Selasa", subuh: "Muroja'ah hafalan ¼ juz (28–30); dzikir pagi", maghrib: "Ke-'Aisyiyahan", isya: "Tahsin (pekan 1, 2, dan 3); belajar mandiri" },
-  { day: "Rabu", subuh: "Muroja'ah hafalan ¼ juz (28–30); dzikir pagi", maghrib: "Fiqih wanita", isya: "Talaqi hafalan (ziyadah); belajar mandiri" },
-  { day: "Kamis", subuh: "Muroja'ah hafalan ¼ juz (28–30); dzikir pagi", maghrib: "Terjemahan Al-Qur'an", isya: "Talaqi hafalan (ziyadah); belajar mandiri" },
-  { day: "Jumat", subuh: "Muroja'ah hafalan ¼ juz (28–30); dzikir pagi", maghrib: "Pengajian jamaah Masjid 'Aisyiyah", isya: "Belajar mandiri" },
-  { day: "Sabtu", subuh: "Muroja'ah hafalan ¼ juz (28–30); dzikir pagi", maghrib: "Himpunan Putusan Tarjih", isya: "Tapak Suci (pekan 1, 2, dan 3); nonton film Islami" },
-  { day: "Ahad", subuh: "Dzikir pagi; pengajian Ahad pagi", maghrib: "Aqidah dan akhlaq", isya: "Tilawah kelompok halaqah; belajar mandiri" },
+  { day: "Senin", subuh: "Muroja'ah hafalan ¼ juz (28, 29, 30); dzikir pagi", maghrib: "Komunikasi dan kedisiplinan", isya: "Talaqi hafalan (ziyadah); belajar mandiri" },
+  { day: "Selasa", subuh: "Muroja'ah hafalan ¼ juz (28, 29, 30); dzikir pagi", maghrib: "Ke-'Aisyiyahan", isya: "Tahsin (pekan 1, 2, dan 3); belajar mandiri" },
+  { day: "Rabu", subuh: "Muroja'ah hafalan ¼ juz (28, 29, 30); dzikir pagi", maghrib: "Fiqih wanita", isya: "Talaqi hafalan (ziyadah); belajar mandiri" },
+  { day: "Kamis", subuh: "Muroja'ah hafalan ¼ juz (28, 29, 30); dzikir pagi", maghrib: "Terjemahan Al-Qur'an", isya: "Talaqi hafalan (ziyadah); belajar mandiri" },
+  { day: "Jumat", subuh: "Muroja'ah hafalan ¼ juz (28, 29, 30); dzikir pagi", maghrib: "Pengajian jamaah Masjid 'Aisyiyah", isya: "Belajar mandiri" },
+  { day: "Sabtu", subuh: "Muroja'ah hafalan ¼ juz (28, 29, 30); dzikir pagi", maghrib: "Himpunan Putusan Tarjih", isya: "Tapak Suci (pekan 1, 2, dan 3); nonton film Islami" },
+  { day: "Ahad", subuh: "Dzikir pagi; pengajian Ahad pagi", maghrib: "Aqidah dan akhlak", isya: "Tilawah kelompok halaqah; belajar mandiri" },
+];
+
+const KELOMPOK_PROGRAM = [
+  {
+    id: "pendek",
+    judul: "Program jangka pendek",
+    ringkasan: "Pengasuhan sementara yang mengutamakan kebutuhan dasar, kasih sayang, dan perlindungan anak.",
+    slugs: ["pengasuhan-dan-perlindungan-anak"],
+  },
+  {
+    id: "menengah",
+    judul: "Program jangka menengah",
+    ringkasan: "Dukungan keluarga, pendidikan formal, pembinaan karakter, kesehatan, dan kegiatan anak.",
+    slugs: ["pendampingan-keluarga-dan-pendidikan", "pendidikan-dan-pembinaan-karakter", "layanan-kesehatan-dan-konseling", "ekstrakurikuler-tapak-suci"],
+  },
+  {
+    id: "panjang",
+    judul: "Program jangka panjang",
+    ringkasan: "Pengembangan keterampilan, persiapan kerja, dan usaha produktif untuk mendukung kemandirian.",
+    slugs: ["pengembangan-potensi-dan-keterampilan", "usaha-ekonomi-produktif-toko-logmart"],
+  },
+];
+
+const KRITERIA_PENERIMAAN = [
+  "Anak perempuan beragama Islam, berusia 8–13 tahun.",
+  "Yatim, piatu, yatim piatu, atau berasal dari keluarga dengan kondisi ekonomi lemah.",
+  "Termasuk anak yang terdampak masalah keluarga, bencana alam, atau daerah pertikaian.",
+  "Sehat jasmani dan rohani.",
+];
+
+const BERKAS_PENERIMAAN = [
+  "Fotokopi ijazah atau rapor terakhir.",
+  "Fotokopi Kartu Keluarga, akta kelahiran, dan KTP orang tua atau wali.",
+  "Surat keterangan kesehatan dan Surat Keterangan Tidak Mampu.",
+  "Surat keterangan dari PCM, PCA, PRM, atau PRA setempat.",
 ];
 
 function ServiceProgramShowcase({ list }) {
-  const [featured, ...rest] = list;
-  const media = (item, className) => item.gambar
-    ? <img className={className} src={item.gambar} alt={item.nama} loading="lazy" />
-    : <div className="service-image-fallback" aria-hidden="true"><i className="bi bi-book-half" /></div>;
+  const media = (item) => item.gambar
+    ? <img src={item.gambar} alt="" loading="lazy" />
+    : <div className="service-program-placeholder" aria-hidden="true"><i className="bi bi-heart-pulse" /></div>;
   return (
-    <div className="featured-programs-wrapper">
-      <div className="programs-showcase">
-        <Link className="program-card featured-program" to={`/layanan/${featured.slug}`}>
-          <div className="card-image">{media(featured, "img-fluid")}</div>
-          <div className="card-content">
-            <div className="program-category">Program</div>
-            <h3>{featured.nama}</h3>
-            <p>{featured.ringkasan}</p>
-            <div className="card-footer"><span className="learn-more">Lihat program</span></div>
+    <div className="service-program-grid">
+      {list.map((item) => (
+        <Link className="service-program-card" to={`/layanan/${item.slug}`} key={item.id}>
+          <div className="service-program-media">{media(item)}</div>
+          <div className="service-program-body">
+            <h3>{item.nama}</h3>
+            <p>{item.ringkasan}</p>
+            <span className="service-program-link">Selengkapnya <i className="bi bi-arrow-right" aria-hidden="true" /></span>
           </div>
         </Link>
-        {rest.length > 0 && <div className="programs-list">
-          {rest.map((item) => (
-            <Link className="program-item" to={`/layanan/${item.slug}`} key={item.id}>
-              <div className="item-visual">{media(item, "img-fluid")}</div>
-              <div className="item-details"><div className="item-category">Program</div><h4>{item.nama}</h4><p>{item.ringkasan}</p><div className="item-info"><span>Lihat program</span></div></div>
-              <div className="item-action"><i className="bi bi-arrow-right-circle" aria-hidden="true" /></div>
-            </Link>
-          ))}
-        </div>}
-      </div>
+      ))}
     </div>
   );
 }
@@ -94,9 +118,45 @@ export function Layanan() {
       <Status state={s}>{(list) => {
         const realPrograms = list.filter(isRealProgram);
         return realPrograms.length
-          ? <ServiceProgramShowcase list={realPrograms} />
+          ? <div className="service-program-groups">
+              {KELOMPOK_PROGRAM.map((group, index) => {
+                const programs = realPrograms.filter((item) => group.slugs.includes(item.slug));
+                if (!programs.length) return null;
+                return <section className="service-program-group" key={group.id} aria-labelledby={`service-group-${group.id}`}>
+                  <header className="service-program-group-heading">
+                    <span className="services-eyebrow">TAHAP 0{index + 1}</span>
+                    <h3 id={`service-group-${group.id}`}>{group.judul}</h3>
+                    <p>{group.ringkasan}</p>
+                  </header>
+                  <ServiceProgramShowcase list={programs} />
+                </section>;
+              })}
+            </div>
           : <p className="state">Belum ada data layanan.</p>;
       }}</Status>
+
+      <section className="service-admission" aria-labelledby="service-admission-title">
+        <div className="service-admission-heading">
+          <span className="services-eyebrow">INFORMASI PENERIMAAN</span>
+          <h2 id="service-admission-title">Informasi calon anak asuh</h2>
+          <p>Gambaran kriteria dan berkas awal berdasarkan informasi dari panti.</p>
+        </div>
+        <div className="service-admission-columns">
+          <section className="service-admission-panel" aria-labelledby="service-admission-criteria">
+            <h3 id="service-admission-criteria"><i className="bi bi-person-check" aria-hidden="true" /> Kriteria umum</h3>
+            <ul className="service-admission-list">
+              {KRITERIA_PENERIMAAN.map((item) => <li key={item}>{item}</li>)}
+            </ul>
+          </section>
+          <section className="service-admission-panel" aria-labelledby="service-admission-documents">
+            <h3 id="service-admission-documents"><i className="bi bi-folder2-open" aria-hidden="true" /> Berkas awal</h3>
+            <ul className="service-admission-list">
+              {BERKAS_PENERIMAAN.map((item) => <li key={item}>{item}</li>)}
+            </ul>
+          </section>
+        </div>
+        <p className="service-admission-note">Kriteria dan kelengkapan berkas dapat dikonfirmasi langsung kepada panti. Hubungi panti melalui halaman Kontak untuk menanyakan proses penerimaan dan ketentuan kepulangan anak.</p>
+      </section>
     </section>
   );
 }
