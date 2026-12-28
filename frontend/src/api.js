@@ -2,7 +2,8 @@ const configuredBase = import.meta.env.VITE_API_URL?.trim();
 const defaultBase = import.meta.env.PROD
   ? "https://panti-aisyiyah-api.vercel.app/api"
   : "/api";
-const baseWithoutTrailingSlash = (configuredBase || defaultBase).replace(/\/+$/, "");
+const selectedBase = import.meta.env.PROD ? defaultBase : (configuredBase || defaultBase);
+const baseWithoutTrailingSlash = selectedBase.replace(/\/+$/, "");
 const BASE = baseWithoutTrailingSlash.endsWith("/api")
   ? baseWithoutTrailingSlash
   : `${baseWithoutTrailingSlash}/api`;
