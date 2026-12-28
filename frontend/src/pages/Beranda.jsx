@@ -298,10 +298,9 @@ function HomeAgendaSection({ state }) {
 
   return (
     <section className="section events home-agenda">
-      <div className="container section-title agenda-heading">
-        <div className="section-kicker"><span className="section-kicker-icon"><i className="bi bi-calendar-event" aria-hidden="true" /></span><span>Jadwal Kegiatan</span></div>
-        <h2>Agenda Mendatang</h2>
-        <p>Ikuti berbagai kegiatan dan aktivitas yang akan datang.</p>
+      <div className="container section-title agenda-heading agenda-heading--match">
+        <h2>Agenda mendatang</h2>
+        <span className="agenda-preview-count">{allItems.length} kegiatan</span>
         {allItems.length === 0 && <Link className="section-link" to="/agenda">Semua agenda <span className="section-link-arrow" aria-hidden="true">&gt;</span></Link>}
       </div>
       <div className="container">
@@ -311,36 +310,28 @@ function HomeAgendaSection({ state }) {
               : <div className="row g-4">
                 {groupedItems.map((group) => (
                   <div className="col-lg-6" key={group.key}>
-                    <article className="agenda-preview-card">
-                      <header className="agenda-preview-head">
-                        <time className="agenda-preview-date" dateTime={group.key}>
-                          <span>{group.date.month}</span>
-                          <strong>{group.date.day}</strong>
-                          <small>{group.date.year}</small>
-                        </time>
-                        <span className="agenda-preview-status"><i className="bi bi-calendar-check" aria-hidden="true" /> Agenda mendatang</span>
-                      </header>
+                    <article className="agenda-preview-card agenda-preview-card--group">
+                      <time className="agenda-preview-date" dateTime={group.key}>
+                        <strong>{group.date.day}</strong>
+                        <span>{group.date.month} {group.date.year}</span>
+                      </time>
                       <div className="agenda-preview-main">
                         <div className="agenda-preview-items">
                           {group.items.map((item) => {
-                          const date = eventDateParts(item.waktu_mulai);
-                          return (
-                            <section className="agenda-preview-item" key={item.id}>
-                              <h3>{item.nama}</h3>
-                              {item.keterangan && <p>{item.keterangan}</p>}
-                              <div className="agenda-preview-meta">
-                                <span><i className="bi bi-clock" aria-hidden="true" />{date.time}</span>
-                                {item.tempat && <span><i className="bi bi-geo-alt" aria-hidden="true" />{item.tempat}</span>}
-                              </div>
-                            </section>
-                          );
+                            const date = eventDateParts(item.waktu_mulai);
+                            return (
+                              <section className="agenda-preview-item" key={item.id}>
+                                <h3>{item.nama}</h3>
+                                <div className="agenda-preview-meta">
+                                  <span><i className="bi bi-clock" aria-hidden="true" />{date.time} WIB</span>
+                                  {item.tempat && <span><i className="bi bi-geo-alt" aria-hidden="true" />{item.tempat}</span>}
+                                </div>
+                                {item.keterangan && <p className="agenda-preview-note">{item.keterangan}</p>}
+                              </section>
+                            );
                           })}
                         </div>
-
                       </div>
-                      <footer className="agenda-preview-footer">
-                        <Link to="/agenda">Lihat agenda <i className="bi bi-arrow-right" aria-hidden="true" /></Link>
-                      </footer>
                     </article>
                   </div>
                 ))}

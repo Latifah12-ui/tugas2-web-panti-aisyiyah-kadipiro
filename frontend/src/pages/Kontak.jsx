@@ -36,7 +36,7 @@ export default function Kontak() {
     </label>);
 
   return (<section className="contact section contact-page"><div className="container">
-    <header className="contact-page-heading">
+    <header className="contact-page-heading page-hero-banner">
       <span className="contact-page-eyebrow">Kami siap membantu</span>
       <h1>Hubungi Panti</h1>
       <p>Silakan hubungi pengurus atau kirim pesan melalui formulir. Kami akan membantu menjawab pertanyaan Anda.</p>

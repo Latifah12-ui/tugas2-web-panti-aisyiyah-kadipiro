@@ -1,0 +1,127 @@
+/* Shared banner geometry for every top-level page header. */
+html:root body:has(main.myschool-page) #root main.myschool-page :is(
+  .agp-page-heading,
+  .services-page .services-intro,
+  .berita-page .news-page-heading,
+  .downloads-page .section-title,
+  .contact-page .contact-page-heading
+) {
+  box-sizing: border-box !important;
+  width: 960px !important;
+  max-width: calc(100% - 48px) !important;
+  height: 178px !important;
+  min-height: 178px !important;
+  margin: 0 auto 24px !important;
+  padding: 28px 34px !important;
+  border-radius: 22px !important;
+}
+
+html:root body:has(main.myschool-page) #root main.myschool-page :is(
+  .agp-page-heading,
+  .services-page .services-intro,
+  .berita-page .news-page-heading,
+  .downloads-page .section-title,
+  .contact-page .contact-page-heading
+) :is(h1, h2) {
+  margin: 7px 0 8px !important;
+  font-family: "Plus Jakarta Sans", "Inter", "Segoe UI", Arial, sans-serif !important;
+  font-size: 44px !important;
+  font-weight: 800 !important;
+  letter-spacing: -.045em !important;
+  line-height: 1.18 !important;
+  text-align: center !important;
+}
+
+html:root body:has(main.myschool-page) #root main.myschool-page :is(
+  .agp-page-heading,
+  .services-page .services-intro,
+  .berita-page .news-page-heading,
+  .downloads-page .section-title,
+  .contact-page .contact-page-heading
+) > p {
+  width: 540px !important;
+  max-width: 100% !important;
+  margin: 0 auto !important;
+  font-family: "Inter", "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  line-height: 1.55 !important;
+  text-align: center !important;
+}
+
+html:root body:has(main.myschool-page) #root main.myschool-page :is(
+  .agp-page-heading,
+  .services-page .services-intro,
+  .berita-page .news-page-heading,
+  .downloads-page .section-title,
+  .contact-page .contact-page-heading
+) > :is(.agp-page-kicker, .services-eyebrow, .news-banner-kicker, .contact-page-eyebrow, span:not([aria-hidden="true"])) {
+  margin: 0 0 7px !important;
+  font-family: "Inter", "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif !important;
+  font-size: 10px !important;
+  font-weight: 850 !important;
+  letter-spacing: .14em !important;
+  line-height: 1.4 !important;
+  text-transform: uppercase !important;
+}
+
+@media (max-width: 600px) {
+  html:root body:has(main.myschool-page) #root main.myschool-page :is(
+    .agp-page-heading,
+    .services-page .services-intro,
+    .berita-page .news-page-heading,
+    .downloads-page .section-title,
+    .contact-page .contact-page-heading
+  ) {
+    max-width: calc(100% - 32px) !important;
+    height: 168px !important;
+    min-height: 168px !important;
+    margin-bottom: 18px !important;
+    padding: 22px 18px !important;
+    border-radius: 19px !important;
+  }
+
+  html:root body:has(main.myschool-page) #root main.myschool-page :is(
+    .agp-page-heading,
+    .services-page .services-intro,
+    .berita-page .news-page-heading,
+    .downloads-page .section-title,
+    .contact-page .contact-page-heading
+  ) :is(h1, h2) {
+    font-size: 29px !important;
+  }
+
+  html:root body:has(main.myschool-page) #root main.myschool-page :is(
+    .agp-page-heading,
+    .services-page .services-intro,
+    .berita-page .news-page-heading,
+    .downloads-page .section-title,
+    .contact-page .contact-page-heading
+  ) > p {
+    width: 280px !important;
+    font-size: 13px !important;
+  }
+}
+
+/* Donation page: use normal centered layout, without positional offsets. */
+#root main.myschool-page .needs-page {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+}
+#root main.myschool-page .needs-page > .needs-hero {
+  position: relative !important;
+  left: auto !important;
+  transform: none !important;
+  width: min(100%, 1040px) !important;
+  align-self: center !important;
+  margin: 0 0 20px !important;
+}
+#root main.myschool-page .needs-page > .donation-transfer {
+  position: static !important;
+  left: auto !important;
+  transform: none !important;
+  width: min(100%, 900px) !important;
+  align-self: center !important;
+  margin: 0 auto 28px !important;
+}

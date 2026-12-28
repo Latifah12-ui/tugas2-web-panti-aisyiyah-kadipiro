@@ -23,7 +23,8 @@ export default function Unduhan() {
   return (
     <section className="downloads-page section" aria-labelledby="downloads-title">
       <div className="container">
-        <div className="section-title">
+        <div className="section-title page-hero-banner">
+          <span>Dokumen kegiatan panti</span>
           <h1 id="downloads-title">Unduhan Dokumen</h1>
           <p>Dokumen PDF kegiatan panti dapat diunduh di sini.</p>
         </div>

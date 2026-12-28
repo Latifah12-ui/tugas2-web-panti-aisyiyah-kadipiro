@@ -3,7 +3,7 @@ import { createPortal } from "react-dom";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { useFetch } from "../hooks.js";
 
-const NAMA_PANTI = "Panti Asuhan Yatim Putri 'Aisyiyah II Kadipiro";
+const NAMA_PANTI = "Panti Asuhan Yatim Putri 'Aisyiyah II Kadipiro Surakarta";
 
 const MENU = [["/", "Beranda"], ["/profil", "Profil"], ["/layanan", "Layanan"],
   ["/berita", "Berita"], ["/agenda", "Agenda"], ["/unduhan", "Unduhan"], ["/donasi", "Donasi"], ["/kontak", "Kontak"]];
@@ -40,6 +40,35 @@ export default function Layout() {
   useEffect(() => setOpen(false), [location.pathname]);
 
   useLayoutEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+  }, [location.pathname]);
+
+  useEffect(() => {
+    const frame = window.requestAnimationFrame(() => {
+      const banner = document.querySelector(
+        ".agp-page-heading, .services-page .services-intro, .berita-page .news-page-heading, .downloads-page .section-title, .contact-page .contact-page-heading"
+      );
+      if (!banner) return;
+      const mobile = window.innerWidth <= 600;
+      const agenda = banner.classList.contains("agp-page-heading");
+      if (agenda) {
+        const agendaPage = document.querySelector("main.myschool-page > .agp");
+        agendaPage?.style.setProperty("padding-left", "0", "important");
+        agendaPage?.style.setProperty("padding-right", "0", "important");
+      }
+      banner.style.setProperty("box-sizing", "border-box", "important");
+      banner.style.setProperty("width", "960px", "important");
+      banner.style.setProperty("max-width", mobile ? "calc(100% - 32px)" : "calc(100% - 48px)", "important");
+      banner.style.setProperty("height", mobile ? "168px" : "178px", "important");
+      banner.style.setProperty("min-height", mobile ? "168px" : "178px", "important");
+      banner.style.setProperty("margin", mobile ? "0 auto 18px" : "0 auto 24px", "important");
+      banner.style.setProperty("padding", mobile ? "22px 18px" : "28px 34px", "important");
+      banner.style.setProperty("border-radius", mobile ? "19px" : "22px", "important");
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [location.pathname]);
+
+  useLayoutEffect(() => {
     const navList = navListRef.current;
     if (!navList) return undefined;
     const updateIndicator = () => {
@@ -64,9 +93,12 @@ export default function Layout() {
       <header className={`header sprout-header${open ? " mobile-nav-active" : ""}`}>
         <div className="header-container container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
           <Link to="/" className="logo d-flex align-items-center me-auto me-xl-0">
-            <img className="logo-mark-image" src="/logo-panti-aisyiyah.png" alt="Logo Panti Asuhan Yatim Putri Aisyiyah II Kadipiro" />
-            <h1 className="sitename sitename-full">{NAMA_PANTI}</h1>
-            <h1 className="sitename sitename-short">PAYPA II</h1>
+            <img className="logo-mark-image" src="/logo-panti-aisyiyah.png" alt="Logo Panti Asuhan Yatim Putri Aisyiyah II Kadipiro Surakarta" />
+            <span className="brand-copy">
+              <h1 className="sitename sitename-full">{NAMA_PANTI}</h1>
+              <h1 className="sitename sitename-short">PAYPA II</h1>
+              <span className="brand-slogan">Berakhlak Mulia, Cerdas, Terampil dan <em>Mandiri.</em></span>
+            </span>
           </Link>
           <nav
             className="navmenu"
@@ -138,7 +170,7 @@ export default function Layout() {
           </div>
           <p className="footer-disclaimer">Situs ini dibuat untuk tugas kuliah Informatika Universitas Muhammadiyah Surakarta dan bukan situs resmi Panti Asuhan Yatim Putri 'Aisyiyah II Kadipiro.</p>
           <div className="footer-bottom">
-            <p className="footer-copyright">© {new Date().getFullYear()} Panti Asuhan Yatim Putri 'Aisyiyah II Kadipiro.</p>
+            <p className="footer-copyright">Â© {new Date().getFullYear()} Panti Asuhan Yatim Putri 'Aisyiyah II Kadipiro.</p>
           </div>
         </div>
       </footer>

@@ -38,23 +38,33 @@ const JADWAL_PEMBINAAN = [
 const KELOMPOK_PROGRAM = [
   {
     id: "pendek",
-    judul: "Program jangka pendek",
+    judul: "Program Jangka Pendek",
     ringkasan: "Pengasuhan sementara yang mengutamakan kebutuhan dasar, kasih sayang, dan perlindungan anak.",
     slugs: ["pengasuhan-dan-perlindungan-anak"],
   },
   {
     id: "menengah",
-    judul: "Program jangka menengah",
+    judul: "Program Jangka Menengah",
     ringkasan: "Dukungan keluarga, pendidikan formal, pembinaan karakter, kesehatan, dan kegiatan anak.",
     slugs: ["pendampingan-keluarga-dan-pendidikan", "pendidikan-dan-pembinaan-karakter", "layanan-kesehatan-dan-konseling", "ekstrakurikuler-tapak-suci"],
   },
   {
     id: "panjang",
-    judul: "Program jangka panjang",
+    judul: "Program Jangka Panjang",
     ringkasan: "Pengembangan keterampilan, persiapan kerja, dan usaha produktif untuk mendukung kemandirian.",
     slugs: ["pengembangan-potensi-dan-keterampilan", "usaha-ekonomi-produktif-toko-logmart"],
   },
 ];
+
+const FOTO_PROGRAM_FALLBACK = {
+  "pengasuhan-dan-perlindungan-anak": "/berita/shoja-doa-bersama/kebersamaan-1.jpeg",
+  "pendidikan-dan-pembinaan-karakter": "/berita/pembelajaran-ibadah-dan-akhlaq/suasana-belajar-1.jpeg",
+  "pendampingan-keluarga-dan-pendidikan": "/berita/shoja-doa-bersama/kebersamaan-2.jpeg",
+  "layanan-kesehatan-dan-konseling": "/berita/dokumentasi-kegiatan/rotary-penyuluhan.jpeg",
+  "ekstrakurikuler-tapak-suci": "/layanan/tapak-suci/latihan-2.jpeg",
+  "pengembangan-potensi-dan-keterampilan": "/layanan/keterampilan/keterampilan-bros.jpeg",
+  "usaha-ekonomi-produktif-toko-logmart": "/layanan/logmart/logmart-cover.jpeg",
+};
 
 const KRITERIA_PENERIMAAN = [
   "Anak perempuan beragama Islam, berusia 8–13 tahun.",
@@ -71,8 +81,8 @@ const BERKAS_PENERIMAAN = [
 ];
 
 function ServiceProgramShowcase({ list }) {
-  const media = (item) => item.gambar
-    ? <img src={item.gambar} alt="" loading="lazy" />
+  const media = (item) => (item.gambar || FOTO_PROGRAM_FALLBACK[item.slug])
+    ? <img src={item.gambar || FOTO_PROGRAM_FALLBACK[item.slug]} alt={item.nama} loading="lazy" />
     : <div className="service-program-placeholder" aria-hidden="true"><i className="bi bi-heart-pulse" /></div>;
   return (
     <div className="service-program-grid">
@@ -96,49 +106,65 @@ export function Layanan() {
 
   return (
     <section className="services-page featured-programs section">
-      <header className="services-intro">
+      <style>{`
+        .services-page .services-intro .services-eyebrow {
+          font-family: "Inter", "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif !important;
+          font-size: 11px !important;
+          font-weight: 850 !important;
+          letter-spacing: .16em !important;
+          text-transform: uppercase !important;
+        }
+        .services-page .services-intro h1 {
+          font-family: "Plus Jakarta Sans", "Inter", "Segoe UI", Arial, sans-serif !important;
+          font-size: clamp(34px, 5vw, 52px) !important;
+          font-weight: 800 !important;
+          letter-spacing: -.045em !important;
+          line-height: 1.3 !important;
+        }
+        .services-page .services-intro p {
+          font-family: "Inter", "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif !important;
+          max-width: 590px !important;
+          font-size: 16px !important;
+          line-height: 1.6 !important;
+        }
+      `}</style>
+      <header className="services-intro page-hero-banner">
         <div className="services-intro-copy">
           <span className="services-eyebrow">PROGRAM PANTI</span>
-          <h1>Layanan dan pembinaan</h1>
+          <h1>Layanan dan Pembinaan</h1>
           <p>Berbagai program pengasuhan, pendidikan, dan pendampingan yang dijalankan di Panti Asuhan Aisyiyah II Kadipiro.</p>
         </div>
         <div className="services-intro-mark" aria-hidden="true">
-          <i className="bi bi-heart-pulse-fill" />
+          <i className="bi bi-image" />
         </div>
       </header>
 
-      <div className="services-section-heading section-title">
-        <div>
-          <span className="services-eyebrow">PROGRAM KAMI</span>
-          <h2>Ruang tumbuh dan belajar</h2>
-        </div>
-        <p>Setiap program mendukung tumbuh kembang, pendidikan, dan kemandirian.</p>
+      <div className="service-program-layout">
+        <Status state={s}>{(list) => {
+          const realPrograms = list.filter(isRealProgram);
+          return realPrograms.length
+            ? <div className="service-program-groups">
+                {KELOMPOK_PROGRAM.map((group, index) => {
+                  const programs = realPrograms.filter((item) => group.slugs.includes(item.slug));
+                  if (!programs.length) return null;
+                  return <section className={`service-program-group service-program-group--${group.id}`} key={group.id} aria-labelledby={`service-group-${group.id}`}>
+                    <header className="service-program-group-heading">
+                      <span className="services-eyebrow">TAHAP 0{index + 1}</span>
+                      <h3 id={`service-group-${group.id}`}>{group.judul}</h3>
+                      <p>{group.ringkasan}</p>
+                    </header>
+                    <ServiceProgramShowcase list={programs} />
+                  </section>;
+                })}
+              </div>
+            : <p className="state">Belum ada data layanan.</p>;
+        }}</Status>
       </div>
-
-      <Status state={s}>{(list) => {
-        const realPrograms = list.filter(isRealProgram);
-        return realPrograms.length
-          ? <div className="service-program-groups">
-              {KELOMPOK_PROGRAM.map((group, index) => {
-                const programs = realPrograms.filter((item) => group.slugs.includes(item.slug));
-                if (!programs.length) return null;
-                return <section className="service-program-group" key={group.id} aria-labelledby={`service-group-${group.id}`}>
-                  <header className="service-program-group-heading">
-                    <span className="services-eyebrow">TAHAP 0{index + 1}</span>
-                    <h3 id={`service-group-${group.id}`}>{group.judul}</h3>
-                    <p>{group.ringkasan}</p>
-                  </header>
-                  <ServiceProgramShowcase list={programs} />
-                </section>;
-              })}
-            </div>
-          : <p className="state">Belum ada data layanan.</p>;
-      }}</Status>
 
       <section className="service-admission" aria-labelledby="service-admission-title">
         <div className="service-admission-heading">
           <span className="services-eyebrow">INFORMASI PENERIMAAN</span>
-          <h2 id="service-admission-title">Informasi calon anak asuh</h2>
+          <h2 id="service-admission-title">Informasi Calon Anak Asuh</h2>
           <p>Gambaran kriteria dan berkas awal berdasarkan informasi dari panti.</p>
         </div>
         <div className="service-admission-columns">
@@ -154,6 +180,11 @@ export function Layanan() {
               {BERKAS_PENERIMAAN.map((item) => <li key={item}>{item}</li>)}
             </ul>
           </section>
+          <section className="service-admission-panel service-admission-contact" aria-labelledby="service-admission-contact-title">
+            <h3 id="service-admission-contact-title"><i className="bi bi-chat-dots" aria-hidden="true" /> Informasi lebih lanjut</h3>
+            <p>Hubungi panti untuk informasi pendaftaran dan ketentuan layanan.</p>
+            <Link to="/kontak" className="service-admission-contact-link">Kontak Kami <i className="bi bi-arrow-right" aria-hidden="true" /></Link>
+          </section>
         </div>
         <p className="service-admission-note">Kriteria dan kelengkapan berkas dapat dikonfirmasi langsung kepada panti. Hubungi panti melalui halaman Kontak untuk menanyakan proses penerimaan dan ketentuan kepulangan anak.</p>
       </section>
@@ -166,7 +197,10 @@ function ServiceFacts({ description }) {
   const facts = lines.map((line) => {
     const separator = line.indexOf(":");
     return separator > 0
-      ? { label: line.slice(0, separator).trim(), value: line.slice(separator + 1).trim() }
+      ? {
+        label: line.slice(0, separator).trim(),
+        value: line.slice(separator + 1).trim().replace(/\bsampai\b/gi, "s.d."),
+      }
       : null;
   });
 
@@ -185,6 +219,7 @@ function ServiceFacts({ description }) {
 
 function Isi({ l }) {
   useTitle(l.nama, l.ringkasan);
+  const gambarLayanan = l.gambar || FOTO_PROGRAM_FALLBACK[l.slug];
   const tampilkanJadwal = l.slug === "pendidikan-dan-pembinaan-karakter";
   const galeri = l.slug === "ekstrakurikuler-tapak-suci"
     ? GALERI_TAPAK_SUCI
@@ -198,10 +233,9 @@ function Isi({ l }) {
       <Link className="service-back-link" to="/layanan"><i className="bi bi-arrow-left" aria-hidden="true" /> Semua layanan</Link>
       <article className="service-detail-card">
         <div className="service-detail-media">
-          {l.gambar
-            ? <img src={l.gambar} alt={l.nama} />
+          {gambarLayanan
+            ? <img src={gambarLayanan} alt={l.nama} />
             : <div className="service-image-fallback" aria-hidden="true"><i className="bi bi-book-half" /></div>}
-          <span>LAYANAN PANTI</span>
         </div>
         <div className="service-detail-content">
           <span className="services-eyebrow">PROGRAM &amp; PEMBINAAN</span>
@@ -214,7 +248,7 @@ function Isi({ l }) {
       {tampilkanJadwal && <section className="service-schedule" aria-labelledby="service-schedule-title">
         <div className="service-gallery-heading">
           <span className="services-eyebrow">PEMBINAAN MINGGUAN</span>
-          <h2 id="service-schedule-title">Jadwal kegiatan harian</h2>
+          <h2 id="service-schedule-title">Jadwal Kegiatan Harian</h2>
           <p>Rangkuman kegiatan ba'da Subuh, Maghrib, dan Isya.</p>
         </div>
         <div className="service-schedule-grid">
