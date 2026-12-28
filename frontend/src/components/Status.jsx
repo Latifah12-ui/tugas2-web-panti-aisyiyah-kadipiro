@@ -4,7 +4,12 @@ import NotFound from "../pages/NotFound.jsx";
 export default function Status({ state, children, notFound }) {
   if (state.loading) return <p className="state">Memuat…</p>;
   if (state.error?.status === 404) return notFound ?? <NotFound />;
-  if (state.error) return <p className="state error">Data belum dapat dimuat. API sedang tidak bisa diakses, coba lagi nanti.</p>;
+  if (state.error) {
+    const message = state.error.status
+      ? `API mengembalikan HTTP ${state.error.status}. Data belum dapat dimuat.`
+      : "API tidak bisa dihubungi dari halaman ini. Periksa koneksi API dan coba lagi.";
+    return <p className="state error" role="alert">{message}</p>;
+  }
   return children(state.data);
 }
 
