@@ -237,8 +237,7 @@ Access dan refresh token disimpan di `sessionStorage`. Data ini tersedia bagi Ja
 
 ## Demo dan presentasi
 
-- Google Drive proyek: [Buka folder Google Drive](https://drive.google.com/drive/my-drive).
-- Video demo: **tambahkan tautan setelah video diunggah**.
+- Video demo: [Buka Google Drive](https://drive.google.com/drive/my-drive).
 - URL produksi frontend untuk presentasi: [https://web.aisyiyah2kadipiro.my.id/](https://web.aisyiyah2kadipiro.my.id/).
 - Dokumentasi API produksi: [https://panti-aisyiyah-api.vercel.app/api/docs/](https://panti-aisyiyah-api.vercel.app/api/docs/).
 - Bukti uji API, login, unggah gambar, dan restart Docker: **tambahkan hasil/tangkapan layar setelah diuji**.
