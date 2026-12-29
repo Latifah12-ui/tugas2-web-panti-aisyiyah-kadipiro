@@ -8,9 +8,11 @@ body,
 
 body:has(main.myschool-page) #root main.myschool-page {
   box-sizing: border-box;
-  width: min(100%, 1200px);
+  width: 100% !important;
+  max-width: none !important;
   min-width: 0;
-  padding-inline: clamp(12px, 2.5vw, 24px);
+  margin-inline: 0 !important;
+  padding-inline: 0 !important;
 }
 
 body:has(main.myschool-page) #root main.myschool-page > *,
@@ -71,7 +73,7 @@ body:has(main.myschool-page) #root main.myschool-page :is(
 
 @media (max-width: 600px) {
   body:has(main.myschool-page) #root main.myschool-page {
-    padding-inline: 12px;
+    padding-inline: 0;
   }
 
   body:has(main.myschool-page) #root main.myschool-page > :is(
@@ -232,7 +234,7 @@ body:has(main.myschool-page) #root main.myschool-page :is(
 
 @media (max-width: 380px) {
   body:has(main.myschool-page) #root main.myschool-page {
-    padding-inline: 10px;
+    padding-inline: 0;
   }
 
   body:has(main.myschool-page) #root main.myschool-page :is(
