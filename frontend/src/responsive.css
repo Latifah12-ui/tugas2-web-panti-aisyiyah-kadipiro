@@ -559,3 +559,14 @@ body:has(main.myschool-page) #root .site-footer.footer::before {
     top: -36px !important;
   }
 }
+/* Carry the translucent green page background through the footer spacing on every public page. */
+body:has(main.myschool-page) #root main.myschool-page {
+  padding-bottom: 64px !important;
+  background-color: rgba(20, 120, 85, .14) !important;
+}
+
+@media (max-width: 760px) {
+  body:has(main.myschool-page) #root main.myschool-page {
+    padding-bottom: 52px !important;
+  }
+}
