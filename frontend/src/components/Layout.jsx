@@ -43,31 +43,6 @@ export default function Layout() {
     window.scrollTo({ top: 0, left: 0, behavior: "auto" });
   }, [location.pathname]);
 
-  useEffect(() => {
-    const frame = window.requestAnimationFrame(() => {
-      const banner = document.querySelector(
-        ".agp-page-heading, .services-page .services-intro, .berita-page .news-page-heading, .downloads-page .section-title, .contact-page .contact-page-heading"
-      );
-      if (!banner) return;
-      const mobile = window.innerWidth <= 600;
-      const agenda = banner.classList.contains("agp-page-heading");
-      if (agenda) {
-        const agendaPage = document.querySelector("main.myschool-page > .agp");
-        agendaPage?.style.setProperty("padding-left", "0", "important");
-        agendaPage?.style.setProperty("padding-right", "0", "important");
-      }
-      banner.style.setProperty("box-sizing", "border-box", "important");
-      banner.style.setProperty("width", "960px", "important");
-      banner.style.setProperty("max-width", mobile ? "calc(100% - 32px)" : "calc(100% - 48px)", "important");
-      banner.style.setProperty("height", mobile ? "168px" : "178px", "important");
-      banner.style.setProperty("min-height", mobile ? "168px" : "178px", "important");
-      banner.style.setProperty("margin", mobile ? "0 auto 18px" : "0 auto 24px", "important");
-      banner.style.setProperty("padding", mobile ? "22px 18px" : "28px 34px", "important");
-      banner.style.setProperty("border-radius", mobile ? "19px" : "22px", "important");
-    });
-    return () => window.cancelAnimationFrame(frame);
-  }, [location.pathname]);
-
   useLayoutEffect(() => {
     const navList = navListRef.current;
     if (!navList) return undefined;

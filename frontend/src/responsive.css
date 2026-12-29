@@ -1,0 +1,280 @@
+/* Shared responsive rules for every public page and the staff dashboard. */
+html,
+body,
+#root {
+  width: 100%;
+  min-width: 320px;
+}
+
+body:has(main.myschool-page) #root main.myschool-page {
+  box-sizing: border-box;
+  width: min(100%, 1200px);
+  min-width: 0;
+  padding-inline: clamp(12px, 2.5vw, 24px);
+}
+
+body:has(main.myschool-page) #root main.myschool-page > *,
+body:has(main.myschool-page) #root main.myschool-page :where(.container, .row, [class*="col-"]) {
+  min-width: 0;
+}
+
+body:has(main.myschool-page) #root :where(img, video, iframe) {
+  max-width: 100%;
+}
+
+body:has(main.myschool-page) #root :where(h1, h2, h3, p, a, address, td, th) {
+  overflow-wrap: anywhere;
+}
+
+body:has(main.myschool-page) #root main.myschool-page :is(
+  .agp-page-heading,
+  .services-page .services-intro,
+  .berita-page .news-page-heading,
+  .downloads-page .section-title,
+  .contact-page .contact-page-heading
+) {
+  height: auto !important;
+  min-height: 178px !important;
+}
+
+@media (max-width: 900px) {
+  body:has(main.myschool-page) #root main.myschool-page :is(
+    .profile-intro,
+    .profile-values,
+    .profile-details,
+    .contact-page .contact-layout,
+    .agp-calendar-content,
+    .service-admission-columns,
+    .news-magazine-layout,
+    .visual-grid
+  ) {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  body:has(main.myschool-page) #root main.myschool-page :is(
+    .profile-highlights,
+    .profile-facilities-grid,
+    .home-impact-stats,
+    .service-program-grid,
+    .donation-transfer-grid,
+    .needs-grid,
+    .news-support-grid,
+    .news-gallery-grid
+  ) {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  body:has(main.myschool-page) #root .site-footer .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 600px) {
+  body:has(main.myschool-page) #root main.myschool-page {
+    padding-inline: 12px;
+  }
+
+  body:has(main.myschool-page) #root main.myschool-page > :is(
+    .home-page,
+    .profile-page,
+    .services-page,
+    .berita-page,
+    .downloads-page,
+    .contact-page,
+    .service-detail-page,
+    .news-detail-page,
+    .needs-page,
+    .agp
+  ) {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  body:has(main.myschool-page) #root main.myschool-page :is(
+    .profile-highlights,
+    .profile-values,
+    .profile-details,
+    .profile-facilities-grid,
+    .structure-people-grid,
+    .home-impact-stats,
+    .service-program-grid,
+    .service-admission-columns,
+    .donation-transfer-grid,
+    .needs-grid,
+    .contact-info-grid,
+    .contact-whatsapp-grid,
+    .contact-layout,
+    .news-support-grid,
+    .news-gallery-grid,
+    .agp-calendar-content,
+    .agp-cards
+  ) {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  body:has(main.myschool-page) #root main.myschool-page :is(
+    .profile-highlights,
+    .profile-values,
+    .profile-details,
+    .profile-facilities-grid,
+    .home-impact-stats,
+    .service-program-grid,
+    .service-admission-columns,
+    .donation-transfer-grid,
+    .needs-grid,
+    .contact-info-grid,
+    .contact-whatsapp-grid,
+    .news-support-grid,
+    .news-gallery-grid
+  ) {
+    gap: 14px !important;
+  }
+
+  body:has(main.myschool-page) #root main.myschool-page :is(
+    .agp-page-heading,
+    .services-page .services-intro,
+    .berita-page .news-page-heading,
+    .downloads-page .section-title,
+    .contact-page .contact-page-heading
+  ) {
+    width: calc(100% - 24px) !important;
+    max-width: 100% !important;
+    min-height: 0 !important;
+    padding: 22px 16px !important;
+  }
+
+  body:has(main.myschool-page) #root main.myschool-page :is(
+    .agp-page-heading,
+    .services-page .services-intro,
+    .berita-page .news-page-heading,
+    .downloads-page .section-title,
+    .contact-page .contact-page-heading
+  ) :is(h1, h2) {
+    font-size: clamp(26px, 8vw, 36px) !important;
+    line-height: 1.15 !important;
+  }
+
+  body:has(main.myschool-page) #root main.myschool-page :is(
+    .agp-page-heading,
+    .services-page .services-intro,
+    .berita-page .news-page-heading,
+    .downloads-page .section-title,
+    .contact-page .contact-page-heading
+  ) > p {
+    width: 100% !important;
+    max-width: 100% !important;
+    font-size: 14px !important;
+  }
+
+  body:has(main.myschool-page) #root main.myschool-page :is(
+    .profile-intro,
+    .profile-highlights,
+    .profile-details,
+    .profile-history,
+    .profile-facilities,
+    .structure-section,
+    .service-admission,
+    .service-detail-page,
+    .news-detail-page,
+    .contact-layout,
+    .donation-transfer,
+    .needs-list
+  ) {
+    margin-inline: 0 !important;
+    padding-inline: 0 !important;
+  }
+
+  body:has(main.myschool-page) #root main.myschool-page :is(
+    .profile-actions,
+    .home-actions,
+    .pager,
+    .agp-calendar-controls
+  ) {
+    flex-wrap: wrap;
+  }
+
+  body:has(main.myschool-page) #root main.myschool-page :is(button, .profile-button, .map-link, .contact-whatsapp-card a) {
+    min-height: 44px;
+  }
+
+  body:has(main.myschool-page) #root main.myschool-page :is(input, select, textarea) {
+    box-sizing: border-box;
+    max-width: 100%;
+    font-size: 16px;
+  }
+
+  body:has(main.myschool-page) #root main.myschool-page .search {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  body:has(main.myschool-page) #root main.myschool-page .search input {
+    flex: 1 1 180px;
+    min-width: 0;
+  }
+
+  body:has(main.myschool-page) #root main.myschool-page .map-frame {
+    width: 100%;
+    height: clamp(220px, 70vw, 320px) !important;
+  }
+
+  body:has(main.myschool-page) #root .site-footer .footer-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 22px !important;
+  }
+
+  body:has(main.myschool-page) #root main.myschool-page:has(> .row > h1) > .row {
+    align-items: center;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 380px) {
+  body:has(main.myschool-page) #root main.myschool-page {
+    padding-inline: 10px;
+  }
+
+  body:has(main.myschool-page) #root main.myschool-page :is(
+    .agp-page-heading,
+    .services-page .services-intro,
+    .berita-page .news-page-heading,
+    .downloads-page .section-title,
+    .contact-page .contact-page-heading
+  ) {
+    width: calc(100% - 20px) !important;
+    padding-inline: 13px !important;
+  }
+
+  body:has(main.myschool-page) #root main.myschool-page .agp-calendar {
+    padding: 12px !important;
+  }
+}
+/* Keep compact card groups useful on small phones and narrow forms contained. */
+@media (max-width: 600px) {
+  body:has(main.myschool-page) #root main.myschool-page :is(
+    .profile-facilities-grid,
+    .home-impact-stats
+  ) {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  body:has(main.myschool-page) #root main.myschool-page .structure-people-grid {
+    justify-content: center;
+    gap: 12px !important;
+  }
+
+  body:has(main.myschool-page) #root main.myschool-page .structure-person-card {
+    box-sizing: border-box;
+    flex-basis: min(100%, 168px);
+    width: min(100%, 168px) !important;
+  }
+
+  body:has(main.myschool-page) #root main.myschool-page form.form {
+    width: 100%;
+    max-width: 100%;
+  }
+}
+body:has(main.myschool-page) #root .structure-person-photo [hidden] {
+  display: none !important;
+}

@@ -31,9 +31,30 @@ function StructurePersonCard({ person }) {
   return (
     <article className="structure-person-card" key={person.id}>
       <div className="structure-person-photo">
-        {person.foto
-          ? <img src={person.foto} alt={`Foto ${person.nama}`} />
-          : <><span aria-hidden="true">{initials(person.nama)}</span><small>Foto belum tersedia</small></>}
+        {person.foto ? (
+          <>
+            <img
+              src={person.foto}
+              alt={`Foto ${person.nama}`}
+              onError={(event) => {
+                const image = event.currentTarget;
+                const fallbackUrl = image.src.replace(/_([a-z0-9]{6,})(?=\.[a-z0-9]+(?:[?#]|$))/i, "");
+                if (!image.dataset.retried && fallbackUrl !== image.src) {
+                  image.dataset.retried = "true";
+                  image.src = fallbackUrl;
+                  return;
+                }
+                image.hidden = true;
+                image.nextElementSibling.hidden = false;
+                image.nextElementSibling.nextElementSibling.hidden = false;
+              }}
+            />
+            <span aria-hidden="true" hidden>{initials(person.nama)}</span>
+            <small hidden>Foto belum tersedia</small>
+          </>
+        ) : (
+          <><span aria-hidden="true">{initials(person.nama)}</span><small>Foto belum tersedia</small></>
+        )}
       </div>
       <p className="structure-person-role">{person.jabatan}</p>
       <h4>{person.nama}</h4>
