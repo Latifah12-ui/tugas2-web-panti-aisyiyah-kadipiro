@@ -537,9 +537,13 @@ body:has(main.myschool-page) #root main.myschool-page .needs-page .donation-tran
     gap: 16px !important;
   }
 }
-/* Restore the original footer wave and keep a clear gap above it. */
+/* Fill the footer breathing room with the page's translucent green background. */
+body:has(main.myschool-page) #root main.myschool-page {
+  padding-bottom: 64px !important;
+}
+
 body:has(main.myschool-page) #root .site-footer.footer {
-  margin-top: 64px !important;
+  margin-top: 0 !important;
 }
 
 body:has(main.myschool-page) #root .site-footer.footer::before {
@@ -547,8 +551,8 @@ body:has(main.myschool-page) #root .site-footer.footer::before {
 }
 
 @media (max-width: 760px) {
-  body:has(main.myschool-page) #root .site-footer.footer {
-    margin-top: 52px !important;
+  body:has(main.myschool-page) #root main.myschool-page {
+    padding-bottom: 52px !important;
   }
 
   body:has(main.myschool-page) #root .site-footer.footer::before {
