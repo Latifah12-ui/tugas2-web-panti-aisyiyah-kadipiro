@@ -18,7 +18,7 @@ export default function Kelola() {
   const [err, setErr] = useState("");
   const [loading, setLoading] = useState(true);
 
-  const keluar = useCallback(() => { tokens.clear(); nav("/masuk"); }, [nav]);
+  const keluar = useCallback(() => { tokens.clear(); nav("/"); }, [nav]);
   const muat = useCallback(async () => {
     setLoading(true);
     try {

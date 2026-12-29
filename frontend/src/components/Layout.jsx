@@ -14,6 +14,7 @@ export default function Layout() {
   const [open, setOpen] = useState(false);
   const navListRef = useRef(null);
   const location = useLocation();
+  const staffRoute = location.pathname === "/masuk" || location.pathname === "/kelola";
   const [indicatorLeft, setIndicatorLeft] = useState(0);
   const profilState = useFetch("/profil/");
   const tautanState = useFetch("/tautan/");
@@ -62,6 +63,22 @@ export default function Layout() {
       window.removeEventListener("resize", updateIndicator);
     };
   }, [location.pathname, open]);
+
+  if (staffRoute) {
+    return (
+      <div className="staff-shell">
+        <header className="staff-shell-header">
+          <Link to="/" className="staff-shell-brand">
+            <img src="/logo-panti-aisyiyah.png" alt="" />
+            <span><strong>Ruang Pengurus</strong><small>Panti Asuhan Yatim Putri 'Aisyiyah II Kadipiro</small></span>
+          </Link>
+          <Link className="staff-shell-home" to="/"><i className="bi bi-house-door" aria-hidden="true" /> Lihat website</Link>
+        </header>
+        <main className="staff-shell-main"><Outlet /></main>
+        <footer className="staff-shell-footer">Area khusus pengurus · Panti Asuhan Yatim Putri 'Aisyiyah II Kadipiro</footer>
+      </div>
+    );
+  }
 
   return (
     <>
