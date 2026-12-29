@@ -162,7 +162,7 @@ export default function Layout() {
           </div>
           <p className="footer-disclaimer">Situs ini dibuat untuk tugas kuliah Informatika Universitas Muhammadiyah Surakarta dan bukan situs resmi Panti Asuhan Yatim Putri 'Aisyiyah II Kadipiro.</p>
           <div className="footer-bottom">
-            <p className="footer-copyright">Â© {new Date().getFullYear()} Panti Asuhan Yatim Putri 'Aisyiyah II Kadipiro.</p>
+            <p className="footer-copyright">{"\u00A9"} {new Date().getFullYear()} Panti Asuhan Yatim Putri 'Aisyiyah II Kadipiro.</p>
           </div>
         </div>
       </footer>

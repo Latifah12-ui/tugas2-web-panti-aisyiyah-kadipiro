@@ -280,3 +280,78 @@ body:has(main.myschool-page) #root main.myschool-page :is(
 body:has(main.myschool-page) #root .structure-person-photo [hidden] {
   display: none !important;
 }
+/* Compact footer rhythm and type across desktop, tablet, and phone. */
+body:has(main.myschool-page) #root .site-footer.footer {
+  padding-top: calc(.55rem + 24px) !important;
+}
+
+body:has(main.myschool-page) #root .site-footer.footer .footer-grid {
+  gap: 12px !important;
+  padding-bottom: 7px !important;
+}
+
+body:has(main.myschool-page) #root .site-footer.footer .footer-brand-name,
+body:has(main.myschool-page) #root .site-footer.footer .footer-heading {
+  font-size: .92rem !important;
+  line-height: 1.3 !important;
+}
+
+body:has(main.myschool-page) #root .site-footer.footer :is(
+  .footer-tagline,
+  .footer-description,
+  .footer-links a,
+  .footer-address,
+  .footer-contact-line,
+  .footer-donate-button
+) {
+  font-size: .82rem !important;
+  line-height: 1.38 !important;
+}
+
+body:has(main.myschool-page) #root .site-footer.footer .footer-donate-button {
+  min-height: 36px !important;
+  margin-top: 7px !important;
+  padding: 6px 11px !important;
+}
+
+body:has(main.myschool-page) #root .site-footer.footer .footer-disclaimer {
+  margin: 4px 0 5px !important;
+  font-size: .68rem !important;
+  line-height: 1.3 !important;
+}
+
+body:has(main.myschool-page) #root .site-footer.footer .footer-bottom {
+  padding: 4px 0 5px !important;
+}
+
+body:has(main.myschool-page) #root .site-footer.footer .footer-copyright {
+  margin: 0 !important;
+  font-size: .7rem !important;
+  line-height: 1.3 !important;
+}
+
+@media (max-width: 760px) {
+  body:has(main.myschool-page) #root .site-footer.footer {
+    padding-top: calc(.45rem + 24px) !important;
+  }
+
+  body:has(main.myschool-page) #root .site-footer.footer .footer-grid {
+    gap: 10px !important;
+    padding-bottom: 6px !important;
+  }
+
+  body:has(main.myschool-page) #root .site-footer.footer :is(
+    .footer-tagline,
+    .footer-description,
+    .footer-links a,
+    .footer-address,
+    .footer-contact-line,
+    .footer-donate-button
+  ) {
+    font-size: .78rem !important;
+  }
+
+  body:has(main.myschool-page) #root .site-footer.footer .footer-disclaimer {
+    font-size: .64rem !important;
+  }
+}
