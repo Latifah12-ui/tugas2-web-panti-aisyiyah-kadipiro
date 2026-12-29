@@ -510,3 +510,30 @@ body:has(main.myschool-page) #root main.myschool-page .needs-page .donation-tran
     gap: 16px !important;
   }
 }
+/* Align the bank card row with both edges of the donation banner. */
+body:has(main.myschool-page) #root main.myschool-page .needs-page > .donation-transfer {
+  width: min(calc(100% - 32px), 800px) !important;
+  padding: 0 !important;
+}
+
+body:has(main.myschool-page) #root main.myschool-page .needs-page .donation-transfer-grid {
+  width: 100% !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  justify-content: stretch !important;
+  gap: 24px !important;
+}
+
+body:has(main.myschool-page) #root main.myschool-page .needs-page .donation-transfer-card {
+  width: 100% !important;
+}
+
+@media (max-width: 600px) {
+  body:has(main.myschool-page) #root main.myschool-page .needs-page > .donation-transfer {
+    width: calc(100% - 24px) !important;
+  }
+
+  body:has(main.myschool-page) #root main.myschool-page .needs-page .donation-transfer-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 16px !important;
+  }
+}
