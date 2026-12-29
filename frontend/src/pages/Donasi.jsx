@@ -52,8 +52,7 @@ export default function Donasi() {
         <span className="needs-eyebrow">Dukung Panti</span>
         <h1>Kebutuhan Panti</h1>
         <p>
-          Pilih kebutuhan yang ingin didukung, lalu hubungi pengurus untuk memastikan ketersediaan,
-          jumlah, dan cara pemberian bantuan.
+          Tanyakan kebutuhan panti langsung melalui chat dengan pengurus.
         </p>
         <button className="needs-whatsapp needs-whatsapp-primary" type="button" onClick={() => openWhatsApp(null)}>
           <span aria-hidden="true">●</span> Hubungi Pengurus via WhatsApp
