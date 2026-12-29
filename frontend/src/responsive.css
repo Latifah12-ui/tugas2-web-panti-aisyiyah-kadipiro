@@ -360,3 +360,87 @@ body:has(main.myschool-page) #root .site-footer.footer .footer-copyright {
   width: 100%;
   text-align: center !important;
 }
+/* Center donation content and reduce official bank card dimensions. */
+body:has(main.myschool-page) #root main.myschool-page .needs-page {
+  display: flex !important;
+  width: 100% !important;
+  flex-direction: column !important;
+  align-items: center !important;
+}
+
+body:has(main.myschool-page) #root main.myschool-page .needs-page > .needs-hero {
+  position: relative !important;
+  left: auto !important;
+  width: min(calc(100% - 32px), 920px) !important;
+  min-height: 0 !important;
+  margin: 24px auto 16px !important;
+  padding: 26px 28px !important;
+  transform: none !important;
+}
+
+body:has(main.myschool-page) #root main.myschool-page .needs-page > .donation-transfer,
+body:has(main.myschool-page) #root main.myschool-page .needs-page > .needs-list {
+  position: static !important;
+  left: auto !important;
+  width: min(calc(100% - 32px), 760px) !important;
+  margin: 10px auto 22px !important;
+  padding: 16px !important;
+  transform: none !important;
+}
+
+body:has(main.myschool-page) #root main.myschool-page .needs-page .donation-transfer-heading {
+  margin-bottom: 12px !important;
+  text-align: center !important;
+}
+
+body:has(main.myschool-page) #root main.myschool-page .needs-page .donation-transfer-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 280px)) !important;
+  justify-content: center !important;
+  gap: 12px !important;
+}
+
+body:has(main.myschool-page) #root main.myschool-page .needs-page .donation-transfer-card {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-height: 0 !important;
+  padding: 12px !important;
+}
+
+body:has(main.myschool-page) #root main.myschool-page .needs-page .donation-transfer-card h3 {
+  font-size: clamp(.85rem, 1.1vw, 1rem) !important;
+  line-height: 1.35 !important;
+}
+
+body:has(main.myschool-page) #root main.myschool-page .needs-page .donation-account-number {
+  margin: 8px 0 !important;
+  font-size: clamp(1.2rem, 2vw, 1.65rem) !important;
+  line-height: 1.25 !important;
+}
+
+body:has(main.myschool-page) #root main.myschool-page .needs-page :is(
+  .donation-account-owner,
+  .donation-account-note
+) {
+  margin-top: 8px !important;
+  font-size: .82rem !important;
+  line-height: 1.4 !important;
+}
+
+@media (max-width: 600px) {
+  body:has(main.myschool-page) #root main.myschool-page .needs-page > .needs-hero {
+    width: calc(100% - 24px) !important;
+    margin-top: 16px !important;
+    padding: 20px 16px !important;
+  }
+
+  body:has(main.myschool-page) #root main.myschool-page .needs-page > .donation-transfer,
+  body:has(main.myschool-page) #root main.myschool-page .needs-page > .needs-list {
+    width: calc(100% - 24px) !important;
+    padding: 14px !important;
+  }
+
+  body:has(main.myschool-page) #root main.myschool-page .needs-page .donation-transfer-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
