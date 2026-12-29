@@ -355,3 +355,8 @@ body:has(main.myschool-page) #root .site-footer.footer .footer-copyright {
     font-size: .64rem !important;
   }
 }
+body:has(main.myschool-page) #root .site-footer.footer .footer-disclaimer,
+body:has(main.myschool-page) #root .site-footer.footer .footer-copyright {
+  width: 100%;
+  text-align: center !important;
+}
