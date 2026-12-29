@@ -496,3 +496,17 @@ body:has(main.myschool-page) #root main.myschool-page .needs-page .donation-tran
     padding: 8px 0 !important;
   }
 }
+/* Give the bank cards and their introduction more breathing room. */
+body:has(main.myschool-page) #root main.myschool-page .needs-page .donation-transfer-heading {
+  margin-bottom: 20px !important;
+}
+
+body:has(main.myschool-page) #root main.myschool-page .needs-page .donation-transfer-grid {
+  gap: 24px !important;
+}
+
+@media (max-width: 600px) {
+  body:has(main.myschool-page) #root main.myschool-page .needs-page .donation-transfer-grid {
+    gap: 16px !important;
+  }
+}
