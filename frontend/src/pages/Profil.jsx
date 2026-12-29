@@ -136,8 +136,11 @@ export default function Profil() {
           </div>
           <div className="profile-media-column">
             <div className="profile-photo-wrap image-wrapper">
-              {p.gambar_utama ? <img className="profile-photo" src={p.gambar_utama} alt={`Gedung ${p.nama || "panti"}`} />
-                : <div className="profile-photo-placeholder" aria-label="Foto panti belum tersedia">Panti</div>}
+              <img
+                className="profile-photo"
+                src={FASILITAS[0].src}
+                alt={`Gedung ${p.nama || "panti"}`}
+              />
             </div>
             <div className="profile-actions">
               <Link className="profile-button profile-button-primary" to="/donasi">Donasi Sekarang</Link>
