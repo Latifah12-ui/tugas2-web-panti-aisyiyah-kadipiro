@@ -444,3 +444,55 @@ body:has(main.myschool-page) #root main.myschool-page .needs-page :is(
     grid-template-columns: minmax(0, 1fr) !important;
   }
 }
+/* Refine the donation page banner and remove the panel surface behind bank cards. */
+body:has(main.myschool-page) #root main.myschool-page .needs-page > .needs-hero {
+  width: min(calc(100% - 32px), 800px) !important;
+  min-height: 0 !important;
+  margin: 18px auto 12px !important;
+  padding: 18px 24px !important;
+}
+
+body:has(main.myschool-page) #root main.myschool-page .needs-page > .needs-hero h1 {
+  margin: 4px 0 8px !important;
+  font-size: clamp(1.8rem, 3vw, 2.35rem) !important;
+  line-height: 1.15 !important;
+}
+
+body:has(main.myschool-page) #root main.myschool-page .needs-page > .needs-hero p {
+  max-width: 620px !important;
+  margin: 0 auto 12px !important;
+  font-size: .9rem !important;
+  line-height: 1.45 !important;
+}
+
+body:has(main.myschool-page) #root main.myschool-page .needs-page > .needs-hero .needs-whatsapp-primary {
+  min-height: 40px !important;
+  margin-top: 4px !important;
+  padding: 8px 17px !important;
+  font-size: .9rem !important;
+}
+
+body:has(main.myschool-page) #root main.myschool-page .needs-page > .donation-transfer {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 10px 0 !important;
+}
+
+body:has(main.myschool-page) #root main.myschool-page .needs-page .donation-transfer-heading h2 {
+  margin: 0 !important;
+  font-size: clamp(1.4rem, 2.4vw, 1.85rem) !important;
+  line-height: 1.2 !important;
+}
+
+@media (max-width: 600px) {
+  body:has(main.myschool-page) #root main.myschool-page .needs-page > .needs-hero {
+    width: calc(100% - 24px) !important;
+    margin-top: 12px !important;
+    padding: 17px 15px !important;
+  }
+
+  body:has(main.myschool-page) #root main.myschool-page .needs-page > .donation-transfer {
+    padding: 8px 0 !important;
+  }
+}
