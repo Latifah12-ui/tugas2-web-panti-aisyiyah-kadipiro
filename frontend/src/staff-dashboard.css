@@ -184,6 +184,15 @@
 .staff-shell .manage-status-filter { display: flex; align-items: center; gap: 7px; color: #68776d; font-size: 10px; font-weight: 700; white-space: nowrap; }
 .staff-shell .manage-status-filter select { min-height: 38px; padding: 0 28px 0 10px; border: 1px solid #dfe7e0; border-radius: 8px; background: #fff; color: #3e5844; font: 600 11px "Inter", "Segoe UI", Arial, sans-serif; }
 .staff-shell .manage-news-empty { margin: 14px 16px 16px; }
+.staff-shell .manage-feedback { display: flex; min-width: 0; align-items: flex-start; gap: 9px; padding: 12px 13px; border: 1px solid; border-radius: 9px; font-size: 12px; line-height: 1.5; }
+.staff-shell .manage-feedback > i { flex: 0 0 auto; margin-top: 1px; font-size: 15px; }
+.staff-shell .manage-feedback > span { min-width: 0; flex: 1; overflow-wrap: anywhere; }
+.staff-shell .manage-feedback > button { display: grid; width: 25px; min-height: 25px; flex: 0 0 auto; place-items: center; padding: 0; border: 0; border-radius: 6px; background: transparent; box-shadow: none; color: inherit; font-size: 17px; }
+.staff-shell .manage-feedback > button:hover { transform: none; background: rgba(0, 0, 0, .05); box-shadow: none; }
+.staff-shell .manage-feedback.is-success { border-color: #cce3d0; background: #f0f8f1; color: #286b3d; }
+.staff-shell .manage-feedback.is-info { border-color: #d1e1ee; background: #f2f7fb; color: #365d7b; }
+.staff-shell .manage-feedback.is-error { border-color: #efcbc5; background: #fff4f1; color: #963d30; }
+.staff-shell .manage-editor-panel.is-editing { border-color: #9fc9a6; box-shadow: 0 0 0 3px rgba(62, 132, 78, .08), 0 6px 20px rgba(24, 63, 37, .045); }
 .staff-shell .manage-news-count { margin-left: auto; padding: 6px 9px; border-radius: 999px; background: #f0f6f1; color: #42684b; font-size: 10px; font-weight: 700; white-space: nowrap; }
 .staff-shell .manage-news-panel { padding: 0; overflow: hidden; }
 .staff-shell .manage-news-heading { margin: 0; padding: 16px; border-bottom: 1px solid #e6ece7; }

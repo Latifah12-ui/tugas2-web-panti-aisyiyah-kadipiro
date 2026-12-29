@@ -26,6 +26,7 @@ export default function Kelola() {
   const [file, setFile] = useState(null);
   const [cariBerita, setCariBerita] = useState("");
   const [filterBerita, setFilterBerita] = useState("semua");
+  const [notice, setNotice] = useState(null);
   const [err, setErr] = useState("");
   const [loading, setLoading] = useState(true);
 
@@ -53,22 +54,33 @@ export default function Kelola() {
   const simpan = async (e) => {
     e.preventDefault();
     setErr("");
+    setNotice(null);
     if (file && file.size > MAKS_MB * 1024 * 1024) return setErr(`Ukuran gambar melebihi batas ${MAKS_MB} MB.`);
+    const sedangMengubah = Boolean(editId);
     const fd = new FormData();
     Object.entries(form).forEach(([key, value]) => fd.append(key, value));
     if (file) fd.append("gambar_sampul", file);
     try {
       await api(editId ? `/kelola/berita/${editId}/` : "/kelola/berita/", { method: editId ? "PATCH" : "POST", body: fd, auth: true });
       setForm(BARU); setEditId(null); setFile(null); e.target.reset(); await muat();
+      setNotice({ type: "success", text: sedangMengubah ? "Berita berhasil diperbarui." : "Berita berhasil ditambahkan." });
     } catch (e2) {
       if (e2.status === 401 || e2.status === 403) keluar();
-      else setErr(e2.data ? JSON.stringify(e2.data) : "Berita belum berhasil disimpan.");
+      else setNotice({ type: "error", text: e2.data ? JSON.stringify(e2.data) : "Berita belum berhasil disimpan. Coba lagi." });
     }
   };
   const hapus = async (id) => {
-    if (!window.confirm("Hapus berita ini?")) return;
-    try { await api(`/kelola/berita/${id}/`, { method: "DELETE", auth: true }); await muat(); }
-    catch (e) { if (e.status === 401 || e.status === 403) keluar(); else setErr("Berita belum berhasil dihapus."); }
+    const item = berita.find((beritaItem) => beritaItem.id === id);
+    if (!window.confirm(`Hapus berita “${item?.judul || "ini"}”?`)) return;
+    setNotice(null);
+    try {
+      await api(`/kelola/berita/${id}/`, { method: "DELETE", auth: true });
+      await muat();
+      setNotice({ type: "success", text: "Berita berhasil dihapus." });
+    } catch (e) {
+      if (e.status === 401 || e.status === 403) keluar();
+      else setNotice({ type: "error", text: "Berita belum berhasil dihapus. Coba lagi." });
+    }
   };
   const hapusPesan = async (id) => {
     if (!window.confirm("Hapus pesan ini? Tindakan ini tidak dapat dibatalkan.")) return;
@@ -79,9 +91,10 @@ export default function Kelola() {
     setEditId(item.id);
     setForm({ judul: item.judul, ringkasan: item.ringkasan, isi: item.isi, status: item.status });
     setFile(null);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    setNotice({ type: "info", text: `Mode ubah aktif untuk “${item.judul}”. Formulir sudah diisi dengan data berita.` });
+    document.querySelector(".manage-editor-panel")?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
-  const batalEdit = () => { setEditId(null); setForm(BARU); setFile(null); };
+  const batalEdit = () => { setEditId(null); setForm(BARU); setFile(null); setNotice({ type: "info", text: "Perubahan dibatalkan. Formulir siap untuk berita baru." }); };
   const baca = async (id) => {
     try { await api(`/kelola/pesan/${id}/baca/`, { method: "POST", auth: true }); await muat(); }
     catch (e) { if (e.status === 401 || e.status === 403) keluar(); else setErr("Pesan belum berhasil diperbarui."); }
@@ -205,8 +218,9 @@ export default function Kelola() {
 
           {bagian === "berita" && <>
             <div className="manage-section-title"><div><p>ISI WEBSITE</p><h2>Kelola berita</h2></div><span>{berita.length} berita · {jumlahDraf} draf</span></div>
+            {notice && <div className={`manage-feedback is-${notice.type}`} role={notice.type === "error" ? "alert" : "status"} aria-live="polite"><i className={`bi ${notice.type === "success" ? "bi-check-circle" : notice.type === "error" ? "bi-exclamation-circle" : "bi-info-circle"}`} aria-hidden="true" /><span>{notice.text}</span><button type="button" onClick={() => setNotice(null)} aria-label="Tutup pemberitahuan"><i className="bi bi-x" aria-hidden="true" /></button></div>}
             <div className="manage-news-layout">
-              <section className="manage-panel manage-editor-panel"><div className="manage-panel-heading"><span className="manage-panel-icon"><i className={`bi ${editId ? "bi-pencil-square" : "bi-plus-circle"}`} aria-hidden="true" /></span><div><h2>{editId ? "Ubah berita" : "Tambah berita"}</h2><p>{editId ? "Perbarui informasi berita yang dipilih." : "Isi informasi untuk membuat berita."}</p></div></div>
+              <section className={`manage-panel manage-editor-panel${editId ? " is-editing" : ""}`}><div className="manage-panel-heading"><span className="manage-panel-icon"><i className={`bi ${editId ? "bi-pencil-square" : "bi-plus-circle"}`} aria-hidden="true" /></span><div><h2>{editId ? "Ubah berita" : "Tambah berita"}</h2><p>{editId ? "Perbarui informasi berita yang dipilih." : "Isi informasi untuk membuat berita."}</p></div></div>
                 <form className="manage-form" onSubmit={simpan}>
                   <label>Judul berita<input required value={form.judul} onChange={(e) => setForm({ ...form, judul: e.target.value })} placeholder="Tulis judul berita" /></label>
                   <label>Ringkasan<input required value={form.ringkasan} onChange={(e) => setForm({ ...form, ringkasan: e.target.value })} placeholder="Ringkasan singkat berita" /></label>
