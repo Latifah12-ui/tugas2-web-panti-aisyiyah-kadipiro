@@ -41,7 +41,7 @@ Tidak ada kode dari Tugas 1 yang digunakan ulang dalam proyek ini.
 - **Frontend:** React, Vite, React Router
 - **Backend:** Django REST Framework, JWT, OpenAPI/Swagger
 - **Database:** SQLite untuk pengembangan lokal; PostgreSQL termasuk Neon dapat digunakan melalui `DATABASE_URL`
-- **Media:** penyimpanan lokal, dengan opsi object storage S3-compatible
+- **Media:** penyimpanan lokal untuk pengembangan; Cloudinary untuk unggahan produksi
 - **Docker:** Docker Compose untuk menjalankan frontend dan API bersama
 
 ## Menjalankan untuk pengembangan
@@ -186,7 +186,7 @@ Browser
               └── Media lokal (volume Docker); object storage S3-compatible opsional
 ```
 
-Di lingkungan lokal, frontend dan API dijalankan dengan Docker Compose. Domain frontend yang digunakan adalah `https://web.aisyiyah2kadipiro.my.id/`. Frontend disiapkan untuk Vercel dengan **Root Directory** `frontend`. Django membutuhkan runtime server dan database PostgreSQL persisten; deployment frontend Vercel saja tidak menjalankan API. Tempatkan backend di layanan yang mendukung Docker (misalnya Render atau Railway), database di Neon/Supabase, dan unggahan di Cloudinary/Supabase Storage/R2. Atur `VITE_API_URL` di Vercel ke URL API publik yang berakhiran `/api`, lalu redeploy frontend. Backend perlu `DEBUG=False`, `SECRET_KEY`, `DATABASE_URL`, `ALLOWED_HOSTS` yang mencakup hostname API, serta `CORS_ALLOWED_ORIGINS` yang mencakup domain frontend. Untuk Django Admin, tambahkan domain frontend ke `CSRF_TRUSTED_ORIGINS`. Gunakan object storage untuk media karena filesystem container layanan tidak persisten.
+Di lingkungan lokal, frontend dan API dijalankan dengan Docker Compose. Pada produksi, frontend dan backend API dideploy sebagai proyek Vercel terpisah. Frontend memakai domain `https://web.aisyiyah2kadipiro.my.id/`; API memakai `https://panti-aisyiyah-api.vercel.app/`. Database produksi memakai Neon PostgreSQL dan media unggahan memakai Cloudinary. Atur `VITE_API_URL` frontend ke URL API yang berakhiran `/api`. Environment backend perlu memuat `DEBUG=False`, `SECRET_KEY`, `DATABASE_URL` Neon, `CLOUDINARY_URL`, `ALLOWED_HOSTS` untuk hostname API, dan `CORS_ALLOWED_ORIGINS` untuk domain frontend. Tambahkan domain frontend ke `CSRF_TRUSTED_ORIGINS` jika Django Admin digunakan. Jangan mengandalkan filesystem Vercel untuk menyimpan unggahan karena filesystem deployment tidak persisten.
 
 Setelah deployment, isi tabel berikut dengan nilai sebenarnya.
 
@@ -239,6 +239,7 @@ Access dan refresh token disimpan di `sessionStorage`. Data ini tersedia bagi Ja
 
 ## Demo dan presentasi
 
+- Google Drive proyek: [Buka folder Google Drive](https://drive.google.com/drive/my-drive).
 - Video demo: **tambahkan tautan setelah video diunggah**.
 - URL produksi frontend untuk presentasi: [https://web.aisyiyah2kadipiro.my.id/](https://web.aisyiyah2kadipiro.my.id/).
 - Dokumentasi API produksi: [https://panti-aisyiyah-api.vercel.app/api/docs/](https://panti-aisyiyah-api.vercel.app/api/docs/).
