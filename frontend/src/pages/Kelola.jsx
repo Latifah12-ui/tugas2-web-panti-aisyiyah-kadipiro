@@ -1,17 +1,24 @@
 import { useCallback, useEffect, useState } from "react";
 import { Link, Navigate, useNavigate, useSearchParams } from "react-router-dom";
 import { api, tokens } from "../api.js";
-import { useTitle } from "../hooks.js";
+import { useFetch, useTitle } from "../hooks.js";
 import { fmtWaktu } from "../components/Status.jsx";
 
 const BARU = { judul: "", ringkasan: "", isi: "", status: "draf" };
 const MAKS_MB = 4;
+const FILE_DOKUMEN = import.meta.glob("../assets/dokumen-agenda/*.pdf", { eager: true, query: "?url", import: "default" });
+
+function namaDokumen(path) {
+  return path.split("/").at(-1).replace(/\.pdf$/i, "").replace(/[-_]+/g, " ").replace(/\b\w/g, (huruf) => huruf.toUpperCase());
+}
 
 export default function Kelola() {
   useTitle("Kelola", "Dashboard pengurus.");
   const nav = useNavigate();
   const [searchParams] = useSearchParams();
   const bagian = searchParams.get("bagian") || "ringkasan";
+  const layananState = useFetch("/layanan/");
+  const agendaState = useFetch("/agenda/?waktu=akan-datang");
   const [berita, setBerita] = useState([]);
   const [pesan, setPesan] = useState([]);
   const [form, setForm] = useState(BARU);
@@ -86,11 +93,12 @@ export default function Kelola() {
     { id: "ringkasan", label: "Ringkasan", icon: "bi-grid-1x2", to: "/kelola" },
     { id: "berita", label: "Berita", icon: "bi-newspaper", to: "/kelola?bagian=berita", count: berita.length },
     { id: "pesan", label: "Pesan masuk", icon: "bi-chat-left-text", to: "/kelola?bagian=pesan", count: belumDibaca },
+    { id: "layanan", label: "Layanan", icon: "bi-collection", to: "/kelola?bagian=layanan" },
+    { id: "unduhan", label: "Unduhan", icon: "bi-file-earmark-arrow-down", to: "/kelola?bagian=unduhan" },
+    { id: "agenda", label: "Agenda", icon: "bi-calendar-event", to: "/kelola?bagian=agenda" },
   ];
   const menuAdmin = [
     { label: "Profil & kontak", icon: "bi-building", model: "profil" },
-    { label: "Layanan & program", icon: "bi-collection", model: "layanan" },
-    { label: "Agenda", icon: "bi-calendar-event", model: "agenda" },
     { label: "Pengurus", icon: "bi-people", model: "pengurus" },
     { label: "Donasi", icon: "bi-heart", model: "kebutuhandonasi" },
     { label: "Tautan", icon: "bi-link-45deg", model: "tautan" },
@@ -133,6 +141,9 @@ export default function Kelola() {
         </li>))}</ul> : <p className="manage-empty"><i className="bi bi-inbox" aria-hidden="true" /> Belum ada pesan masuk.</p>}
     </section>
   );
+  const daftarLayanan = Array.isArray(layananState.data) ? layananState.data : layananState.data?.results || [];
+  const daftarAgenda = Array.isArray(agendaState.data) ? agendaState.data : agendaState.data?.results || [];
+  const dokumen = Object.entries(FILE_DOKUMEN).map(([path, url]) => ({ nama: namaDokumen(path), url }));
 
   return (
     <section className="manage-dashboard">
@@ -173,7 +184,8 @@ export default function Kelola() {
                 <div className="manage-shortcuts">
                   <Link to="/kelola?bagian=berita"><i className="bi bi-newspaper" aria-hidden="true" /><span><strong>Berita</strong><small>Tambah, ubah, dan terbitkan berita</small></span><i className="bi bi-arrow-right" aria-hidden="true" /></Link>
                   <Link to="/kelola?bagian=pesan"><i className="bi bi-chat-left-text" aria-hidden="true" /><span><strong>Pesan masuk</strong><small>Lihat pesan dan tandai sudah dibaca</small></span><i className="bi bi-arrow-right" aria-hidden="true" /></Link>
-                  {menuAdmin.slice(0, 4).map((item) => <a key={item.model} href={`${adminOrigin}/admin/website/${item.model}/`} target="_blank" rel="noreferrer"><i className={`bi ${item.icon}`} aria-hidden="true" /><span><strong>{item.label}</strong><small>Kelola melalui Django Admin</small></span><i className="bi bi-box-arrow-up-right" aria-hidden="true" /></a>)}
+                  {menuUtama.slice(3).map((item) => <Link key={item.id} to={item.to}><i className={`bi ${item.icon}`} aria-hidden="true" /><span><strong>{item.label}</strong><small>Lihat bagian pengelolaan ini</small></span><i className="bi bi-arrow-right" aria-hidden="true" /></Link>)}
+                  {menuAdmin.slice(0, 2).map((item) => <a key={item.model} href={`${adminOrigin}/admin/website/${item.model}/`} target="_blank" rel="noreferrer"><i className={`bi ${item.icon}`} aria-hidden="true" /><span><strong>{item.label}</strong><small>Kelola melalui Django Admin</small></span><i className="bi bi-box-arrow-up-right" aria-hidden="true" /></a>)}
                 </div>
               </section>
               <section className="manage-panel manage-recent-panel"><div className="manage-panel-heading"><span className="manage-panel-icon"><i className="bi bi-clock-history" aria-hidden="true" /></span><div><h2>Berita terbaru</h2><p>{jumlahDraf} berita masih berupa draf</p></div></div>
@@ -201,6 +213,28 @@ export default function Kelola() {
           {bagian === "pesan" && <>
             <div className="manage-section-title"><div><p>KOTAK MASUK</p><h2>Pesan dari pengunjung</h2></div><span>{belumDibaca} belum dibaca</span></div>
             {daftarPesan}
+          </>}
+
+          {bagian === "layanan" && <>
+            <div className="manage-section-title"><div><p>ISI WEBSITE</p><h2>Layanan & program</h2></div><a className="manage-admin-link" href={`${adminOrigin}/admin/website/layanan/`} target="_blank" rel="noreferrer"><i className="bi bi-box-arrow-up-right" aria-hidden="true" /> Kelola layanan</a></div>
+            <section className="manage-panel manage-preview-panel"><div className="manage-panel-heading"><span className="manage-panel-icon"><i className="bi bi-collection" aria-hidden="true" /></span><div><h2>Layanan yang tampil di website</h2><p>Perubahan layanan dilakukan melalui Django Admin.</p></div></div>
+              {layananState.loading ? <p className="manage-empty">Memuat layanan…</p> : layananState.error ? <p className="manage-empty">Daftar layanan belum dapat dimuat.</p> : daftarLayanan.length ? <div className="manage-preview-list">{daftarLayanan.map((item) => <article key={item.id}><span className="manage-preview-icon"><i className="bi bi-bookmark-check" aria-hidden="true" /></span><div><h3>{item.nama}</h3><p>{item.ringkasan}</p></div></article>)}</div> : <p className="manage-empty">Belum ada layanan.</p>}
+            </section>
+          </>}
+
+          {bagian === "agenda" && <>
+            <div className="manage-section-title"><div><p>ISI WEBSITE</p><h2>Agenda kegiatan</h2></div><a className="manage-admin-link" href={`${adminOrigin}/admin/website/agenda/`} target="_blank" rel="noreferrer"><i className="bi bi-box-arrow-up-right" aria-hidden="true" /> Kelola agenda</a></div>
+            <section className="manage-panel manage-preview-panel"><div className="manage-panel-heading"><span className="manage-panel-icon"><i className="bi bi-calendar-event" aria-hidden="true" /></span><div><h2>Agenda mendatang</h2><p>Perubahan dan penambahan agenda dilakukan melalui Django Admin.</p></div></div>
+              {agendaState.loading ? <p className="manage-empty">Memuat agenda…</p> : agendaState.error ? <p className="manage-empty">Daftar agenda belum dapat dimuat.</p> : daftarAgenda.length ? <div className="manage-preview-list">{daftarAgenda.map((item) => <article key={item.id}><span className="manage-preview-icon"><i className="bi bi-calendar2-check" aria-hidden="true" /></span><div><h3>{item.nama}</h3><p>{fmtWaktu(item.waktu_mulai)}{item.tempat ? ` · ${item.tempat}` : ""}</p>{item.keterangan && <p>{item.keterangan}</p>}</div></article>)}</div> : <p className="manage-empty">Belum ada agenda mendatang.</p>}
+            </section>
+          </>}
+
+          {bagian === "unduhan" && <>
+            <div className="manage-section-title"><div><p>ISI WEBSITE</p><h2>Dokumen unduhan</h2></div></div>
+            <section className="manage-panel manage-preview-panel"><div className="manage-panel-heading"><span className="manage-panel-icon"><i className="bi bi-file-earmark-arrow-down" aria-hidden="true" /></span><div><h2>Dokumen PDF</h2><p>Daftar dokumen yang tersedia untuk pengunjung website.</p></div></div>
+              {dokumen.length ? <div className="manage-preview-list">{dokumen.map((item) => <article key={item.url}><span className="manage-preview-icon"><i className="bi bi-file-earmark-pdf" aria-hidden="true" /></span><div><h3>{item.nama}</h3><p>Dokumen PDF</p></div><a className="manage-download-link" href={item.url} download><i className="bi bi-download" aria-hidden="true" /> Unduh</a></article>)}</div> : <p className="manage-empty">Belum ada dokumen PDF yang ditambahkan.</p>}
+              <p className="manage-download-note"><i className="bi bi-info-circle" aria-hidden="true" /> Dokumen saat ini berasal dari berkas frontend. Belum ada form unggah dokumen di Django Admin.</p>
+            </section>
           </>}
         </main>
       </div>
