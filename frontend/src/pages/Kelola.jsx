@@ -62,9 +62,17 @@ export default function Kelola() {
     catch (e) { if (e.status === 401 || e.status === 403) keluar(); else setErr("Gagal menandai pesan dibaca."); }
   };
 
-  return (<>
-    <div className="row"><h1>Dashboard pengurus</h1><button onClick={keluar}>Keluar</button></div>
+  return (<section className="manage-dashboard">
+    <header className="manage-dashboard-heading">
+      <div>
+        <p className="manage-dashboard-eyebrow">AREA PENGURUS</p>
+        <h1>Dashboard pengurus</h1>
+        <p className="manage-dashboard-intro">Kelola berita dan tanggapi pesan yang masuk melalui website.</p>
+      </div>
+      <button className="manage-logout" onClick={keluar}><i className="bi bi-box-arrow-right" aria-hidden="true" /> Keluar</button>
+    </header>
     {err && <p className="err">{err}</p>}
+    <section className="manage-panel">
     <h2>{editId ? "Ubah berita" : "Tambah berita"}</h2>
     <form className="form" onSubmit={simpan}>
       <label>Judul<input required value={form.judul} onChange={(e) => setForm({ ...form, judul: e.target.value })} /></label>
@@ -76,11 +84,15 @@ export default function Kelola() {
       <div><button>{editId ? "Simpan perubahan" : "Tambah"}</button>
         {editId && <button type="button" onClick={() => { setEditId(null); setForm(BARU); }}>Batal</button>}</div>
     </form>
+    </section>
+    <section className="manage-panel">
     <h2>Berita</h2>
     <div className="scroll"><table><thead><tr><th>Judul</th><th>Status</th><th>Terbit</th><th></th></tr></thead><tbody>
       {berita.map((b) => (<tr key={b.id}><td>{b.judul}</td><td>{b.status}</td><td>{fmtWaktu(b.tanggal_terbit)}</td>
         <td><button onClick={() => ubah(b)}>Ubah</button> <button onClick={() => hapus(b.id)}>Hapus</button></td></tr>))}
     </tbody></table></div>
+    </section>
+    <section className="manage-panel">
     <h2>Pesan masuk</h2>
     <ul className="plain">{pesan.map((p) => (
       <li key={p.id} className={p.sudah_dibaca ? "agenda" : "agenda unread"}>
@@ -89,5 +101,6 @@ export default function Kelola() {
         {!p.sudah_dibaca && <button onClick={() => baca(p.id)}>Tandai sudah dibaca</button>}
         <button onClick={() => hapusPesan(p.id)}>Hapus pesan</button>
       </li>))}</ul>
-  </>);
+    </section>
+  </section>);
 }
