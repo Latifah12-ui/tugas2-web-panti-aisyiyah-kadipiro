@@ -175,6 +175,15 @@
 .staff-shell .manage-recent-list li > span:last-child { min-width: 0; color: #45564a; font-size: 11px; line-height: 1.45; overflow-wrap: anywhere; }
 .staff-shell .manage-news-layout { display: grid; grid-template-columns: minmax(310px, .78fr) minmax(0, 1.22fr); align-items: start; gap: 16px; }
 .staff-shell .manage-news-layout > .manage-news-panel { min-width: 0; }
+.staff-shell .manage-news-layout { grid-template-columns: minmax(0, 1fr); }
+.staff-shell .manage-news-layout > .manage-editor-panel { width: min(100%, 860px); }
+.staff-shell .manage-list-tools { display: flex; align-items: center; gap: 10px; padding: 13px 16px; border-bottom: 1px solid #edf0ed; background: #fff; }
+.staff-shell .manage-search { display: flex; min-width: 0; min-height: 38px; flex: 1; align-items: center; gap: 8px; padding: 0 11px; border: 1px solid #dfe7e0; border-radius: 8px; color: #7c8a7f; }
+.staff-shell .manage-search:focus-within { border-color: #5a9a68; box-shadow: 0 0 0 3px rgba(54, 129, 76, .1); }
+.staff-shell .manage-search input { width: 100%; min-width: 0; padding: 8px 0; border: 0; outline: 0; background: transparent; color: #2c4232; font: 400 12px/1.4 "Inter", "Segoe UI", Arial, sans-serif; box-shadow: none; }
+.staff-shell .manage-status-filter { display: flex; align-items: center; gap: 7px; color: #68776d; font-size: 10px; font-weight: 700; white-space: nowrap; }
+.staff-shell .manage-status-filter select { min-height: 38px; padding: 0 28px 0 10px; border: 1px solid #dfe7e0; border-radius: 8px; background: #fff; color: #3e5844; font: 600 11px "Inter", "Segoe UI", Arial, sans-serif; }
+.staff-shell .manage-news-empty { margin: 14px 16px 16px; }
 .staff-shell .manage-news-count { margin-left: auto; padding: 6px 9px; border-radius: 999px; background: #f0f6f1; color: #42684b; font-size: 10px; font-weight: 700; white-space: nowrap; }
 .staff-shell .manage-news-panel { padding: 0; overflow: hidden; }
 .staff-shell .manage-news-heading { margin: 0; padding: 16px; border-bottom: 1px solid #e6ece7; }
@@ -214,6 +223,9 @@
   .staff-shell .manage-nav a b { margin-left: 0; }
   .staff-shell .manage-dashboard-columns { grid-template-columns: minmax(0, 1fr); }
   .staff-shell .manage-news-layout { grid-template-columns: minmax(0, 1fr); }
+  .staff-shell .manage-list-tools { align-items: stretch; flex-direction: column; padding: 11px 12px; }
+  .staff-shell .manage-status-filter { justify-content: space-between; }
+  .staff-shell .manage-status-filter select { flex: 1; }
   .staff-shell .manage-workspace { grid-template-columns: minmax(0, 1fr); }
   .staff-shell .manage-message-list { max-height: 440px; }
 }

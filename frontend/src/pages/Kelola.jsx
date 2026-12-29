@@ -24,6 +24,8 @@ export default function Kelola() {
   const [form, setForm] = useState(BARU);
   const [editId, setEditId] = useState(null);
   const [file, setFile] = useState(null);
+  const [cariBerita, setCariBerita] = useState("");
+  const [filterBerita, setFilterBerita] = useState("semua");
   const [err, setErr] = useState("");
   const [loading, setLoading] = useState(true);
 
@@ -88,6 +90,10 @@ export default function Kelola() {
   const jumlahTerbit = berita.filter((item) => item.status === "terbit").length;
   const jumlahDraf = berita.length - jumlahTerbit;
   const belumDibaca = pesan.filter((item) => !item.sudah_dibaca).length;
+  const beritaTampil = berita.filter((item) => {
+    const cocokJudul = item.judul.toLocaleLowerCase("id").includes(cariBerita.trim().toLocaleLowerCase("id"));
+    return cocokJudul && (filterBerita === "semua" || item.status === filterBerita);
+  });
   const adminOrigin = new URL(import.meta.env.VITE_API_URL?.trim() || "/api", window.location.origin).origin;
   const menuUtama = [
     { id: "ringkasan", label: "Ringkasan", icon: "bi-grid-1x2", to: "/kelola" },
@@ -108,17 +114,20 @@ export default function Kelola() {
     <section className="manage-panel manage-news-panel">
       <div className="manage-panel-heading manage-news-heading">
         <span className="manage-panel-icon"><i className="bi bi-list-ul" aria-hidden="true" /></span>
-        <div><h2>Daftar berita</h2><p>Berita terbit dan draf yang tersimpan.</p></div>
-        <span className="manage-news-count">{berita.length} berita · {jumlahDraf} draf</span>
+        <div><h2>Daftar berita</h2><p>{beritaTampil.length} ditampilkan dari {berita.length} berita · {jumlahDraf} draf</p></div>
       </div>
-      {berita.length ? <div className="manage-table-wrap"><table className="manage-news-table"><thead><tr><th scope="col">Judul</th><th scope="col">Status</th><th scope="col">Tanggal terbit</th><th scope="col"><span className="manage-visually-hidden">Aksi</span></th></tr></thead><tbody>
-        {berita.map((item) => <tr key={item.id}>
+      <div className="manage-list-tools">
+        <label className="manage-search"><i className="bi bi-search" aria-hidden="true" /><span className="manage-visually-hidden">Cari berita</span><input type="search" value={cariBerita} onChange={(e) => setCariBerita(e.target.value)} placeholder="Cari judul berita..." /></label>
+        <label className="manage-status-filter"><span>Status</span><select value={filterBerita} onChange={(e) => setFilterBerita(e.target.value)}><option value="semua">Semua berita</option><option value="terbit">Terbit</option><option value="draf">Draf</option></select></label>
+      </div>
+      {beritaTampil.length ? <div className="manage-table-wrap"><table className="manage-news-table"><thead><tr><th scope="col">Judul</th><th scope="col">Status</th><th scope="col">Tanggal terbit</th><th scope="col"><span className="manage-visually-hidden">Aksi</span></th></tr></thead><tbody>
+        {beritaTampil.map((item) => <tr key={item.id}>
           <td className="manage-news-title">{item.judul}</td>
           <td><span className={`manage-status-pill ${item.status === "terbit" ? "is-published" : "is-draft"}`}>{item.status === "terbit" ? "Terbit" : "Draf"}</span></td>
           <td className="manage-news-date">{fmtWaktu(item.tanggal_terbit)}</td>
           <td className="manage-news-actions"><button className="manage-edit-action" type="button" onClick={() => ubah(item)}><i className="bi bi-pencil" aria-hidden="true" /> Ubah</button><button className="manage-delete-action" type="button" onClick={() => hapus(item.id)}><i className="bi bi-trash3" aria-hidden="true" /> Hapus</button></td>
         </tr>)}
-      </tbody></table></div> : <p className="manage-empty"><i className="bi bi-newspaper" aria-hidden="true" /> Belum ada berita. Tambahkan berita melalui formulir di samping.</p>}
+      </tbody></table></div> : <p className="manage-empty manage-news-empty"><i className="bi bi-search" aria-hidden="true" /> {berita.length ? "Tidak ada berita yang cocok dengan pencarian atau filter." : "Belum ada berita. Tambahkan berita melalui formulir di atas."}</p>}
     </section>
   );
 
