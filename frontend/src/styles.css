@@ -145,12 +145,12 @@ main.container > section.staff-login { margin: 0; padding: clamp(1rem, 4vw, 3rem
 .staff-login-footnote i { color: var(--green-800); }
 .manage-dashboard {
   display: grid;
-  width: min(100%, 1080px);
+  width: min(calc(100% - 2rem), 1320px);
   gap: 1.25rem;
   margin: 0 auto;
   padding: .5rem 0 2.5rem;
 }
-main.container > section.manage-dashboard { margin: 0 auto; padding: .5rem 0 2.5rem; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+main.container > section.manage-dashboard { width: min(calc(100% - 2rem), 1320px); margin: 0 auto; padding: .5rem 0 2.5rem; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
 .manage-dashboard-heading {
   display: flex;
   align-items: center;
@@ -190,10 +190,18 @@ main.container > section.manage-dashboard { margin: 0 auto; padding: .5rem 0 2.5
 .manage-panel .scroll { max-width: 100%; }
 .manage-panel .agenda { overflow-wrap: anywhere; }
 @media (max-width: 600px) {
-  .manage-dashboard { gap: .9rem; }
+  .manage-dashboard { width: calc(100% - 1rem); gap: .9rem; }
+  main.container > section.manage-dashboard { width: calc(100% - 1rem); }
   .manage-dashboard-heading { align-items: center; flex-direction: row; gap: .75rem; padding: 1rem; }
   .manage-dashboard-heading > div { min-width: 0; }
   .manage-dashboard .manage-logout { width: auto; min-width: 72px; min-height: 32px; flex: 0 0 auto; padding-inline: .5rem; }
+}
+@media (max-width: 420px) {
+  .manage-dashboard-heading { align-items: flex-start; }
+  .manage-dashboard-heading h1 { font-size: 1.55rem; }
+  .manage-dashboard-intro { font-size: .85rem; }
+  .manage-dashboard .manage-logout { min-width: 68px; padding-inline: .4rem; font-size: .85rem; }
+  .manage-panel { padding: .9rem; border-radius: 15px; }
 }
 @media (max-width: 520px) {
   .staff-login { min-height: calc(100svh - 120px); padding-block: 1.2rem; }
