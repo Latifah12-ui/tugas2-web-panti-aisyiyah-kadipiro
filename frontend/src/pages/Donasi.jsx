@@ -62,16 +62,16 @@ export default function Donasi() {
 
       {channelsState.loading && <section className="donation-transfer donation-transfer-loading" aria-live="polite">
         <span className="donation-loading-mark" aria-hidden="true"><i className="bi bi-bank" /></span>
-        <div><span className="needs-eyebrow">Salurkan dukungan</span><h2>Rekening resmi panti</h2><p>Informasi penyaluran sedang dimuat.</p></div>
+        <div><span className="needs-eyebrow">Salurkan dukungan</span><h2>Rekening Resmi Panti</h2><p>Informasi penyaluran sedang dimuat.</p></div>
       </section>}
       {channelsState.error && <section className="donation-transfer donation-transfer-error" role="status">
         <span className="donation-loading-mark" aria-hidden="true"><i className="bi bi-info-circle" /></span>
-        <div><span className="needs-eyebrow">Salurkan dukungan</span><h2>Rekening resmi panti</h2><p>Informasi rekening belum dapat dimuat. Silakan hubungi pengurus untuk memastikan cara berdonasi.</p></div>
+        <div><span className="needs-eyebrow">Salurkan dukungan</span><h2>Rekening Resmi Panti</h2><p>Informasi rekening belum dapat dimuat. Silakan hubungi pengurus untuk memastikan cara berdonasi.</p></div>
       </section>}
       {channels.length > 0 && <section className="donation-transfer" aria-labelledby="donation-transfer-title">
         <div className="donation-transfer-heading">
           <span className="needs-eyebrow">Salurkan dukungan</span>
-          <h2 id="donation-transfer-title">Rekening resmi panti</h2>
+          <h2 id="donation-transfer-title">Rekening Resmi Panti</h2>
           <p>Periksa nama penerima sebelum menyelesaikan transfer.</p>
         </div>
         <div className="donation-transfer-grid">
