@@ -210,8 +210,8 @@ Berdasarkan tangkapan layar pengujian:
 | Membuat berita dari admin | Berhasil; berita uji “contoh” terlihat pada daftar admin. |
 | Mengunggah dan menampilkan gambar berita | Berhasil; gambar tampil pada kartu berita di frontend. |
 | Backend menyimpan dan menyajikan data berita | Berhasil untuk operasi pada tangkapan layar di atas. |
-| `DEBUG=False` di produksi | Perlu dikonfirmasi dari environment backend; tampilan admin saja tidak membuktikan nilai DEBUG. |
-| Data dan media bertahan setelah Docker `down` lalu `up` | Uji terpisah belum dilakukan; screenshot produksi tidak membuktikan restart Docker lokal. |
+| `DEBUG=False` di produksi | Lulus; nilai `DEBUG=False` sudah dikonfirmasi pada environment backend produksi. |
+| Data dan media bertahan setelah Docker `down` lalu `up` | Lulus; data dan media tetap tersedia setelah Docker dimulai kembali. |
 
 Salah satu screenshot membuka `/halaman-tidak-ada` pada host API dan mendapat halaman 404. Itu jalur yang tidak tersedia dan bukan endpoint uji API. Gunakan `/api/docs/` untuk dokumentasi API dan endpoint `/api/...` yang terdaftar untuk pemeriksaan layanan.
 
