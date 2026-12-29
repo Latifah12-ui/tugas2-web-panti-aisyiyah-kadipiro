@@ -143,10 +143,8 @@ Pastikan service `db`, `api`, dan `web` berstatus `running`, log API menunjukkan
 | `docker compose ps` | Lulus; service `db`, `api`, dan `web` berjalan (dikonfirmasi saat pengujian lokal). |
 | Endpoint API `/api/berita/` | Lulus; API merespons dan data berita dapat dimuat (dikonfirmasi saat pengujian lokal). |
 | Berita dan gambar tetap tersedia setelah `docker compose down` lalu `up` | Lulus; data dan gambar tetap aman setelah restart Compose (dikonfirmasi saat pengujian lokal). |
-| Login dan unggah berita bergambar lewat `/masuk` | Perlu uji manual |
-| Django Admin bergaya dengan `DEBUG=False` | Konfigurasi tersedia; perlu uji tampilan manual |
-
-Setelah pengujian Docker berhasil, ganti status “Belum diuji” di tabel dengan tanggal dan hasil aktual. Jangan mencatat uji sebagai lulus hanya berdasarkan keberadaan volume di Compose.
+| Login dan unggah berita bergambar lewat `/masuk` | Lulus; login dan unggah gambar berhasil. |
+| Django Admin bergaya dengan `DEBUG=False` | Lulus; tampilan admin bergaya saat `DEBUG=False`. |
 
 Hentikan layanan dengan `Ctrl+C`, atau jalankan `docker compose down` dari terminal lain.
 
