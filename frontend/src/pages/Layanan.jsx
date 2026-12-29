@@ -1,6 +1,7 @@
 import { Link, useParams } from "react-router-dom";
 import { useFetch, useTitle } from "../hooks.js";
 import Status from "../components/Status.jsx";
+import MediaImage from "../components/MediaImage.jsx";
 import { isRealProgram } from "../programs.js";
 
 const GALERI_TAPAK_SUCI = [
@@ -82,7 +83,7 @@ const BERKAS_PENERIMAAN = [
 
 function ServiceProgramShowcase({ list }) {
   const media = (item) => (item.gambar || FOTO_PROGRAM_FALLBACK[item.slug])
-    ? <img src={item.gambar || FOTO_PROGRAM_FALLBACK[item.slug]} alt={item.nama} loading="lazy" />
+    ? <MediaImage src={item.gambar || FOTO_PROGRAM_FALLBACK[item.slug]} alt={item.nama} loading="lazy" />
     : <div className="service-program-placeholder" aria-hidden="true"><i className="bi bi-heart-pulse" /></div>;
   return (
     <div className="service-program-grid">
@@ -234,7 +235,7 @@ function Isi({ l }) {
       <article className="service-detail-card">
         <div className="service-detail-media">
           {gambarLayanan
-            ? <img src={gambarLayanan} alt={l.nama} />
+            ? <MediaImage src={gambarLayanan} alt={l.nama} />
             : <div className="service-image-fallback" aria-hidden="true"><i className="bi bi-book-half" /></div>}
         </div>
         <div className="service-detail-content">

@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { useFetch, useTitle } from "../hooks.js";
 import Status from "../components/Status.jsx";
+import MediaImage from "../components/MediaImage.jsx";
 import "./profil-perbaikan.css";
 
 const FASILITAS = [
@@ -33,7 +34,7 @@ function StructurePersonCard({ person }) {
       <div className="structure-person-photo">
         {person.foto ? (
           <>
-            <img
+            <MediaImage
               src={person.foto}
               alt={`Foto ${person.nama}`}
               onError={(event) => {

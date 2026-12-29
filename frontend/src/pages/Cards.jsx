@@ -1,11 +1,12 @@
 ﻿import { Link } from "react-router-dom";
 import { fmtTanggal, fmtWaktu } from "../components/Status.jsx";
+import MediaImage from "../components/MediaImage.jsx";
 
 export const LayananCard = ({ l }) => (
   <Link to={`/layanan/${l.slug}`} className="service-card">
     <div className="service-card-media">
       {l.gambar
-        ? <img src={l.gambar} alt={l.nama} loading="lazy" />
+        ? <MediaImage src={l.gambar} alt={l.nama} loading="lazy" />
         : <div className="service-image-fallback" aria-hidden="true"><i className="bi bi-book-half" /></div>}
       <span className="service-card-label">Program</span>
     </div>
@@ -18,7 +19,7 @@ export const LayananCard = ({ l }) => (
 );
 export const BeritaCard = ({ b }) => (
   <Link to={`/berita/${b.slug}`} className="post-box">
-    {b.gambar_sampul && <div className="post-img"><img src={b.gambar_sampul} alt={b.judul} loading="lazy" /></div>}
+    {b.gambar_sampul && <div className="post-img"><MediaImage src={b.gambar_sampul} alt={b.judul} loading="lazy" /></div>}
     <div className="meta"><span className="post-date">{fmtTanggal(b.tanggal_terbit)}</span></div>
     <h3 className="post-title">{b.judul}</h3><p>{b.ringkasan}</p>
   </Link>

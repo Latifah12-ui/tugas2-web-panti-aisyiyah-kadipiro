@@ -2,6 +2,7 @@ import { Link, useParams, useSearchParams } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { useFetch, useTitle } from "../hooks.js";
 import Status, { fmtTanggal } from "../components/Status.jsx";
+import MediaImage from "../components/MediaImage.jsx";
 import { BeritaCard } from "./Cards.jsx";
 
 const DOKUMENTASI = {
@@ -134,7 +135,7 @@ function Isi({ b }) {
         <h1>{b.judul}</h1>
         <time dateTime={b.tanggal_terbit}>{fmtTanggal(b.tanggal_terbit)}</time>
       </header>
-      {b.gambar_sampul && <img className="news-detail-cover" src={b.gambar_sampul} alt={b.judul} />}
+      {b.gambar_sampul && <MediaImage className="news-detail-cover" src={b.gambar_sampul} alt={b.judul} />}
       <div className="news-article-body">
         {b.ringkasan && <p className="news-detail-lead">{b.ringkasan}</p>}
         <div className="news-story-copy">

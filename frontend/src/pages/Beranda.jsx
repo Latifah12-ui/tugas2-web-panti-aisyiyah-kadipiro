@@ -2,6 +2,7 @@ import { useLayoutEffect } from "react";
 import { Link } from "react-router-dom";
 import { useFetch, useTitle } from "../hooks.js";
 import { fmtTanggal } from "../components/Status.jsx";
+import MediaImage from "../components/MediaImage.jsx";
 import { isRealProgram } from "../programs.js";
 
 const PENGANTAR_PARAGRAF_1 = "PAYPA II Kadipiro Surakarta merupakan amal usaha sosial Pimpinan Daerah 'Aisyiyah Kota Surakarta yang menyediakan layanan pengasuhan bagi anak perempuan Muslim yang berstatus yatim, piatu, yatim piatu, maupun berasal dari keluarga dhuafa.";
@@ -259,7 +260,7 @@ function HomeNewsCards({ items }) {
     <div className="news-magazine-layout">
       <Link className="post-box news-featured" to={`/berita/${featured.slug}`}>
         <div className="news-featured-image">
-          {featured.gambar_sampul && <img src={featured.gambar_sampul} alt={featured.judul} loading="lazy" />}
+          {featured.gambar_sampul && <MediaImage src={featured.gambar_sampul} alt={featured.judul} loading="lazy" />}
           <div className="news-featured-overlay">
             <span className="news-featured-label">Berita terbaru</span>
             <div className="meta"><span className="post-date">{fmtTanggal(featured.tanggal_terbit)}</span></div>
@@ -271,7 +272,7 @@ function HomeNewsCards({ items }) {
       {supporting.length > 0 && <div className="news-support-grid">
         {supporting.map((item) => (
           <Link className="post-box news-support-card" to={`/berita/${item.slug}`} key={item.id}>
-            {item.gambar_sampul && <div className="post-img"><img src={item.gambar_sampul} className="img-fluid" alt={item.judul} loading="lazy" /></div>}
+            {item.gambar_sampul && <div className="post-img"><MediaImage src={item.gambar_sampul} className="img-fluid" alt={item.judul} loading="lazy" /></div>}
             <div className="meta"><span className="post-date">{fmtTanggal(item.tanggal_terbit)}</span></div>
             <h3 className="post-title">{item.judul}</h3>
             <p>{item.ringkasan}</p>
@@ -364,7 +365,7 @@ export default function Beranda() {
             <div className="featured-programs-wrapper">
               <div className="programs-showcase">
                 <Link className="program-card featured-program" to={`/layanan/${featured.slug}`}>
-                  <div className="card-image"><img src={programImage(featured)} alt={featured.nama} loading="lazy" /></div>
+                  <div className="card-image"><MediaImage src={programImage(featured)} alt={featured.nama} loading="lazy" /></div>
                   <div className="card-content">
                     <div className="program-category">Program Layanan</div>
                     <h3>{featured.nama}</h3>
@@ -375,7 +376,7 @@ export default function Beranda() {
                   {rest.length > 0 && <div className="programs-list">
                   {rest.map((item) => (
                     <Link className="program-card program-item" to={`/layanan/${item.slug}`} key={item.id}>
-                      <div className="card-image"><img src={programImage(item)} alt={item.nama} loading="lazy" /></div>
+                      <div className="card-image"><MediaImage src={programImage(item)} alt={item.nama} loading="lazy" /></div>
                       <div className="card-content">
                         <div className="program-category">Program Layanan</div>
                         <h3>{item.nama}</h3>
